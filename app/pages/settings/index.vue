@@ -19,4 +19,4 @@ usePageSeo('settings')
   </v-container>
 </template>
 
-<i18n src="./settings.i18n.json"></i18n>
+<i18n src="./index.i18n.json"></i18n>
