@@ -52,7 +52,8 @@
                     </v-chip>
                 </template>
 
-                <div v-if="isHost" class="room-code d-flex flex-column flex-sm-row align-center ga-4 pa-4 rounded-lg mb-5">
+                <div v-if="isHost"
+                    class="room-code d-flex flex-column flex-sm-row align-center ga-4 pa-4 rounded-lg mb-5">
                     <div class="qr-frame rounded-lg pa-2">
                         <img v-if="qrDataUrl" :src="qrDataUrl" :alt="t('room.qrAlt')" width="168" height="168">
                         <v-skeleton-loader v-else type="image" width="168" height="168" />
@@ -62,7 +63,8 @@
                         <div class="text-body-2 text-medium-emphasis mb-3">{{ t('room.scanSubtitle') }}</div>
                         <div class="text-caption text-medium-emphasis">{{ t('room.code') }}</div>
                         <div class="d-flex align-center ga-1">
-                            <code class="room-code-value text-body-2 font-weight-bold text-truncate flex-grow-1">{{ joinCodeShared }}</code>
+                            <code class="room-code-value text-body-2 font-weight-bold text-truncate flex-grow-1">{{ joinCodeShared
+                }}</code>
                             <v-btn :icon="copied === 'code' ? 'mdi-check' : 'mdi-content-copy'"
                                 :color="copied === 'code' ? 'success' : undefined" variant="text" size="small"
                                 :aria-label="t('room.copy')" @click="copy('code', joinCodeShared)" />
@@ -443,10 +445,13 @@ function leave() {
 }
 
 // Opened from the QR code / join link: join straight away and drop the hash.
+const route = useRoute()
+const router = useRouter()
+
 onMounted(() => {
-    const code = window.location.hash.slice(1)
+    const code = route.hash.slice(1)
     if (!code) return
-    history.replaceState(history.state, '', window.location.pathname + window.location.search)
+    router.replace({ query: route.query, hash: '' })
     joinCode.value = code
     connect(code)
 })
