@@ -1,23 +1,20 @@
 <template>
-  <section class="training-section mb-10">
-    <div class="d-flex flex-wrap align-center justify-space-between ga-3 mb-4">
-      <div>
-        <h2 class="text-headline-small font-weight-bold mb-0">{{ props.set.name }}</h2>
-        <p class="text-body-2 text-medium-emphasis mb-0">
-          {{ props.set.description }}
-        </p>
-      </div>
-      <v-btn class="ms-auto" color="primary" variant="flat" prepend-icon="mdi-play" rounded="pill" @click="$emit('train-set', set)">
-        {{ t('training.trainAll', { set: props.set.name }) }}
-      </v-btn>
-    </div>
+  <section class="flex scroll-mt-20 flex-col gap-4">
+    <UPageHeader :title="props.set.name" :description="props.set.description" class="py-0 border-none">
+      <template #headline>
+        <slot name="headline" />
+      </template>
+      <template #links>
+        <UButton :label="t('training.trainAll', { set: props.set.name })" icon="i-mdi-play" class="rounded-full"
+          @click="$emit('train-set', set)" />
+      </template>
+    </UPageHeader>
 
-    <v-row>
-      <v-col v-for="algorithm in props.algorithms" :key="algorithm.id" cols="12" sm="6" lg="4" xl="3">
-        <TrainingAlgorithmCard :algorithm="algorithm" :selected="selectedIds?.has(algorithm.id)"
-          @train="$emit('train', $event)" @add-to-list="$emit('add-to-list', $event)" />
-      </v-col>
-    </v-row>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <TrainingAlgorithmCard v-for="algorithm in props.algorithms" :key="algorithm.id" :algorithm="algorithm"
+        :selected="selectedIds?.has(algorithm.id)" @train="$emit('train', $event)"
+        @add-to-list="$emit('add-to-list', $event)" />
+    </div>
   </section>
 </template>
 
@@ -35,9 +32,3 @@ defineEmits<{
   (e: 'train-set', set: TrainingSet): void
 }>()
 </script>
-
-<style scoped>
-.training-section {
-  scroll-margin-top: 80px;
-}
-</style>

@@ -1,5 +1,3 @@
-import type { ThemeDefinition } from 'vuetify'
-
 /** Mix a hex color towards white (`amount > 0`) or black (`amount < 0`). */
 function shade(hex: string, amount: number): string {
     const n = parseInt(hex.slice(1), 16)
@@ -46,41 +44,65 @@ interface ThemeSpec {
     warning: string
 }
 
+/** Linear mix between two hex colors (`p` = weight of `b`). */
+function mix(a: string, b: string, p: number): string {
+    const na = parseInt(a.slice(1), 16)
+    const nb = parseInt(b.slice(1), 16)
+    const channel = (shift: number) => {
+        const ca = (na >> shift) & 0xff
+        const cb = (nb >> shift) & 0xff
+        return Math.round(ca + (cb - ca) * p)
+    }
+    return '#' + ((1 << 24) | (channel(16) << 16) | (channel(8) << 8) | channel(0)).toString(16).slice(1).toUpperCase()
+}
+
+export interface ThemeDefinition {
+    dark: boolean
+    /** Raw palette, used by the theme previews. */
+    colors: ThemeSpec
+    /** Nuxt UI design tokens (`--ui-*` CSS variables). */
+    vars: Record<string, string>
+}
+
 function buildTheme(spec: ThemeSpec): ThemeDefinition {
     const { dark, background, surface, foreground, muted } = spec
     // Dark themes get lighter tints for raised surfaces; light themes get darker.
     const step = dark ? 1 : -1
     return {
         dark,
-        colors: {
-            background,
-            surface,
-            'surface-bright': shade(surface, step * 0.1),
-            'surface-light': shade(surface, step * 0.06),
-            'surface-variant': shade(surface, step * 0.16),
-            'on-surface-variant': muted,
-            primary: spec.primary,
-            'on-primary': onColor(spec.primary),
-            'primary-darken-1': shade(spec.primary, -0.18),
-            'on-primary-darken-1': onColor(shade(spec.primary, -0.18)),
-            secondary: spec.secondary,
-            'on-secondary': onColor(spec.secondary),
-            'secondary-darken-1': shade(spec.secondary, -0.18),
-            'on-secondary-darken-1': onColor(shade(spec.secondary, -0.18)),
-            error: spec.error,
-            info: spec.info,
-            success: spec.success,
-            warning: spec.warning,
-            foreground,
-        },
-        variables: {
-            'border-color': foreground,
-            'high-emphasis-opacity': 0.92,
-            'medium-emphasis-opacity': 0.68,
-            'theme-kbd': shade(surface, step * 0.16),
-            'theme-on-kbd': foreground,
-            'theme-code': shade(surface, step * 0.06),
-            'theme-on-code': muted,
+        colors: spec,
+        vars: {
+            '--ui-primary': spec.primary,
+            '--ui-secondary': spec.secondary,
+            '--ui-success': spec.success,
+            '--ui-info': spec.info,
+            '--ui-warning': spec.warning,
+            '--ui-error': spec.error,
+
+            '--ui-text-dimmed': mix(muted, background, 0.35),
+            '--ui-text-muted': muted,
+            '--ui-text-toned': mix(foreground, muted, 0.5),
+            '--ui-text': mix(foreground, muted, 0.15),
+            '--ui-text-highlighted': foreground,
+            '--ui-text-inverted': onColor(spec.primary),
+
+            '--ui-bg': background,
+            '--ui-bg-muted': mix(background, surface, 0.6),
+            '--ui-bg-elevated': surface,
+            '--ui-bg-accented': shade(surface, step * 0.12),
+            '--ui-bg-inverted': foreground,
+
+            '--ui-border': mix(surface, foreground, 0.1),
+            '--ui-border-muted': mix(surface, foreground, 0.06),
+            '--ui-border-accented': mix(surface, foreground, 0.2),
+            '--ui-border-inverted': foreground,
+
+            '--ui-chart-1': spec.primary,
+            '--ui-chart-2': spec.secondary,
+            '--ui-chart-3': spec.success,
+            '--ui-chart-4': spec.warning,
+            '--ui-chart-5': spec.error,
+            '--ui-chart-6': spec.info,
         },
     }
 }
@@ -493,34 +515,48 @@ export interface ThemeOption {
 
 /** Selectable themes shown in the appearance settings, in display order. */
 export const themeOptions: ThemeOption[] = [
-    { value: 'dark', label: 'themeDark', icon: 'mdi-weather-night' },
-    { value: 'light', label: 'themeLight', icon: 'mdi-white-balance-sunny' },
-    { value: 'oled', label: 'themeOled', icon: 'mdi-brightness-2' },
-    { value: 'rubiks', label: 'themeRubiks', icon: 'mdi-cube' },
-    { value: 'dracula', label: 'themeDracula', icon: 'mdi-bat' },
-    { value: 'nord', label: 'themeNord', icon: 'mdi-snowflake' },
-    { value: 'solarized', label: 'themeSolarized', icon: 'mdi-weather-sunny' },
-    { value: 'solarizedLight', label: 'themeSolarizedLight', icon: 'mdi-brightness-5' },
-    { value: 'gruvbox', label: 'themeGruvbox', icon: 'mdi-pine-tree' },
-    { value: 'gruvboxLight', label: 'themeGruvboxLight', icon: 'mdi-pine-tree-variant' },
-    { value: 'monokai', label: 'themeMonokai', icon: 'mdi-palette-swatch' },
-    { value: 'onedark', label: 'themeOnedark', icon: 'mdi-atom' },
-    { value: 'tokyonight', label: 'themeTokyonight', icon: 'mdi-city' },
-    { value: 'tokyonightDay', label: 'themeTokyonightDay', icon: 'mdi-city-variant' },
-    { value: 'catppuccin', label: 'themeCatppuccin', icon: 'mdi-cat' },
-    { value: 'catppuccinLatte', label: 'themeCatppuccinLatte', icon: 'mdi-coffee' },
-    { value: 'nightowl', label: 'themeNightowl', icon: 'mdi-owl' },
-    { value: 'synthwave', label: 'themeSynthwave', icon: 'mdi-sine-wave' },
-    { value: 'rosepine', label: 'themeRosepine', icon: 'mdi-flower' },
-    { value: 'rosepineDawn', label: 'themeRosepineDawn', icon: 'mdi-flower-tulip' },
-    { value: 'ayu', label: 'themeAyu', icon: 'mdi-moon-waning-crescent' },
-    { value: 'everforest', label: 'themeEverforest', icon: 'mdi-tree' },
-    { value: 'kanagawa', label: 'themeKanagawa', icon: 'mdi-waves' },
-    { value: 'palenight', label: 'themePalenight', icon: 'mdi-weather-night-partly-cloudy' },
-    { value: 'horizon', label: 'themeHorizon', icon: 'mdi-weather-sunset' },
-    { value: 'cobalt', label: 'themeCobalt', icon: 'mdi-lightning-bolt' },
-    { value: 'aura', label: 'themeAura', icon: 'mdi-flare' },
-    { value: 'poimandres', label: 'themePoimandres', icon: 'mdi-hexagon-multiple' },
-    { value: 'github', label: 'themeGithub', icon: 'mdi-github' },
-    { value: 'githubLight', label: 'themeGithubLight', icon: 'mdi-github' },
+    { value: 'dark', label: 'themeDark', icon: 'i-mdi-weather-night' },
+    { value: 'light', label: 'themeLight', icon: 'i-mdi-white-balance-sunny' },
+    { value: 'oled', label: 'themeOled', icon: 'i-mdi-brightness-2' },
+    { value: 'rubiks', label: 'themeRubiks', icon: 'i-mdi-cube' },
+    { value: 'dracula', label: 'themeDracula', icon: 'i-mdi-bat' },
+    { value: 'nord', label: 'themeNord', icon: 'i-mdi-snowflake' },
+    { value: 'solarized', label: 'themeSolarized', icon: 'i-mdi-weather-sunny' },
+    { value: 'solarizedLight', label: 'themeSolarizedLight', icon: 'i-mdi-brightness-5' },
+    { value: 'gruvbox', label: 'themeGruvbox', icon: 'i-mdi-pine-tree' },
+    { value: 'gruvboxLight', label: 'themeGruvboxLight', icon: 'i-mdi-pine-tree-variant' },
+    { value: 'monokai', label: 'themeMonokai', icon: 'i-mdi-palette-swatch' },
+    { value: 'onedark', label: 'themeOnedark', icon: 'i-mdi-atom' },
+    { value: 'tokyonight', label: 'themeTokyonight', icon: 'i-mdi-city' },
+    { value: 'tokyonightDay', label: 'themeTokyonightDay', icon: 'i-mdi-city-variant' },
+    { value: 'catppuccin', label: 'themeCatppuccin', icon: 'i-mdi-cat' },
+    { value: 'catppuccinLatte', label: 'themeCatppuccinLatte', icon: 'i-mdi-coffee' },
+    { value: 'nightowl', label: 'themeNightowl', icon: 'i-mdi-owl' },
+    { value: 'synthwave', label: 'themeSynthwave', icon: 'i-mdi-sine-wave' },
+    { value: 'rosepine', label: 'themeRosepine', icon: 'i-mdi-flower' },
+    { value: 'rosepineDawn', label: 'themeRosepineDawn', icon: 'i-mdi-flower-tulip' },
+    { value: 'ayu', label: 'themeAyu', icon: 'i-mdi-moon-waning-crescent' },
+    { value: 'everforest', label: 'themeEverforest', icon: 'i-mdi-tree' },
+    { value: 'kanagawa', label: 'themeKanagawa', icon: 'i-mdi-waves' },
+    { value: 'palenight', label: 'themePalenight', icon: 'i-mdi-weather-night-partly-cloudy' },
+    { value: 'horizon', label: 'themeHorizon', icon: 'i-mdi-weather-sunset' },
+    { value: 'cobalt', label: 'themeCobalt', icon: 'i-mdi-lightning-bolt' },
+    { value: 'aura', label: 'themeAura', icon: 'i-mdi-flare' },
+    { value: 'poimandres', label: 'themePoimandres', icon: 'i-mdi-hexagon-multiple' },
+    { value: 'github', label: 'themeGithub', icon: 'i-mdi-github' },
+    { value: 'githubLight', label: 'themeGithubLight', icon: 'i-mdi-github' },
 ]
+
+/** CSS that maps every theme to the Nuxt UI tokens, keyed by `html[data-theme]`. */
+export function themesCss(): string {
+    return Object.entries(themes)
+        .map(([name, theme]) => {
+            const vars = Object.entries(theme.vars).map(([k, v]) => `${k}:${v}`).join(';')
+            return `html[data-theme="${name}"]{color-scheme:${theme.dark ? 'dark' : 'light'};${vars}}`
+        })
+        .join('\n')
+}
+
+export function isThemeName(name: string): name is ThemeName {
+    return Object.hasOwn(themes, name)
+}

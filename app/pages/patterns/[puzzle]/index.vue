@@ -40,56 +40,38 @@ function openDetails(pattern: Pattern) {
 </script>
 
 <template>
-  <v-container class="py-6" style="max-width: 1200px;">
+  <div class="mx-auto flex w-full max-w-7xl flex-col gap-6">
     <JsonldPatternsPuzzle :puzzle-id="puzzleId" :patterns="patterns!" />
-    <v-btn variant="text" class="mb-2 px-2 text-none" prepend-icon="mdi-arrow-left" :to="localePath('/patterns')">
-      {{ t('patterns.title') }}
-    </v-btn>
 
-    <LayoutsPageHeader :title="t(`patterns.${puzzleId}.header.title`)"
-      :subtitle="t(`patterns.${puzzleId}.header.subtitle`)">
-      <template #append>
-        <span class="patterns-count d-inline-flex align-center ga-2 text-body-medium font-weight-medium">
-          <v-icon icon="mdi-view-grid-outline" size="18" />
-          {{ t('patterns.patternCount', patterns!.length) }}
-        </span>
+    <UPageHeader :title="t(`patterns.${puzzleId}.header.title`)" :description="t(`patterns.${puzzleId}.header.subtitle`)"
+      class="py-0 border-none">
+      <template #headline>
+        <UButton :label="t('patterns.title')" icon="i-mdi-arrow-left" color="neutral" variant="link" class="px-0"
+          :to="localePath('/patterns')" />
       </template>
-    </LayoutsPageHeader>
+      <template #links>
+        <UBadge :label="t('patterns.patternCount', patterns!.length)" icon="i-mdi-view-grid-outline" color="neutral"
+          variant="subtle" size="lg" />
+      </template>
+    </UPageHeader>
 
-    <v-alert type="info" variant="tonal" rounded="lg" density="comfortable" class="mb-6 text-body-medium"
-      icon="mdi-lightbulb-on-outline">
-      {{ t('patterns.tip') }}
-    </v-alert>
+    <UAlert :description="t('patterns.tip')" icon="i-mdi-lightbulb-on-outline" color="info" variant="subtle" />
 
-    <v-chip-group v-model="difficulty" class="mb-4" selected-class="text-primary">
-      <v-chip v-for="value in difficulties" :key="value" :value="value" variant="outlined" filter>
-        {{ t(`patterns.difficulty.${value}`) }}
-      </v-chip>
-    </v-chip-group>
+    <div class="flex flex-wrap gap-2">
+      <UButton v-for="value in difficulties" :key="value" :label="t(`patterns.difficulty.${value}`)"
+        :color="difficulty === value ? 'primary' : 'neutral'" :variant="difficulty === value ? 'soft' : 'outline'"
+        :icon="difficulty === value ? 'i-mdi-check' : undefined" class="rounded-full"
+        @click="difficulty = difficulty === value ? undefined : value" />
+    </div>
 
-    <v-row>
-      <v-col v-for="pattern in filteredPatterns" :key="pattern.id" cols="12" sm="6" lg="4" xl="3">
-        <PatternCard :pattern="pattern" @details="openDetails" />
-      </v-col>
-    </v-row>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <PatternCard v-for="pattern in filteredPatterns" :key="pattern.id" :pattern="pattern" @details="openDetails" />
+    </div>
 
-    <v-card v-if="!filteredPatterns.length" variant="tonal" rounded="lg" class="pa-6 text-center text-medium-emphasis">
-      <v-icon icon="mdi-cube-outline" size="40" class="mb-2 d-block mx-auto" />
-      {{ t('patterns.empty') }}
-    </v-card>
+    <UEmpty v-if="!filteredPatterns.length" :title="t('patterns.empty')" icon="i-mdi-cube-outline" />
 
-    <PatternDetailsDialog v-model="detailsOpen" :pattern="selectedPattern" :cube-definition="puzzle" />
-  </v-container>
+    <PatternDetailsDialog v-model="detailsOpen" :pattern="selectedPattern" />
+  </div>
 </template>
-
-<style scoped lang="scss">
-.patterns-count {
-  padding: 6px 12px;
-  border-radius: 999px;
-  color: rgba(var(--v-theme-on-surface), 0.75);
-  background: rgba(var(--v-theme-on-surface), 0.05);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-}
-</style>
 
 <i18n src="./index.i18n.json"></i18n>

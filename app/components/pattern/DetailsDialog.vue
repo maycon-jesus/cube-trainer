@@ -1,37 +1,33 @@
 <template>
-  <v-dialog v-model="model" max-width="600" scrollable>
-    <v-card v-if="pattern">
-      <template #title>
-        <div class="d-flex align-center ga-2">
-          <span class="text-title-large font-weight-bold">{{ name }}</span>
-          <v-chip size="x-small" variant="tonal" :color="difficultyColor">
-            {{ t(`patterns.difficulty.${pattern.difficulty}`) }}
-          </v-chip>
-        </div>
-      </template>
+  <UModal v-model:open="model" :ui="{ footer: 'justify-end' }" scrollable>
+    <template #title>
+      <span class="flex items-center gap-2">
+        {{ name }}
+        <UBadge v-if="pattern" :label="t(`patterns.difficulty.${pattern.difficulty}`)" :color="difficultyColor"
+          variant="subtle" size="sm" />
+      </span>
+    </template>
 
-      <template #text>
-        <div class="pattern-details__preview d-flex align-center justify-center rounded-lg pa-4 mb-4">
-          <nuxt-img :src="pattern.imageUrl" :alt="name" width="320" height="320"
-            class="pattern-details__net rounded-lg" />
+    <template #body>
+      <div v-if="pattern" class="flex flex-col gap-4">
+        <div class="flex justify-center rounded-lg bg-elevated/50 p-4">
+          <NuxtImg :src="pattern.imageUrl" :alt="name" width="320" height="320"
+            class="h-auto w-full max-w-[320px] rounded-lg" />
         </div>
 
-        <p v-if="description" class="text-body-medium text-medium-emphasis mb-4">
-          {{ description }}
-        </p>
+        <p v-if="description" class="text-sm text-muted">{{ description }}</p>
 
         <PatternMoveList :title="t('patterns.algorithm')" :subtitle="t('patterns.fromSolved')"
           :moves="pattern.algorithm" />
-
-        <PatternMoveList class="mt-3" :title="t('patterns.reverse')" :subtitle="t('patterns.backToSolved')"
+        <PatternMoveList :title="t('patterns.reverse')" :subtitle="t('patterns.backToSolved')"
           :moves="reverseAlgorithm" />
-      </template>
+      </div>
+    </template>
 
-      <template #actions>
-        <v-btn color="primary" @click="model = false">{{ t('patterns.close') }}</v-btn>
-      </template>
-    </v-card>
-  </v-dialog>
+    <template #footer>
+      <UButton :label="t('patterns.close')" @click="model = false" />
+    </template>
+  </UModal>
 </template>
 
 <script setup lang="ts">
@@ -44,28 +40,8 @@ const props = defineProps<{
 }>()
 const model = defineModel<boolean>()
 
-const name = computed(() => props.pattern ? props.pattern.name : '')
-const description = computed(() => props.pattern ? props.pattern.description : '')
+const name = computed(() => props.pattern?.name ?? '')
+const description = computed(() => props.pattern?.description ?? '')
 const reverseAlgorithm = computed(() => props.pattern ? puzzlesDefinition[props.pattern.puzzleId]?.invertScramble?.(props.pattern.algorithm) ?? '' : '')
-
-const difficultyColors: Record<PatternDifficulty, string> = {
-  easy: 'success',
-  medium: 'warning',
-  hard: 'error',
-}
-const difficultyColor = computed(() => props.pattern ? difficultyColors[props.pattern.difficulty] : undefined)
+const difficultyColor = computed(() => props.pattern ? patternDifficultyColor(props.pattern.difficulty) : undefined)
 </script>
-
-<style scoped lang="scss">
-.pattern-details__preview {
-  background:
-    radial-gradient(130% 100% at 50% -10%, rgba(var(--v-theme-primary), 0.16), transparent 65%),
-    rgba(var(--v-theme-on-surface), 0.035);
-}
-
-.pattern-details__net {
-  width: 100%;
-  max-width: 320px;
-  height: auto;
-}
-</style>

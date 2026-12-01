@@ -1,75 +1,32 @@
 <template>
-    <v-container class="py-6">
-        <!-- Header -->
-        <LayoutsPageHeader :title="t('title')" :subtitle="t('subtitle')">
-            <template #append>
-                <div class="filters d-flex flex-wrap ga-3">
-                    <SolveTypeSelector v-model="type" show-all-option />
-                    <SessionSelector v-model="sessionId" show-all-option />
-                    <CubeSelector v-model="puzzle" show-all-option />
-                </div>
-            </template>
-        </LayoutsPageHeader>
+    <div class="flex flex-col gap-4">
+        <UPageHeader :title="t('title')" :description="t('subtitle')" class="mb-2 py-0 border-none" />
 
-        <!-- Headline KPIs -->
+        <div class="grid gap-3 sm:grid-cols-3">
+            <SolveTypeSelector v-model="type" show-all-option />
+            <SessionSelector v-model="sessionId" show-all-option />
+            <CubeSelector v-model="puzzle" show-all-option />
+        </div>
+
         <StatsKpiRow :solves="solves" />
+        <StatsTimeSpent :solves="solves" />
 
-        <!-- Time spent -->
-        <v-row density="comfortable">
-            <v-col cols="12">
-                <StatsTimeSpent :solves="solves" />
-            </v-col>
-        </v-row>
+        <div class="grid gap-4 lg:grid-cols-2">
+            <StatsBestAverages :solves="solves" />
+            <StatsStreakTracker :solves="solves" />
+        </div>
 
-        <!-- Averages + streaks -->
-        <v-row density="comfortable">
-            <v-col cols="12" lg="6">
-                <StatsBestAverages :solves="solves" />
-            </v-col>
-            <v-col cols="12" lg="6">
-                <StatsStreakTracker :solves="solves" />
-            </v-col>
-        </v-row>
+        <StatsTimeOfDay :solves="solves" />
 
-        <!-- Time of day -->
-        <v-row density="comfortable">
-            <v-col cols="12">
-                <StatsTimeOfDay :solves="solves" />
-            </v-col>
-        </v-row>
+        <div class="grid gap-4 md:grid-cols-3">
+            <StatsPerformanceOverTime :solves="solves" class="md:col-span-2" />
+            <StatsDistribution :solves="solves" />
+        </div>
 
-        <!-- Performance + distribution -->
-        <v-row density="comfortable">
-            <v-col cols="12" md="8">
-                <StatsPerformanceOverTime :solves="solves" />
-            </v-col>
-            <v-col cols="12" md="4">
-                <StatsDistribution :solves="solves" />
-            </v-col>
-        </v-row>
-
-        <!-- Solves per puzzle -->
-        <v-row density="comfortable">
-            <v-col cols="12">
-                <StatsSolvesByPuzzle :solves="solvesAllPuzzles" />
-            </v-col>
-        </v-row>
-
-        <!-- Practice calendar -->
-        <v-row density="comfortable">
-            <v-col cols="12">
-                <StatsPracticeCalendar :solves="solves" />
-            </v-col>
-        </v-row>
-
-        <!-- Personal best journey -->
-        <v-row density="comfortable">
-            <v-col cols="12">
-                <StatsPersonalBestJourney :solves="solves" />
-            </v-col>
-        </v-row>
-
-    </v-container>
+        <StatsSolvesByPuzzle :solves="solvesAllPuzzles" />
+        <StatsPracticeCalendar :solves="solves" />
+        <StatsPersonalBestJourney :solves="solves" />
+    </div>
 </template>
 
 <script setup lang="ts">
@@ -131,14 +88,5 @@ watch(filter, loadSolves)
 onMounted(loadSolves)
 </script>
 
-<style scoped>
-.filters {
-    min-width: 260px;
-}
-
-.filters :deep(.v-select) {
-    min-width: 180px;
-}
-</style>
 
 <i18n src="./stats.i18n.json"></i18n>

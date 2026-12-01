@@ -1,25 +1,19 @@
 <template>
-  <section v-if="patterns?.length" class="mb-10">
-    <div class="d-flex align-center ga-3 mb-4">
-      <span class="pattern-section__icon-box d-inline-flex align-center justify-center flex-shrink-0 rounded-lg">
-        <IconPuzzle :puzzle-id="puzzle.id" class="pattern-section__icon" />
+  <section v-if="patterns?.length" class="flex flex-col gap-4">
+    <div class="flex flex-wrap items-center gap-3">
+      <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary ring ring-primary/20">
+        <IconPuzzle :puzzle-id="puzzle.id" class="size-6" />
       </span>
-      <h2 class="text-headline-small font-weight-bold mb-0 mt-0">{{ puzzle.name }}</h2>
-      <span class="text-body-medium text-medium-emphasis">
-        {{ t('patterns.patternCount', patterns.length) }}
-      </span>
-      <NuxtLink :to="localePath(`/patterns/${puzzle.id}`)"
-        class="pattern-section__link d-inline-flex align-center ga-1 ms-auto text-body-medium font-weight-medium text-decoration-none">
-        {{ t('patterns.viewAll') }}
-        <v-icon icon="mdi-arrow-right" size="16" class="pattern-section__arrow" />
-      </NuxtLink>
+      <h2 class="text-2xl font-bold text-highlighted">{{ puzzle.name }}</h2>
+      <span class="text-sm text-muted">{{ t('patterns.patternCount', patterns.length) }}</span>
+      <UButton :label="t('patterns.viewAll')" trailing-icon="i-mdi-arrow-right" color="neutral" variant="link"
+        class="ms-auto" :to="localePath(`/patterns/${puzzle.id}`)" />
     </div>
 
-    <v-row>
-      <v-col v-for="pattern in previewPatterns" :key="pattern.id" cols="12" sm="6" lg="4" xl="3">
-        <PatternCard :pattern="pattern" @details="emit('details', $event, puzzle.id)" />
-      </v-col>
-    </v-row>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <PatternCard v-for="pattern in previewPatterns" :key="pattern.id" :pattern="pattern"
+        @details="emit('details', $event, puzzle.id)" />
+    </div>
   </section>
 </template>
 
@@ -41,35 +35,3 @@ const { data: patterns } = await useFetch<Pattern[]>(() => `/api/${locale.value}
 
 const previewPatterns = computed(() => (patterns.value ?? []).slice(0, PREVIEW_COUNT))
 </script>
-
-<style scoped lang="scss">
-.pattern-section__icon-box {
-  width: 40px;
-  height: 40px;
-  background: rgba(var(--v-theme-primary), 0.12);
-  border: 1px solid rgba(var(--v-theme-primary), 0.18);
-}
-
-.pattern-section__icon {
-  width: 24px;
-  height: 24px;
-  color: rgb(var(--v-theme-primary));
-}
-
-.pattern-section__link {
-  color: rgba(var(--v-theme-on-surface), 0.7);
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: rgb(var(--v-theme-primary));
-
-    .pattern-section__arrow {
-      transform: translateX(3px);
-    }
-  }
-}
-
-.pattern-section__arrow {
-  transition: transform 0.2s ease;
-}
-</style>

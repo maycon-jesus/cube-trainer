@@ -5,6 +5,7 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+  vue-demi: false
 overrides:
   '@nuxt/nitro-server@>=4.6.0 <4.6.4': ^4.6.4
   '@nuxt/schema@>=3.5.0 <4.6.4': ^4.6.4

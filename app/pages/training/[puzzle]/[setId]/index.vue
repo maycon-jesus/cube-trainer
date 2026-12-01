@@ -1,17 +1,18 @@
 <template>
-  <v-container class="py-6" style="max-width: 1200px;">
-    <v-btn variant="text" class="mb-2 px-2 text-none" prepend-icon="mdi-arrow-left"
-      :to="localePath(`/training/${puzzleId}`)">
-      {{ t(`training.${puzzleId}.header.title`) }}
-    </v-btn>
-    <TrainingSection v-if="trainingSet" :set="trainingSet" :algorithms="algorithms" :selected-ids="selectedIds"
-      @add-to-list="toggleSelection" @train="trainSingle" @train-set="trainSet" />
+  <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 pb-24">
+    <TrainingSection v-if="trainingSet" :set="trainingSet" :algorithms="algorithms ?? []" :selected-ids="selectedIds"
+      @add-to-list="toggleSelection" @train="trainSingle" @train-set="trainSet">
+      <template #headline>
+        <UButton :label="t(`training.${puzzleId}.header.title`)" icon="i-mdi-arrow-left" color="neutral"
+          variant="link" class="px-0" :to="localePath(`/training/${puzzleId}`)" />
+      </template>
+    </TrainingSection>
 
     <TrainingSelectionToolbar :count="selectedAlgorithms.length" @train="trainSelected" @clear="clearSelection"
       @create-playlist="playlistDialogOpen = true" />
 
     <TrainingPlaylistDialog v-model="playlistDialogOpen" :preset="playlistPreset" @saved="onPlaylistSaved" />
-  </v-container>
+  </div>
 </template>
 
 <script setup lang="ts">

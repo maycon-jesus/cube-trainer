@@ -1,48 +1,27 @@
 <template>
-  <v-card class="playlist-card d-flex flex-column h-100" rounded="lg" border flat>
-    <div class="pa-4 d-flex flex-column flex-fill">
-      <div class="d-flex align-center ga-3 mb-3">
-        <span class="playlist-card__icon-box d-inline-flex align-center justify-center flex-shrink-0 rounded-lg">
-          <IconPuzzle :puzzle-id="props.playlist.puzzleId"/>
-        </span>
-        <div class="flex-fill" style="min-width: 0;">
-          <h3 class="text-title-medium font-weight-bold mb-0 text-truncate">{{ playlist.name }}</h3>
-          <span class="text-body-medium text-medium-emphasis">{{ puzzle?.name }}</span>
-        </div>
-      </div>
-
-      <v-chip size="small" variant="tonal" class="align-self-start mb-4" prepend-icon="mdi-view-grid-outline">
-        {{ t('training.caseCount', playlist.trainingCases.length) }}
-      </v-chip>
-
-      <div class="d-flex align-center justify-end ga-2 mt-auto">
-        <v-btn
-          icon="mdi-pencil-outline"
-          variant="text"
-          size="small"
-          :aria-label="t('training.playlists.edit')"
-          @click="$emit('edit', playlist)"
-        />
-        <v-btn
-          icon="mdi-delete-outline"
-          variant="text"
-          size="small"
-          color="error"
-          :aria-label="t('training.playlists.delete')"
-          @click="$emit('delete', playlist)"
-        />
-        <v-btn
-          color="primary"
-          variant="flat"
-          rounded="pill"
-          prepend-icon="mdi-play"
-          @click="$emit('train', playlist)"
-        >
-          {{ t('training.train') }}
-        </v-btn>
+  <UCard class="transition hover:-translate-y-0.5 hover:shadow-lg hover:ring-primary/50"
+    :ui="{ root: 'flex flex-col', body: 'flex flex-1 flex-col gap-4 p-4 sm:p-4' }">
+    <div class="flex items-center gap-3">
+      <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary ring ring-primary/20">
+        <IconPuzzle :puzzle-id="props.playlist.puzzleId" class="size-6" />
+      </span>
+      <div class="min-w-0 flex-1">
+        <h3 class="truncate font-bold text-highlighted">{{ playlist.name }}</h3>
+        <span class="text-sm text-muted">{{ puzzle?.name }}</span>
       </div>
     </div>
-  </v-card>
+
+    <UBadge :label="t('training.caseCount', playlist.trainingCases.length)" icon="i-mdi-view-grid-outline"
+      color="neutral" variant="subtle" class="self-start" />
+
+    <div class="mt-auto flex items-center justify-end gap-2">
+      <UButton icon="i-mdi-pencil-outline" color="neutral" variant="ghost" :aria-label="t('training.playlists.edit')"
+        @click="$emit('edit', playlist)" />
+      <UButton icon="i-mdi-delete-outline" color="error" variant="ghost" :aria-label="t('training.playlists.delete')"
+        @click="$emit('delete', playlist)" />
+      <UButton :label="t('training.train')" icon="i-mdi-play" class="rounded-full" @click="$emit('train', playlist)" />
+    </div>
+  </UCard>
 </template>
 
 <script setup lang="ts">
@@ -58,26 +37,5 @@ defineEmits<{
   (e: 'train' | 'edit' | 'delete', playlist: TrainingPlaylist): void
 }>()
 
-const {data: puzzle} = await useApiGetPuzzle().useAsyncData(props.playlist.puzzleId)
+const { data: puzzle } = await useApiGetPuzzle().useAsyncData(props.playlist.puzzleId)
 </script>
-
-<style scoped lang="scss">
-@use '../../assets/mixins' as mixins;
-
-.playlist-card {
-  @include mixins.hover-primary-border;
-}
-
-.playlist-card__icon-box {
-  width: 40px;
-  height: 40px;
-  background: rgba(var(--v-theme-primary), 0.12);
-  border: 1px solid rgba(var(--v-theme-primary), 0.18);
-}
-
-.playlist-card__icon {
-  width: 24px;
-  height: 24px;
-  color: rgb(var(--v-theme-primary));
-}
-</style>

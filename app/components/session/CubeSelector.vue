@@ -1,25 +1,14 @@
 <template>
-    <v-select v-model="model" :label="t('puzzle.label')" :items="items" hide-details item-title="title"
-        item-value="value" item-icon="icon">
-        <template #selection="{ item }">
-            <v-icon class="mr-2" v-if="item">
-                <IconPuzzle :puzzle-id="item.value" />
-            </v-icon>
-            <span>{{ item.title }}</span>
-        </template>
-        <template #item="{ item, props: attrs }">
-            <v-list-item v-bind="attrs">
-                <template #prepend>
-                    <v-icon>
-                        <IconPuzzle :puzzle-id="item.value" />
-                    </v-icon>
-                </template>
-                <template #title>
-                    {{ item.title }}
-                </template>
-            </v-list-item>
-        </template>
-    </v-select>
+    <UFormField :label="t('puzzle.label')">
+        <USelect v-model="model" :items="items" class="w-full">
+            <template #leading>
+                <IconPuzzle v-if="model" :puzzle-id="model" class="size-5" />
+            </template>
+            <template #item-leading="{ item }">
+                <IconPuzzle :puzzle-id="item.value" class="size-5" />
+            </template>
+        </USelect>
+    </UFormField>
 </template>
 
 <script setup lang="ts">
@@ -35,21 +24,13 @@ const { data: puzzles } = await useApiGetPuzzles().useAsyncData()
 
 type Item = {
     value: string
-    title: string
+    label: string
 }
 
 const items = computed<Item[]>(() => {
-    const all: Item[] = puzzles.value?.map((cube) => {
-        return {
-            value: cube.id,
-            title: cube.name
-        }
-    }) ?? []
+    const all: Item[] = puzzles.value?.map((cube) => ({ value: cube.id, label: cube.name })) ?? []
     if (props.showAllOption) {
-        all.unshift({
-            title: t('puzzle.all'),
-            value: ALL_PUZZLES,
-        })
+        all.unshift({ label: t('puzzle.all'), value: ALL_PUZZLES })
     }
     return all
 })

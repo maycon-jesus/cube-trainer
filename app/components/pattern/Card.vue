@@ -1,38 +1,30 @@
 <template>
-  <v-card class="pattern-card d-flex flex-column h-100" rounded="lg" border flat role="button" tabindex="0"
-    :aria-label="pattern.name" @click="$emit('details', pattern)"
-    @keydown.enter.self.prevent="$emit('details', pattern)" @keydown.space.self.prevent="$emit('details', pattern)">
-    <div class="pattern-card__preview pa-4 d-flex align-center justify-center">
-      <nuxt-img :src="pattern.imageUrl" :alt="pattern.name" width="220" height="220"
-        class="pattern-card__net rounded-lg" loading="lazy" />
+  <UCard as="article" role="button" tabindex="0" :aria-label="pattern.name"
+    class="group cursor-pointer transition hover:-translate-y-0.5 hover:shadow-lg hover:ring-primary/50"
+    :ui="{ root: 'flex flex-col', header: 'relative flex justify-center bg-elevated/50 p-4 sm:p-4', body: 'flex flex-1 flex-col gap-2 p-4 sm:p-4' }"
+    @click="$emit('details', pattern)" @keydown.enter.self.prevent="$emit('details', pattern)"
+    @keydown.space.self.prevent="$emit('details', pattern)">
+    <template #header>
+      <NuxtImg :src="pattern.imageUrl" :alt="pattern.name" width="220" height="220" loading="lazy"
+        class="h-auto w-full max-w-[220px] rounded-lg" />
+      <UBadge :label="t('patterns.moveCount', moveCount)" icon="i-mdi-rotate-3d-variant" color="neutral"
+        variant="outline" size="sm" class="absolute top-2.5 right-2.5 rounded-full backdrop-blur" />
+    </template>
 
-      <span class="pattern-card__badge d-inline-flex align-center ga-1 text-body-small font-weight-medium">
-        <v-icon size="13" icon="mdi-rotate-3d-variant" aria-hidden="true" />
-        {{ t('patterns.moveCount', moveCount) }}
-      </span>
+    <div class="flex items-center gap-2">
+      <h3 class="font-bold text-highlighted">{{ pattern.name }}</h3>
+      <UBadge :label="t(`patterns.difficulty.${pattern.difficulty}`)" :color="difficultyColor" variant="subtle"
+        size="sm" class="ms-auto shrink-0" />
     </div>
 
-    <div class="pa-4 pt-3 d-flex flex-column flex-fill ga-2">
-      <div class="d-flex align-center ga-2">
-        <h3 class="text-title-medium font-weight-bold mb-0">{{ pattern.name }}</h3>
-        <v-chip size="x-small" variant="tonal" :color="difficultyColor" class="ms-auto flex-shrink-0">
-          {{ t(`patterns.difficulty.${pattern.difficulty}`) }}
-        </v-chip>
-      </div>
+    <p v-if="pattern.description" class="text-sm text-muted">{{ pattern.description }}</p>
 
-      <p v-if="pattern.description" class="pattern-card__description text-body-medium text-medium-emphasis mb-0">
-        {{ pattern.description }}
-      </p>
-
-      <div class="d-flex align-center ga-1 mt-auto pt-1">
-        <code class="pattern-card__algorithm text-body-medium text-on-surface px-2 py-1 rounded flex-fill">
-          {{ pattern.algorithm }}
-        </code>
-        <v-btn :icon="copied ? 'mdi-check' : 'mdi-content-copy'" :color="copied ? 'success' : undefined" variant="text"
-          size="small" :aria-label="t('patterns.copy')" @click.stop="copy(pattern.algorithm)" />
-      </div>
+    <div class="mt-auto flex items-center gap-1 pt-1">
+      <code class="flex-1 rounded-md bg-primary/10 px-2 py-1 font-mono text-sm break-words">{{ pattern.algorithm }}</code>
+      <UButton :icon="copied ? 'i-mdi-check' : 'i-mdi-content-copy'" :color="copied ? 'success' : 'neutral'"
+        variant="ghost" size="sm" :aria-label="t('patterns.copy')" @click.stop="copy(pattern.algorithm)" />
     </div>
-  </v-card>
+  </UCard>
 </template>
 
 <script setup lang="ts">
@@ -49,57 +41,5 @@ const { copied, copy } = useCopyToClipboard()
 
 const moveCount = computed(() => countMoves(props.pattern.algorithm))
 
-const difficultyColors: Record<PatternDifficulty, string> = {
-  easy: 'success',
-  medium: 'warning',
-  hard: 'error',
-}
-const difficultyColor = computed(() => difficultyColors[props.pattern.difficulty])
+const difficultyColor = computed(() => patternDifficultyColor(props.pattern.difficulty))
 </script>
-
-<style scoped lang="scss">
-@use '../../assets/mixins' as mixins;
-@use '../../assets/variables' as vars;
-
-.pattern-card {
-  cursor: pointer;
-  @include mixins.hover-primary-border;
-}
-
-.pattern-card__preview {
-  position: relative;
-  background:
-    radial-gradient(130% 100% at 50% -10%, rgba(var(--v-theme-primary), 0.16), transparent 65%),
-    rgba(var(--v-theme-on-surface), 0.035);
-  border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.06);
-}
-
-.pattern-card__net {
-  width: 100%;
-  max-width: 220px;
-  height: auto;
-}
-
-.pattern-card__badge {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 3px 9px 3px 7px;
-  border-radius: 999px;
-  color: rgba(var(--v-theme-on-surface), 0.85);
-  background: rgba(var(--v-theme-surface), 0.72);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-  backdrop-filter: blur(6px);
-}
-
-.pattern-card__description {
-  line-height: 1.4;
-}
-
-.pattern-card__algorithm {
-  font-family: vars.$font-family-mono;
-  background: rgba(var(--v-theme-primary), 0.08);
-  white-space: normal;
-  word-break: break-word;
-}
-</style>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { DropdownMenuItem } from '@nuxt/ui'
 import { useConfigStore } from '~/stores/db/config'
 import { useSessionsStore, type Session } from '~/stores/db/sessions'
 import { useSolvesStore, type Solve } from '~/stores/db/solves'
@@ -105,139 +106,84 @@ function openDelete(session: Session) {
   deleteTarget.value = session
   deleteDialog.value = true
 }
+
+function menuItems(session: Session): DropdownMenuItem[] {
+  return [
+    { label: t('sessions.setCurrent'), icon: 'i-mdi-check-circle-outline', disabled: isCurrent(session), onSelect: () => setCurrent(session) },
+    { label: t('sessions.rename'), icon: 'i-mdi-pencil-outline', onSelect: () => openRename(session) },
+    { label: t('sessions.delete'), icon: 'i-mdi-delete-outline', color: 'error', onSelect: () => openDelete(session) },
+  ]
+}
+
+function sessionStatCells(session: Session) {
+  const stats = statsFor(session)
+  return [
+    { label: t('sessions.solves'), value: stats.count },
+    { label: t('statLabels.mo3'), value: formatMs(stats.mo3) },
+    { label: t('statLabels.ao5'), value: formatMs(stats.ao5) },
+    { label: t('statLabels.ao12'), value: formatMs(stats.ao12) },
+  ]
+}
 </script>
 
 <template>
-  <v-container class="py-6" style="max-width: 960px">
-    <!-- Header -->
-    <div class="d-flex flex-wrap align-center justify-space-between ga-4 mb-6">
-      <div>
-        <h1 class="text-h5 font-weight-bold">{{ t('nav.sessions') }}</h1>
-        <p class="text-body-2 text-medium-emphasis mb-0">{{ t('sessions.subtitle') }}</p>
-      </div>
-      <v-btn color="primary" prepend-icon="mdi-plus" @click="openCreate">
-        {{ t('sessions.new') }}
-      </v-btn>
-    </div>
+  <div class="mx-auto flex w-full max-w-5xl flex-col gap-6">
+    <UPageHeader :title="t('seo.sessions.title')" :description="t('sessions.subtitle')" class="py-0 border-none">
+      <template #links>
+        <UButton :label="t('sessions.new')" icon="i-mdi-plus" @click="openCreate" />
+      </template>
+    </UPageHeader>
 
     <!-- Overview -->
-    <v-row density="comfortable" class="mb-4">
-      <v-col cols="6">
-        <v-card variant="tonal" color="primary">
-          <v-card-text class="d-flex align-center ga-4">
-            <v-avatar variant="tonal" color="primary">
-              <v-icon icon="mdi-folder-multiple-outline" />
-            </v-avatar>
-            <div>
-              <div class="text-h5 font-weight-bold">{{ sessions.length }}</div>
-              <div class="text-body-2">{{ t('sessions.totalSessions') }}</div>
-            </div>
-          </v-card-text>
-        </v-card>
-      </v-col>
-      <v-col cols="6">
-        <v-card variant="tonal" color="secondary">
-          <v-card-text class="d-flex align-center ga-4">
-            <v-avatar variant="tonal" color="secondary">
-              <v-icon icon="mdi-timer-outline" />
-            </v-avatar>
-            <div>
-              <div class="text-h5 font-weight-bold">{{ solvesCount }}</div>
-              <div class="text-body-2">{{ t('sessions.totalSolves') }}</div>
-            </div>
-          </v-card-text>
-        </v-card>
-      </v-col>
-    </v-row>
+    <div class="grid grid-cols-2 gap-4">
+      <UPageCard :title="String(sessions.length)" :description="t('sessions.totalSessions')"
+        icon="i-mdi-folder-multiple-outline" variant="soft" orientation="horizontal"
+        :ui="{ title: 'text-2xl', leadingIcon: 'text-primary' }" />
+      <UPageCard :title="String(solvesCount)" :description="t('sessions.totalSolves')" icon="i-mdi-timer-outline"
+        variant="soft" orientation="horizontal" :ui="{ title: 'text-2xl', leadingIcon: 'text-secondary' }" />
+    </div>
 
     <!-- Session cards -->
-    <v-row density="comfortable">
-      <v-col v-for="session in sessions" :key="session.id" cols="12" sm="6">
-        <v-card class="session-card h-100 d-flex flex-column" :class="{ 'session-card--current': isCurrent(session) }">
-          <v-card-item>
-            <template #prepend>
-              <v-avatar variant="tonal" :color="isCurrent(session) ? 'primary' : undefined">
-                <v-icon icon="mdi-cube-outline" />
-              </v-avatar>
-            </template>
-            <v-card-title class="d-flex align-center ga-2">
-              <span class="text-truncate">{{ session.name }}</span>
-              <v-chip v-if="isCurrent(session)" color="primary" size="x-small" variant="flat">
-                {{ t('sessions.current') }}
-              </v-chip>
-            </v-card-title>
-            <v-card-subtitle>
-              {{ t('sessions.lastActive', { date: formatDate(statsFor(session).lastActive) }) }}
-            </v-card-subtitle>
-            <template #append>
-              <v-menu>
-                <template #activator="{ props: menuProps }">
-                  <v-btn icon="mdi-dots-vertical" variant="text" size="small" v-bind="menuProps" />
-                </template>
-                <v-list density="compact">
-                  <v-list-item prepend-icon="mdi-check-circle-outline" :disabled="isCurrent(session)"
-                    @click="setCurrent(session)">
-                    <v-list-item-title>{{ t('sessions.setCurrent') }}</v-list-item-title>
-                  </v-list-item>
-                  <v-list-item prepend-icon="mdi-pencil-outline" @click="openRename(session)">
-                    <v-list-item-title>{{ t('sessions.rename') }}</v-list-item-title>
-                  </v-list-item>
-                  <v-list-item prepend-icon="mdi-delete-outline" base-color="error" @click="openDelete(session)">
-                    <v-list-item-title>{{ t('sessions.delete') }}</v-list-item-title>
-                  </v-list-item>
-                </v-list>
-              </v-menu>
-            </template>
-          </v-card-item>
-
-          <v-card-text class="pt-0">
-            <div class="d-flex text-center">
-              <div class="flex-1-1">
-                <div class="text-caption text-medium-emphasis">{{ t('sessions.solves') }}</div>
-                <div class="text-subtitle-2 font-weight-bold">{{ statsFor(session).count }}</div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <UCard v-for="session in sessions" :key="session.id" :class="{ 'ring-primary': isCurrent(session) }"
+        :ui="{ root: 'flex flex-col', body: 'flex-1', footer: 'flex gap-2' }">
+        <template #header>
+          <div class="flex items-center gap-3">
+            <UAvatar icon="i-mdi-cube-outline" :class="isCurrent(session) ? 'bg-primary/15 text-primary' : ''" />
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="truncate font-semibold text-highlighted">{{ session.name }}</span>
+                <UBadge v-if="isCurrent(session)" :label="t('sessions.current')" size="sm" />
               </div>
-              <v-divider vertical class="mx-2" />
-              <div class="flex-1-1">
-                <div class="text-caption text-medium-emphasis">{{ t('statLabels.mo3') }}</div>
-                <div class="text-subtitle-2 font-weight-bold">{{ formatMs(statsFor(session).mo3) }}</div>
-              </div>
-              <v-divider vertical class="mx-2" />
-              <div class="flex-1-1">
-                <div class="text-caption text-medium-emphasis">{{ t('statLabels.ao5') }}</div>
-                <div class="text-subtitle-2 font-weight-bold">{{ formatMs(statsFor(session).ao5) }}</div>
-              </div>
-              <v-divider vertical class="mx-2" />
-              <div class="flex-1-1">
-                <div class="text-caption text-medium-emphasis">{{ t('statLabels.ao12') }}</div>
-                <div class="text-subtitle-2 font-weight-bold">{{ formatMs(statsFor(session).ao12) }}</div>
-              </div>
+              <p class="text-sm text-muted">
+                {{ t('sessions.lastActive', { date: formatDate(statsFor(session).lastActive) }) }}
+              </p>
             </div>
-          </v-card-text>
+            <UDropdownMenu :items="menuItems(session)">
+              <UButton icon="i-mdi-dots-vertical" color="neutral" variant="ghost" size="sm" />
+            </UDropdownMenu>
+          </div>
+        </template>
 
-          <v-spacer />
+        <div class="grid grid-cols-4 divide-x divide-default text-center">
+          <div v-for="stat in sessionStatCells(session)" :key="stat.label">
+            <div class="text-xs text-muted">{{ stat.label }}</div>
+            <div class="text-sm font-bold tabular-nums">{{ stat.value }}</div>
+          </div>
+        </div>
 
-          <v-card-actions>
-            <v-btn color="primary" variant="text" @click="openSession(session)">
-              {{ t('sessions.open') }}
-            </v-btn>
-            <v-btn v-if="!isCurrent(session)" variant="text" @click="setCurrent(session)">
-              {{ t('sessions.setCurrent') }}
-            </v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-col>
-    </v-row>
+        <template #footer>
+          <UButton :label="t('sessions.open')" variant="ghost" @click="openSession(session)" />
+          <UButton v-if="!isCurrent(session)" :label="t('sessions.setCurrent')" color="neutral" variant="ghost"
+            @click="setCurrent(session)" />
+        </template>
+      </UCard>
+    </div>
 
     <!-- Create / rename dialog -->
     <SessionCreateRenameDialog v-model="formDialog" :form-mode="formMode" :session="formTarget" @updated="reload()" />
 
     <!-- Delete confirmation -->
     <SessionDeleteDialog v-model="deleteDialog" :target="deleteTarget" @updated="reload()" />
-  </v-container>
+  </div>
 </template>
-
-<style scoped>
-.session-card--current {
-  border: 1px solid rgb(var(--v-theme-primary));
-}
-</style>

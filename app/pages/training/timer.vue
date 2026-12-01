@@ -1,71 +1,37 @@
 <template>
-  <v-container fluid class="pa-4">
-    <v-row density="comfortable">
-      <v-col cols="12" lg="4" xxl="2">
-        <v-row density="comfortable">
-          <v-col cols="12" md="6" lg="12">
-            <CustomCard :title="trainingSetName" :subtitle="trainingSetDescription">
-              <SessionSelector v-model="configStore.sessionId" />
-              <TrainingCurrentCase v-if="currentAlgorithm" :algorithm="currentAlgorithm" class="mt-4" />
-            </CustomCard>
-          </v-col>
-          <v-col v-if="display.mdAndUp.value" cols="12" md="6" lg="12">
-            <TimerStats :solves="solves" />
-          </v-col>
-          <v-col v-if="display.lgAndUp.value" cols="12">
-            <TimerSolves :solves="solves.slice(0, 12)" :session-id="configStore.sessionId" :puzzle="puzzle"
-              :type="'training'" :training-algorithm-id="currentAlgorithm?.id" @solves-updated="refreshSolves()" />
-          </v-col>
-        </v-row>
-      </v-col>
-
-      <!-- Timer column -->
-      <v-col cols="12" lg="8">
-        <!-- Scramble -->
-        <v-row density="comfortable">
-          <v-col cols="12">
-            <TimerScramble v-show="scramble" :scramble="scramble" @refresh="newScramble()" />
-          </v-col>
-        </v-row>
-
-        <!-- Timer surface -->
-        <v-row density="comfortable">
-          <v-col cols="12">
-            <Timer :scramble="scramble" :class="{ elevated: started }" :last-solve="solves[0] ?? undefined"
-              :session-id="configStore.sessionId" :type="'training'" :puzzle="puzzle"
-              :training-algorithm-id="currentAlgorithm?.id" @solve="resolved" @penalty="setLastPenalty"
-              @delete="deleteLast" @start="started = true" @stop="started = false" />
-          </v-col>
-        </v-row>
-
-        <!-- Scramble preview -->
-        <v-row density="comfortable">
-          <v-col cols="12">
-            <CustomCard v-if="puzzle === '3x3x3'" :title="$t('timer.scramble.preview')">
-              <div class="d-flex justify-center py-2">
-                <ClientOnly>
-                  <ScrambleCube :scramble="scramble" :cube-definition="cubeDefinition" class="scramble-preview" />
-                </ClientOnly>
-              </div>
-            </CustomCard>
-          </v-col>
-        </v-row>
-      </v-col>
-
-      <!-- Sidebar: times -->
-      <v-col v-if="display.mdAndDown.value" cols="12">
-        <v-row>
-          <v-col v-if="display.smAndDown.value" cols="12">
-            <TimerStats :solves="solves" />
-          </v-col>
-          <v-col cols="12">
-            <TimerSolves :solves="solves.slice(0, 12)" :session-id="configStore.sessionId" :puzzle="puzzle"
-              :type="'training'" :training-algorithm-id="currentAlgorithm?.id" @solves-updated="refreshSolves()" />
-          </v-col>
-        </v-row>
-      </v-col>
-    </v-row>
-  </v-container>
+  <TimerLayout>
+    <template #selector>
+      <CustomCard :title="trainingSetName" :subtitle="trainingSetDescription">
+        <SessionSelector v-model="configStore.sessionId" />
+        <TrainingCurrentCase v-if="currentAlgorithm" :algorithm="currentAlgorithm" class="mt-4" />
+      </CustomCard>
+    </template>
+    <template #stats>
+      <TimerStats :solves="solves" />
+    </template>
+    <template #solves>
+      <TimerSolves :solves="solves.slice(0, 12)" :session-id="configStore.sessionId" :puzzle="puzzle"
+        :type="'training'" :training-algorithm-id="currentAlgorithm?.id" @solves-updated="refreshSolves()" />
+    </template>
+    <template v-if="scramble" #scramble>
+      <TimerScramble :scramble="scramble" @refresh="newScramble()" />
+    </template>
+    <template #timer>
+      <Timer :scramble="scramble" :class="{ 'fixed inset-0 z-50 rounded-none ring-8 ring-primary': started }"
+        :last-solve="solves[0] ?? undefined" :session-id="configStore.sessionId" :type="'training'" :puzzle="puzzle"
+        :training-algorithm-id="currentAlgorithm?.id" @solve="resolved" @penalty="setLastPenalty"
+        @delete="deleteLast" @start="started = true" @stop="started = false" />
+    </template>
+    <template v-if="puzzle === '3x3x3'" #preview>
+      <CustomCard :title="$t('timer.scramble.preview')">
+        <div class="flex justify-center py-2">
+          <ClientOnly>
+            <ScrambleCube :scramble="scramble" :cube-definition="cubeDefinition" class="h-auto w-full max-w-[340px]" />
+          </ClientOnly>
+        </div>
+      </CustomCard>
+    </template>
+  </TimerLayout>
 </template>
 
 <script setup lang="ts">
@@ -77,7 +43,6 @@ import { puzzlesDefinition } from '~~/lib/puzzle/puzzlesDefinition'
 const solvesStore = useSolvesStore()
 const configStore = useConfigStore()
 const customTimerStore = useCustomTimerStore()
-const display = useDisplay()
 const localePath = useLocalePath()
 
 usePageSeo('index', { suffix: false })
@@ -158,22 +123,3 @@ watch([() => configStore.sessionId, () => trainingSet.value?.id], async () => {
 const trainingSetName = computed(() => trainingSet.value?.name ?? '')
 const trainingSetDescription = computed(() => trainingSet.value?.description || undefined)
 </script>
-
-<style scoped>
-.elevated {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 99vw;
-  height: 99vh;
-  z-index: 10000;
-  border: 0.5rem solid rgb(var(--v-theme-primary));
-}
-
-.scramble-preview {
-  width: 100%;
-  max-width: 340px;
-  height: auto;
-}
-</style>

@@ -6,7 +6,7 @@ import { trainingPlaylistsDb } from '~/stores/db/trainingPlaylists'
 
 // TODO(legacy-db): remove together with app/migrations/legacy-v1 once the old layout is dropped.
 // Async plugins are awaited before the app mounts, so no store touches IndexedDB before this ends.
-// Uses the store databases directly: the stores need a component setup context (useTheme).
+// Uses the store databases directly, so it does not depend on the Pinia stores being set up.
 export default defineNuxtPlugin({
     name: 'legacy-db-migration',
     async setup() {

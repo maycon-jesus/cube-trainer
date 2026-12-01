@@ -1,34 +1,33 @@
 <template>
-  <v-card class="timer-surface d-flex flex-column align-center justify-center flex-grow-1 pa-4" :class="`is-${phase}`"
+  <UCard class="cursor-pointer select-none transition-[box-shadow,background-color] duration-200"
+    :class="surfaceClass"
+    :ui="{ root: 'ring-2', body: 'min-h-[340px] flex flex-col items-center justify-center p-4 sm:p-4' }"
     @touchstart.prevent="onTouchStart" @touchend.prevent="onTouchEnd">
-    <div class="timer-value font-weight-bold" :class="timerColor">
+    <div class="text-[clamp(3.5rem,15vw,10rem)] font-bold leading-none tracking-tight tabular-nums transition"
+      :class="[timerColor, { 'scale-105': phase === 'ready' }]">
       {{ display }}
     </div>
-    <Transition name="hint-fade" mode="out-in">
-      <div v-if="showActions" key="actions" class="timer-actions mt-6" @touchstart.stop @touchend.stop>
-        <v-btn size="small" class="text-none" color="success"
-          :variant="lastSolve?.penalty === 'none' ? 'flat' : 'outlined'" @click="setPenalty('none')">
-          {{ t('timer.actions.ok') }}
-        </v-btn>
-        <v-btn size="small" class="text-none" color="warning"
-          :variant="lastSolve?.penalty === '+2' ? 'flat' : 'outlined'" @click="setPenalty('+2')">
-          +2
-        </v-btn>
-        <v-btn size="small" class="text-none" color="error"
-          :variant="lastSolve?.penalty === 'dnf' ? 'flat' : 'outlined'" @click="setPenalty('dnf')">
-          DNF
-        </v-btn>
-        <v-btn size="small" variant="text" color="error" icon="mdi-delete-outline" :title="t('timer.solves.remove')"
+    <Transition mode="out-in" enter-active-class="transition-opacity duration-150"
+      leave-active-class="transition-opacity duration-150" enter-from-class="opacity-0" leave-to-class="opacity-0">
+      <div v-if="showActions" key="actions" class="mt-6 flex flex-wrap items-center justify-center gap-2"
+        @touchstart.stop @touchend.stop>
+        <UButton :label="t('timer.actions.ok')" color="success" size="sm"
+          :variant="lastSolve?.penalty === 'none' ? 'solid' : 'outline'" @click="setPenalty('none')" />
+        <UButton label="+2" color="warning" size="sm" :variant="lastSolve?.penalty === '+2' ? 'solid' : 'outline'"
+          @click="setPenalty('+2')" />
+        <UButton label="DNF" color="error" size="sm" :variant="lastSolve?.penalty === 'dnf' ? 'solid' : 'outline'"
+          @click="setPenalty('dnf')" />
+        <UButton icon="i-mdi-delete-outline" color="error" variant="ghost" size="sm" :aria-label="t('timer.solves.remove')"
           @click="deleteSolve()" />
       </div>
-      <i18n-t v-else-if="phase !== 'running'" key="hint" keypath="timer.hint" tag="div" class="timer-hint mt-6"
-        scope="global">
+      <i18n-t v-else-if="phase !== 'running'" key="hint" keypath="timer.hint" tag="div"
+        class="mt-6 text-sm text-muted" scope="global">
         <template #key>
-          <kbd>{{ t('timer.hintKey') }}</kbd>
+          <UKbd :value="t('timer.hintKey')" />
         </template>
       </i18n-t>
     </Transition>
-  </v-card>
+  </UCard>
 </template>
 
 <script setup lang="ts">
@@ -87,8 +86,15 @@ const display = computed(() => {
 const timerColor = computed(() => {
   if (phase.value === 'ready') return 'text-success'
   if (phase.value === 'holding') return 'text-warning'
-  return 'text-high-emphasis'
+  return 'text-highlighted'
 })
+
+const surfaceClass = computed(() => ({
+  idle: 'ring-transparent',
+  holding: 'ring-warning/60 bg-warning/5',
+  ready: 'ring-success/70 bg-success/10 shadow-[0_0_44px] shadow-success/20',
+  running: 'ring-primary/40',
+}[phase.value]))
 
 function tick() {
   elapsed.value = performance.now() - startTime
@@ -191,74 +197,3 @@ onBeforeUnmount(() => {
   if (holdTimer) clearTimeout(holdTimer)
 })
 </script>
-
-<style lang="scss" scoped>
-.timer-surface {
-  min-height: 340px;
-  user-select: none;
-  cursor: pointer;
-  overflow: hidden;
-  border: 2px solid transparent;
-  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.timer-surface.is-holding {
-  border-color: rgba(var(--v-theme-warning), 0.55);
-  background-color: rgba(var(--v-theme-warning), 0.04);
-}
-
-.timer-surface.is-ready {
-  border-color: rgba(var(--v-theme-success), 0.7);
-  background-color: rgba(var(--v-theme-success), 0.06);
-  box-shadow: 0 0 44px rgba(var(--v-theme-success), 0.18);
-}
-
-.timer-surface.is-running {
-  border-color: rgba(var(--v-theme-primary), 0.35);
-}
-
-.timer-value {
-  font-size: clamp(3.5rem, 15vw, 10rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  transition: color 0.12s ease, transform 0.18s ease;
-}
-
-.is-ready .timer-value {
-  transform: scale(1.04);
-}
-
-.timer-hint {
-  color: rgba(var(--v-theme-on-surface), 0.6);
-  font-size: 0.9rem;
-}
-
-.timer-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-kbd {
-  background: rgba(var(--v-theme-on-surface), 0.1);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.16);
-  border-radius: 6px;
-  padding: 2px 8px;
-  font-family: inherit;
-  font-size: 0.82em;
-  font-weight: 600;
-}
-
-.hint-fade-enter-active,
-.hint-fade-leave-active {
-  transition: opacity 0.15s ease;
-}
-
-.hint-fade-enter-from,
-.hint-fade-leave-to {
-  opacity: 0;
-}
-</style>

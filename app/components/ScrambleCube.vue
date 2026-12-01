@@ -19,11 +19,5 @@ const src = computed(() => {
 </script>
 
 <template>
-  <img class="net" :src="src" :alt="props.alt">
+  <img class="inline-block" :src="src" :alt="props.alt">
 </template>
-
-<style scoped>
-.net {
-  display: inline-block;
-}
-</style>
