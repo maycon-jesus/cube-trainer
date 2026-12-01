@@ -242,6 +242,10 @@ onMounted(() => {
     void run(() => p2p.joinRoom(code))
 })
 
+onBeforeUnmount(() => {
+    p2p.disconnect()
+})
+
 async function run(op: () => Promise<void>) {
     try {
         await op()
