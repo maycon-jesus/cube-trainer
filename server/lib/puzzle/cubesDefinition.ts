@@ -56,6 +56,20 @@ export const cubesDefinition: Record<string, PuzzleDefinition> = {
         patterns: [],
         trainingSets: []
     },
+    "skewb": {
+        id: "skewb",
+        imageUrl: '',
+        name: 'name.skewb',
+        patterns: [],
+        trainingSets: []
+    },
+    "sq1": {
+        id: "sq1",
+        imageUrl: '',
+        name: 'name.sq1',
+        patterns: [],
+        trainingSets: []
+    },
     "mirror-3x3x3": {
         id: "mirror-3x3x3",
         imageUrl: '',

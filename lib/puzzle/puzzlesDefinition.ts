@@ -1,5 +1,7 @@
 import { generateScramble as generateScrambleMegaminx } from "./megaminx"
 import { generateScramble as generateScramblePyraminx } from "./pyraminx"
+import { generateScramble as generateScrambleSkewb } from "./skewb"
+import { generateScramble as generateScrambleSq1 } from "./sq1"
 import type { CubeEngine } from "./cube"
 import { Engine as Engine333 } from "./3x3x3/engine"
 import { generateScramble as generateScramble333, invertScramble as invertScramble333 } from "./3x3x3/scramble"
@@ -53,6 +55,14 @@ export const puzzlesDefinition: Record<string, PuzzleDefinition> = {
     "megaminx": {
         id: "megaminx",
         generateScramble: generateScrambleMegaminx,
+    },
+    "skewb": {
+        id: "skewb",
+        generateScramble: generateScrambleSkewb,
+    },
+    "sq1": {
+        id: "sq1",
+        generateScramble: generateScrambleSq1,
     },
     "mirror-3x3x3": {
         id: "mirror-3x3x3",
