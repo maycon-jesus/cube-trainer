@@ -140,9 +140,6 @@ export const useSolvesStore = defineStore('solves', () => {
 
   return {
     solves, ready, refresh, add, update, remove, clear, removeBySessionId, reset, load, getByTrainingAlgorithmId, getBySessionId, countBySessionId, getAllWithFilter, countWithFilter, changeSessionId,
-    count: () => db.count(),
-    exportEach: db.exportEach.bind(db),
-    importBatch: db.importBatch.bind(db),
   }
 })
 

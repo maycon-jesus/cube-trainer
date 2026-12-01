@@ -86,9 +86,6 @@ export const useSessionsStore = defineStore('sessions', () => {
 
   return {
     sessions, getSession, getLastSession, ready, refresh, add, update, remove, clear, load, reset, getAll,
-    count: () => db.count(),
-    exportEach: db.exportEach.bind(db),
-    importBatch: db.importBatch.bind(db),
   }
 })
 

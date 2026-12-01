@@ -1,33 +1,36 @@
-import { useConfigStore } from "./db/config"
-import { useSessionsStore } from "./db/sessions"
-import { useSolvesStore } from "./db/solves"
-import { useTrainingPlaylistsStore } from "./db/trainingPlaylists"
+import { configDb, useConfigStore } from "./db/config"
+import { sessionsDb, useSessionsStore } from "./db/sessions"
+import { solvesDb, useSolvesStore } from "./db/solves"
+import { trainingPlaylistsDb, useTrainingPlaylistsStore } from "./db/trainingPlaylists"
+import type { IndexedDatabase, JournalExportEntry } from "~~/lib/db/indexedDatabase"
 
-function downloadFile(content:BlobPart[], filename:string, mimeType = 'text/plain') {
-  const blob = new Blob(content, { type: mimeType });
-  const url = URL.createObjectURL(blob);
+function downloadFile(content: BlobPart[], filename: string, mimeType = 'text/plain') {
+    const blob = new Blob(content, { type: mimeType });
+    const url = URL.createObjectURL(blob);
 
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
 
-  URL.revokeObjectURL(url);
+    URL.revokeObjectURL(url);
 }
 
-export interface DatabaseMigration {
-    $id: string,
-    load(): Promise<void>
-    reset(): Promise<void>
-    /** Wipe the store before an import. */
-    clear(): Promise<void>
-    /** Row count in the store. */
-    count(): Promise<number>
-    exportEach(onBatch: (rows: unknown[]) => Promise<void>, batchSize?: number): Promise<void>
-    importBatch(rows: unknown[]): Promise<void>
+const databases: Record<string, IndexedDatabase<any>> = {
+    sessions: sessionsDb,
+    solves: solvesDb,
+    trainingPlaylists: trainingPlaylistsDb,
+    config: configDb,
 }
 
-/** Thrown when the imported file isn't a Cube Trainer export. */
+export type DatabaseName = 'sessions' | 'solves' | 'trainingPlaylists' | 'config'
+
+export const DATABASE_NAMES = Object.keys(databases) as DatabaseName[]
+
+export function isDatabaseName(name: string): name is DatabaseName {
+    return Object.hasOwn(databases, name)
+}
+
 export class InvalidBackupFileError extends Error {
     constructor() {
         super('Invalid backup file')
@@ -36,8 +39,9 @@ export class InvalidBackupFileError extends Error {
 }
 
 const EXPORT_HEADER = '#cube-trainer-export'
-const IMPORT_BATCH_SIZE = 10000
-const EXPORT_BATCH_SIZE = 10000
+const EXPORT_FORMAT_VERSION = 2
+const IMPORT_BATCH_SIZE = 1000
+const EXPORT_BATCH_SIZE = 1000
 
 function sectionHeader(id: string): string {
     return `===${id}===`
@@ -46,6 +50,15 @@ function sectionHeader(id: string): string {
 function parseSectionHeader(line: string): string | null {
     const match = line.match(/^===(.+)===$/)
     return match ? match[1]! : null
+}
+
+function isJournalExportEntry(value: unknown): value is JournalExportEntry {
+    if (!value || typeof value !== 'object') return false
+    const entry = value as Partial<JournalExportEntry>
+    return typeof entry.id === 'string'
+        && (entry.type === 'add' || entry.type === 'update' || entry.type === 'delete')
+        && entry.targetId !== undefined
+        && typeof entry.createdAt === 'number'
 }
 
 // Minimal File System Access API typing (Chromium-only) to stream straight to disk.
@@ -65,8 +78,11 @@ function getSaveFilePicker(): ShowSaveFilePicker | null {
     return typeof picker === 'function' ? picker : null
 }
 
+type ProgressCallback = (done: number, total: number) => void
+
 export const useMigrationStore = defineStore('migration', () => {
-    const modules: DatabaseMigration[] = [
+    // In-memory stores that mirror the databases; reloaded after data is merged in.
+    const modules = [
         useSessionsStore(),
         useSolvesStore(),
         useTrainingPlaylistsStore(),
@@ -90,34 +106,55 @@ export const useMigrationStore = defineStore('migration', () => {
         await load()
     }
 
-    // Writes the export line by line: header with the row total, then a
-    // ===<store>=== marker per store followed by its records (paged from IndexedDB).
+    // ---- Journal primitives (shared by file export/import and P2P sync) ----
+
+    function countJournal(name: DatabaseName, afterId: string | null = null): Promise<number> {
+        return databases[name]!.countJournal(afterId)
+    }
+
+    function exportJournalEach(
+        name: DatabaseName,
+        onBatch: (rows: JournalExportEntry[]) => Promise<void>,
+        options: { afterId?: string | null, batchSize?: number } = {},
+    ): Promise<void> {
+        return databases[name]!.exportJournalEach(options.afterId ?? null, options.batchSize ?? EXPORT_BATCH_SIZE, onBatch)
+    }
+
+    /** Merges journal entries into a database. Entries already present are skipped. */
+    function importJournal(name: DatabaseName, rows: JournalExportEntry[]): Promise<void> {
+        return databases[name]!.importJournalEach(rows)
+    }
+
+    // ---- File export ----
+
+    // Writes the export line by line: header with format version and row total, then a
+    // ===<database>=== marker per database followed by its journal entries.
     async function writeExport(
         write: (chunk: string) => Promise<void>,
-        batchSize?: number,
-        onProgress?: (exported: number, total: number) => void,
+        batchSize: number,
+        onProgress?: ProgressCallback,
     ): Promise<void> {
         let total = 0
-        for (const module of modules) total += await module.count()
+        for (const name of DATABASE_NAMES) total += await countJournal(name)
 
         let exported = 0
-        await write(`${EXPORT_HEADER} total=${total}\n`)
-        for (const module of modules) {
-            await write(`${sectionHeader(module.$id)}\n`)
-            await module.exportEach(async (rows) => {
+        await write(`${EXPORT_HEADER} v=${EXPORT_FORMAT_VERSION} total=${total}\n`)
+        for (const name of DATABASE_NAMES) {
+            await write(`${sectionHeader(name)}\n`)
+            await exportJournalEach(name, async (rows) => {
                 let chunk = ''
                 for (const row of rows) chunk += `${JSON.stringify(row)}\n`
                 await write(chunk)
                 exported += rows.length
                 onProgress?.(exported, total)
-            }, batchSize)
+            }, { batchSize })
         }
     }
 
     /** Resolves `true` when the file was written, `false` when the user cancelled the save dialog. */
     async function exportAll(
         filename = 'cube-trainer-export',
-        options: { batchSize?: number, onProgress?: (exported: number, total: number) => void } = {},
+        options: { batchSize?: number, onProgress?: ProgressCallback } = {},
     ): Promise<boolean> {
         const { batchSize = EXPORT_BATCH_SIZE, onProgress } = options
         const safeFilename = filename.trim().replace(/\.txt$/i, '') || 'cube-trainer-export'
@@ -146,7 +183,7 @@ export const useMigrationStore = defineStore('migration', () => {
                     return true
                 } catch (err) {
                     console.error(err)
-                    await writable.abort().catch(() => {})
+                    await writable.abort().catch(() => { })
                     // fall through to the Blob download below
                 }
             }
@@ -162,9 +199,10 @@ export const useMigrationStore = defineStore('migration', () => {
         return true
     }
 
+    // ---- File import ----
     async function importAll(
         file: File,
-        options: { onProgress?: (imported: number, total: number) => void } = {},
+        options: { onProgress?: ProgressCallback } = {},
     ): Promise<void> {
         const reader = file.stream().pipeThrough(new TextDecoderStream()).getReader()
         await importStreamed(reader, options.onProgress)
@@ -173,11 +211,10 @@ export const useMigrationStore = defineStore('migration', () => {
 
     async function importStreamed(
         reader: ReadableStreamDefaultReader<string>,
-        onProgress?: (imported: number, total: number) => void,
+        onProgress?: ProgressCallback,
     ): Promise<void> {
-        const moduleById = new Map(modules.map((m) => [m.$id, m]))
-        let current: DatabaseMigration | null = null
-        let batch: unknown[] = []
+        let current: DatabaseName | null = null
+        let batch: JournalExportEntry[] = []
         let buffer = ''
         let done = false
         let imported = 0
@@ -186,36 +223,44 @@ export const useMigrationStore = defineStore('migration', () => {
 
         const flush = async () => {
             if (current && batch.length) {
-                await current.importBatch(batch)
+                await importJournal(current, batch)
                 imported += batch.length
                 onProgress?.(imported, total)
-                batch = []
             }
+            batch = []
         }
 
         const handleLine = async (raw: string) => {
             const line = raw.trim()
-            if (line.startsWith(EXPORT_HEADER)) {
-                headerSeen = true
-                const match = line.match(/total=(\d+)/)
+            if (!headerSeen) {
+                if (!line) return
+                // The first non-empty line must be a header in the current format.
+                if (!line.startsWith(EXPORT_HEADER)) throw new InvalidBackupFileError()
+                const version = line.match(/\bv=(\d+)/)
+                if (!version || Number(version[1]) !== EXPORT_FORMAT_VERSION) throw new InvalidBackupFileError()
+                const match = line.match(/\btotal=(\d+)/)
                 if (match) total = Number(match[1])
+                headerSeen = true
                 return
             }
             if (!line || line.startsWith('#')) return
 
-            // Refuse to touch any store until the header confirmed a real export.
-            if (!headerSeen) throw new InvalidBackupFileError()
-
             const sectionId = parseSectionHeader(line)
             if (sectionId !== null) {
                 await flush()
-                current = moduleById.get(sectionId) ?? null
-                await current?.clear()
+                current = isDatabaseName(sectionId) ? sectionId : null
                 return
             }
 
             if (!current) return
-            batch.push(JSON.parse(line))
+            let entry: unknown
+            try {
+                entry = JSON.parse(line)
+            } catch {
+                throw new InvalidBackupFileError()
+            }
+            if (!isJournalExportEntry(entry)) throw new InvalidBackupFileError()
+            batch.push(entry)
             if (batch.length >= IMPORT_BATCH_SIZE) await flush()
         }
 
@@ -237,5 +282,9 @@ export const useMigrationStore = defineStore('migration', () => {
         await flush()
     }
 
-    return { load, reset, resetAndLoad ,exportAll,importAll}
+    return {
+        load, reset, resetAndLoad,
+        countJournal, exportJournalEach, importJournal,
+        exportAll, importAll,
+    }
 })

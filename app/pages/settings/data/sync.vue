@@ -25,29 +25,14 @@
 <script lang="ts" setup>
 import type { RequestAction } from 'trystero';
 import { P2P, P2PError } from '~/lib/p2p/p2p';
-import { configDb } from '~/stores/db/config';
-import { sessionsDb } from '~/stores/db/sessions';
-import { solvesDb } from '~/stores/db/solves';
-import { trainingPlaylistsDb } from '~/stores/db/trainingPlaylists';
+import { DATABASE_NAMES, isDatabaseName, type DatabaseName } from '~/stores/migration';
 import type { JournalExportEntry } from '~~/lib/db/indexedDatabase';
 
 const { t } = useI18n()
 
 const p2p = new P2P('sync')
 const syncing = ref(false)
-
-const dbs = {
-    'config': configDb,
-    'sessions': sessionsDb,
-    'trainingPlaylists': trainingPlaylistsDb,
-    'solves': solvesDb
-}
-
-type DatabaseName = keyof typeof dbs
-
-function isDatabaseName(name: string): name is DatabaseName {
-    return Object.hasOwn(dbs, name)
-}
+const migration = useMigrationStore()
 
 /** started: false while no peer has announced a total for this database yet. */
 type SyncProgress = { name: DatabaseName, done: number, total: number, started: boolean }
@@ -61,12 +46,12 @@ const phase = ref<SyncPhase | null>(null)
 
 type WritePayload = { databaseName: string, rows: JournalExportEntry[], sent: number, total: number }
 
-const BATCH_SIZE = 1000
 const WRITE_TIMEOUT_MS = 60_000
 
 let requestDatabaseUpload: RequestAction<{ databaseName: string }, number> | undefined = undefined
 let writeDatabaseData: RequestAction<WritePayload, number> | undefined = undefined
-let announceSyncPhase: RequestAction<{ phase: SyncPhase | null }, boolean> | undefined = undefined
+type PhasePayload = { phase: SyncPhase | null, totals?: Partial<Record<DatabaseName, number>> }
+let announceSyncPhase: RequestAction<PhasePayload, boolean> | undefined = undefined
 
 p2p.onJoin(() => {
     const upload = p2p.makeRequestAction<{ databaseName: string }, number>('upload-database')
@@ -74,12 +59,21 @@ p2p.onJoin(() => {
     requestDatabaseUpload = upload
     writeDatabaseData = write
 
-    const syncPhase = p2p.makeRequestAction<{ phase: SyncPhase | null }, boolean>('sync-phase')
+    const syncPhase = p2p.makeRequestAction<PhasePayload, boolean>('sync-phase')
     announceSyncPhase = syncPhase
 
     // Guests: follow the phase the host is in, so they can show their own progress
-    syncPhase.onRequest((data) => {
+    syncPhase.onRequest((data, ctx) => {
         if (data.phase !== null && data.phase !== phase.value) progress.value = {}
+        // Distribute: the host sends its totals up front, so databases with nothing
+        if (data.totals) {
+            for (const [name, total] of Object.entries(data.totals)) {
+                if (!isDatabaseName(name) || total === undefined) continue
+                progress.value[`${ctx.peerId}:${name}`] ??= { done: 0, total }
+            }
+        }
+        // Sync finished: refresh the in-memory stores with the merged data
+        if (data.phase === null && phase.value !== null) migration.load().catch(console.error)
         phase.value = data.phase
         syncing.value = data.phase !== null
         return true
@@ -89,15 +83,14 @@ p2p.onJoin(() => {
     upload.onRequest(async (data, ctx) => {
         if (!isDatabaseName(data.databaseName)) return 0
         const databaseName = data.databaseName
-        const db = dbs[databaseName]
-        const total = await db.countJournal(null)
+        const total = await migration.countJournal(databaseName)
 
         // Sender side progress: how much of this database the host already confirmed
         const key = `${ctx.peerId}:${databaseName}`
         progress.value[key] = { done: 0, total }
 
         let sent = 0
-        void db.exportJournalEach(null, BATCH_SIZE, async (rows) => {
+        void migration.exportJournalEach(databaseName, async (rows) => {
             sent += rows.length
             await write.request(
                 { databaseName, rows, sent, total },
@@ -112,7 +105,7 @@ p2p.onJoin(() => {
     // Receiver: the host in the collect phase, the peers in the distribute phase
     write.onRequest(async (data, ctx) => {
         if (!isDatabaseName(data.databaseName)) return 0
-        await dbs[data.databaseName].importJournalEach(data.rows)
+        await migration.importJournal(data.databaseName, data.rows)
         progress.value[`${ctx.peerId}:${data.databaseName}`] = { done: data.sent, total: data.total }
         return data.rows.length
     })
@@ -124,7 +117,7 @@ async function collect(targets: string[]) {
     phase.value = 'collect'
     progress.value = {}
 
-    for (const databaseName in dbs) {
+    for (const databaseName of DATABASE_NAMES) {
         const results = await requestDatabaseUpload.requestMany({ databaseName }, { targets })
         for (const r of results) {
             if (r.status !== 'fulfilled') continue
@@ -136,24 +129,28 @@ async function collect(targets: string[]) {
     await waitUntilComplete()
 }
 
-async function distribute(targets: string[]) {
+async function countAllJournals() {
+    const totals = {} as Record<DatabaseName, number>
+    for (const name of DATABASE_NAMES) totals[name] = await migration.countJournal(name)
+    return totals
+}
+
+async function distribute(targets: string[], totals: Record<DatabaseName, number>) {
     const write = writeDatabaseData
     if (!write) return
     phase.value = 'distribute'
     progress.value = {}
 
-    const totals = {} as Record<DatabaseName, number>
-    for (const name of Object.keys(dbs) as DatabaseName[]) {
-        totals[name] = await dbs[name].countJournal(null)
+    for (const name of DATABASE_NAMES) {
         for (const peerId of targets) {
             progress.value[`${peerId}:${name}`] = { done: 0, total: totals[name] }
         }
     }
 
-    for (const databaseName of Object.keys(dbs) as DatabaseName[]) {
+    for (const databaseName of DATABASE_NAMES) {
         const total = totals[databaseName]
         let sent = 0
-        await dbs[databaseName].exportJournalEach(null, BATCH_SIZE, async (rows) => {
+        await migration.exportJournalEach(databaseName, async (rows) => {
             sent += rows.length
             const results = await write.requestMany(
                 { databaseName, rows, sent, total },
@@ -186,8 +183,8 @@ function waitUntilComplete() {
 }
 
 /** Tells every guest which phase starts, and waits for them to acknowledge it. */
-async function announcePhase(targets: string[], next: SyncPhase | null) {
-    await announceSyncPhase?.requestMany({ phase: next }, { targets })
+async function announcePhase(targets: string[], next: SyncPhase | null, totals?: PhasePayload['totals']) {
+    await announceSyncPhase?.requestMany({ phase: next, totals }, { targets })
 }
 
 async function startSync() {
@@ -198,21 +195,24 @@ async function startSync() {
     try {
         await announcePhase(targets, 'collect')
         await collect(targets)
-        await announcePhase(targets, 'distribute')
-        await distribute(targets)
+        const totals = await countAllJournals()
+        await announcePhase(targets, 'distribute', totals)
+        await distribute(targets, totals)
     } catch (e) {
         console.error(e)
     } finally {
         syncing.value = false
         phase.value = null
         announcePhase(targets, null).catch(console.error)
+        // Refresh the in-memory stores with the merged data
+        migration.load().catch(console.error)
     }
 }
 
 /** Progress per database, summed over the peers that are still connected. */
 const progressByDatabase = computed<SyncProgress[]>(() => {
     const grouped = Object.fromEntries(
-        (Object.keys(dbs) as DatabaseName[]).map(name => [name, { name, done: 0, total: 0, started: false }]),
+        DATABASE_NAMES.map(name => [name, { name, done: 0, total: 0, started: false }]),
     ) as Record<DatabaseName, SyncProgress>
 
     for (const [key, p] of Object.entries(progress.value)) {
