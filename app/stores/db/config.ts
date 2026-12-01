@@ -53,10 +53,6 @@ export const useConfigStore = defineStore('config', () => {
 
     return {
         load, sessionId, puzzle, theme, reset,
-        clear: () => db.clear(),
-        count: () => db.count(),
-        exportEach: db.exportEach.bind(db),
-        importBatch: db.importBatch.bind(db),
     }
 })
 

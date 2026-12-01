@@ -52,9 +52,6 @@ export const useTrainingPlaylistsStore = defineStore('trainingPlaylists', () => 
 
   return {
     getAll, add, update, remove, clear, get, load, reset,
-    count: () => db.count(),
-    exportEach: db.exportEach.bind(db),
-    importBatch: db.importBatch.bind(db),
   }
 })
 

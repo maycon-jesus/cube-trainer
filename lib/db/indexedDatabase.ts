@@ -368,18 +368,6 @@ export class IndexedDatabase<StoredItem extends StoredItemPreset<object>, KeyTyp
 
     // export
 
-    async exportEach(onBatch: (rows: StoredItem[]) => Promise<void>, batchSize = 1000): Promise<void> {
-        let after: IDBValidKey | null = null
-        for (; ;) {
-            const range = after != null ? IDBKeyRange.lowerBound(after, true) : null
-            const page = await this.getEntries(range, 'next', batchSize)
-            if (page.length === 0) break
-            await onBatch(page)
-            if (page.length < batchSize) break
-            after = page[page.length - 1].id!
-        }
-    }
-
     async exportJournalEach(afterId: string | null, batchSize = 1000, onBatch: (rows: JournalExportEntry<StoredItem, KeyType>[]) => Promise<void>): Promise<void> {
         let range = afterId ? IDBKeyRange.lowerBound(afterId, true) : null
 
@@ -427,14 +415,6 @@ export class IndexedDatabase<StoredItem extends StoredItemPreset<object>, KeyTyp
 
                 await this.waitDbRequest(journal.add(entry))
             }
-        })
-    }
-
-    /** Restores a backup. Bypasses the journal: restored rows are not new local changes. */
-    async importBatch(rows: StoredItem[]): Promise<void> {
-        await this.runTransaction([this.name], 'readwrite', async (t) => {
-            const store = t.objectStore(this.name)
-            await Promise.all(rows.map(v => this.waitDbRequest(store.put(v))))
         })
     }
 }

@@ -20,8 +20,6 @@ export type P2PErrorCode =
     | RoomError['code']
     /** The room code or link could not be decoded. */
     | 'invalid-code'
-    /** The room base passed to `P2P` is empty or contains `~`. */
-    | 'invalid-room-base'
     /** Joining or creating the room failed for another reason. */
     | 'join-failed'
 
@@ -46,22 +44,21 @@ export class P2PError extends Error {
     }
 }
 
-/** Turns trystero's self-certifying room id (`<roomBase>~<adminUserId>`) into the room code. */
-export function encodeRoomId(roomId: string): string {
-    return roomId.slice(roomId.lastIndexOf('~') + 1)
-}
+/** Without ambiguous chars (0/O, 1/I/L). */
+const ROOM_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
+const ROOM_CODE_LENGTH = 6
 
-/**
- * Accepts the room code or a full room id (`<roomBase>~<adminUserId>`).
- * @throws {P2PError} `invalid-code` when the code is not a valid room code.
- */
-export function decodeRoomId(code: string, roomBase: string): string {
-    const prefix = `${roomBase}~`
-    const trimmed = code.trim()
-    const userId = trimmed.startsWith(prefix) ? trimmed.slice(prefix.length) : trimmed
-    // Only reject what can never be a user id, so a new trystero id format keeps working
-    if (!userId || userId.includes('~') || /\s/.test(userId)) throw new P2PError('invalid-code')
-    return prefix + userId
+/** Random room code, unique per room. */
+function generateRoomCode() {
+    const max = 256 - (256 % ROOM_CODE_ALPHABET.length) // avoids modulo bias
+    let code = ''
+    while (code.length < ROOM_CODE_LENGTH) {
+        for (const byte of crypto.getRandomValues(new Uint8Array(ROOM_CODE_LENGTH))) {
+            if (byte >= max || code.length >= ROOM_CODE_LENGTH) continue
+            code += ROOM_CODE_ALPHABET[byte % ROOM_CODE_ALPHABET.length]
+        }
+    }
+    return code
 }
 
 export class P2P {
@@ -77,12 +74,6 @@ export class P2P {
     private pingAction: RequestAction<null, null> | undefined
     private static PING_INTERVAL_MS = 3000
     private static PING_TIMEOUT_MS = 2000
-
-    constructor(private readonly roomBase: string) {
-        if (!roomBase || roomBase.includes('~')) {
-            throw new P2PError('invalid-room-base', `Invalid room base "${roomBase}": must be non-empty and must not contain "~"`)
-        }
-    }
 
     refreshPeers() {
         if (!this.room) return
@@ -102,15 +93,18 @@ export class P2P {
 
     /** @throws {P2PError} */
     async createRoom() {
-        await this.enterRoom(this.roomBase, true)
+        await this.enterRoom(generateRoomCode(), true)
     }
 
     /**
-     * Joins the room from a room code or a join link's hash.
-     * @throws {P2PError} `invalid-code` for a malformed code, or the code of whatever made joining fail.
+     * @param roomId `<code>~<adminUserId>`
+     * @throws {P2PError} `invalid-code` if malformed.
      */
-    async joinRoom(code: string) {
-        await this.enterRoom(decodeRoomId(code, this.roomBase), false)
+    async joinRoom(roomId: string) {
+        const id = roomId.trim()
+        const valid = /^[^~\s]+~[^~\s]+$/.test(id)
+        if (!valid) throw new P2PError('invalid-code')
+        await this.enterRoom(id, false)
     }
 
     private async enterRoom(roomId: string, host: boolean) {
@@ -136,7 +130,7 @@ export class P2P {
         this.error.value = undefined
         this.setupEvents()
         this.setupPing()
-        this.roomId.value = encodeRoomId((await this.room.getSelf()).roomId)
+        this.roomId.value = (await this.room.getSelf()).roomId
         this.connected.value = true
         this.onJoinCb()
     }

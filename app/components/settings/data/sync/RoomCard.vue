@@ -74,27 +74,35 @@
                     <div class="flex gap-1.5" aria-hidden="true">
                         <span v-for="n in 2" :key="n" class="h-2 rounded-full transition-all duration-500" :class="[
                             n === step && !finished ? 'w-18' : 'w-8',
-                            finished ? 'bg-success' : n <= step ? 'bg-primary' : 'bg-primary/25',
+                            finished ? (interrupted ? 'bg-warning' : 'bg-success') : n <= step ? 'bg-primary' : 'bg-primary/25',
                         ]" />
                     </div>
                     <h3 class="mt-3 text-xl font-extrabold text-highlighted">
-                        {{ phase ? t(`sync.phase.${isHost ? 'host' : 'guest'}.${phase}`) : t('sync.progress') }}
+                        {{ title }}
                     </h3>
                 </div>
-                <div class="text-5xl font-black tracking-tighter tabular-nums"
-                    :class="overall >= 100 ? 'text-success' : 'text-primary'">
+                <div class="text-5xl font-black tracking-tighter tabular-nums" :class="finished && interrupted
+                    ? 'text-warning'
+                    : overall >= 100 ? 'text-success' : 'text-primary'">
                     {{ overall }}<span class="ms-0.5 text-2xl">%</span>
                 </div>
             </div>
 
+            <UAlert v-if="interrupted" color="warning" variant="subtle" icon="i-mdi-link-variant-off" role="status"
+                :title="isHost ? t('sync.dropped.host.title', droppedDevices) : t('sync.dropped.guest.title')"
+                :description="isHost ? t('sync.dropped.host.text', droppedDevices) : t('sync.dropped.guest.text')" />
+
             <div v-for="db in progress" :key="db.name">
-                <div class="mb-2 flex items-center text-sm">
+                <div class="mb-2 flex items-center gap-2.5 text-sm">
                     <span class="font-medium">{{ t(`sync.databases.${db.name}`) }}</span>
-                    <span class="ms-auto text-muted tabular-nums">
+                    <UBadge v-if="db.dropped" :label="t('sync.dropped.badge')" icon="i-mdi-link-variant-off"
+                        color="warning" variant="subtle" size="sm" class="ms-auto rounded-full" />
+                    <span class="text-muted tabular-nums" :class="{ 'ms-auto': !db.dropped }">
                         {{ db.started ? `${db.done} / ${db.total}` : t('sync.waiting') }}
                     </span>
                 </div>
-                <UProgress :model-value="percent(db)" :color="percent(db) >= 100 ? 'success' : 'primary'"
+                <UProgress :model-value="percent(db)"
+                    :color="db.dropped ? 'warning' : percent(db) >= 100 ? 'success' : 'primary'"
                     :aria-label="t(`sync.databases.${db.name}`)" />
             </div>
         </UCard>
@@ -113,7 +121,7 @@
 <script lang="ts" setup>
 import QRCode from 'qrcode'
 
-type DbProgress = { name: string, done: number, total: number, started: boolean }
+type DbProgress = { name: string, done: number, total: number, started: boolean, dropped?: boolean }
 
 const props = withDefaults(defineProps<{
     isHost: boolean
@@ -122,8 +130,10 @@ const props = withDefaults(defineProps<{
     syncing?: boolean
     progress?: DbProgress[]
     phase?: 'collect' | 'distribute' | null
+    droppedDevices?: number
 }>(), {
     phase: null,
+    droppedDevices: 0,
     syncing: false,
     progress: () => [],
 })
@@ -149,6 +159,12 @@ watch(joinUrl, async (url) => {
 /** Current step of the two-phase sync; past both steps once the sync is over. */
 const step = computed(() => props.phase === 'collect' ? 1 : props.phase === 'distribute' ? 2 : 3)
 const finished = computed(() => !props.phase)
+const interrupted = computed(() => props.droppedDevices > 0)
+
+const title = computed(() => {
+    if (props.phase) return t(`sync.phase.${props.isHost ? 'host' : 'guest'}.${props.phase}`)
+    return interrupted.value ? t('sync.incomplete') : t('sync.progress')
+})
 
 const overall = computed(() => {
     const started = props.progress.filter(p => p.started)
