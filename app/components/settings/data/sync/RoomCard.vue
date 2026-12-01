@@ -54,10 +54,11 @@
 
         <!-- Devices -->
         <section class="room-section">
-            <div class="section-head">
-                <h3 class="section-title">{{ t('room.devices') }}</h3>
-                <span class="count-badge">{{ peers.length }}</span>
-            </div>
+            <ExpressiveUiSectionHeader :title="t('room.devices')" size="md">
+                <template #append>
+                    <span class="count-badge">{{ peers.length }}</span>
+                </template>
+            </ExpressiveUiSectionHeader>
 
             <div v-if="peers.length === 0" class="empty-peers">
                 <ExpressiveUiShape morph spin :size="36" color="primary" variant="filled" />
@@ -66,24 +67,21 @@
                 </span>
             </div>
 
-            <TransitionGroup v-else tag="ul" name="m3-list" class="device-list">
-                <li v-for="peer in peers" :key="peer.id" class="device-item">
-                    <ExpressiveUiShape shape="cookie4" :size="44" color="primary">
-                        <v-icon icon="mdi-devices" size="22" />
-                    </ExpressiveUiShape>
-                    <div class="flex-grow-1 overflow-hidden text-body-1 font-weight-medium text-truncate">
-                        {{ t('room.device', { id: peer.id.slice(0, 8) }) }}
-                    </div>
-                    <v-tooltip :text="t('ping.label')" location="top">
-                        <template #activator="{ props: tooltipProps }">
-                            <v-chip v-bind="tooltipProps" :color="pingColor(peer.ping)"
-                                :prepend-icon="pingIcon(peer.ping)" variant="tonal" rounded="pill" class="ping-chip">
-                                {{ pingText(peer.ping) }}
-                            </v-chip>
-                        </template>
-                    </v-tooltip>
-                </li>
-            </TransitionGroup>
+            <ExpressiveUiList v-else tone="high" :radius="28">
+                <ExpressiveUiListItem v-for="peer in peers" :key="peer.id" icon="mdi-devices" shape="cookie4" :size="44"
+                    :title="t('room.device', { id: peer.id.slice(0, 8) })">
+                    <template #append>
+                        <v-tooltip :text="t('ping.label')" location="top">
+                            <template #activator="{ props: tooltipProps }">
+                                <v-chip v-bind="tooltipProps" :color="pingColor(peer.ping)"
+                                    :prepend-icon="pingIcon(peer.ping)" variant="tonal" rounded="pill" class="ping-chip">
+                                    {{ pingText(peer.ping) }}
+                                </v-chip>
+                            </template>
+                        </v-tooltip>
+                    </template>
+                </ExpressiveUiListItem>
+            </ExpressiveUiList>
         </section>
 
         <!-- Progress -->
@@ -389,12 +387,6 @@ async function copy(kind: 'code' | 'link', text: string) {
     background: var(--m3-surface-container);
 }
 
-.section-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 16px;
-}
 
 .section-title {
     font-size: 1.25rem;
@@ -427,39 +419,10 @@ async function copy(kind: 'code' | 'link', text: string) {
     color: rgba(var(--v-theme-on-surface), 0.75);
 }
 
-/* Segmented list: grouped items share tight inner corners */
-.device-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding: 0;
-}
 
-.device-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 14px;
-    border-radius: 8px;
-    background: var(--m3-surface-container-high);
-    transition: border-radius 0.5s var(--m3-spring), transform 0.5s var(--m3-spring);
-}
 
-.device-item:first-child {
-    border-top-left-radius: 28px;
-    border-top-right-radius: 28px;
-}
 
-.device-item:last-child {
-    border-bottom-left-radius: 28px;
-    border-bottom-right-radius: 28px;
-}
 
-.device-item:hover {
-    border-radius: 28px;
-    --shape-rotate: 45deg;
-}
 
 .ping-chip {
     font-variant-numeric: tabular-nums;
@@ -541,17 +504,7 @@ async function copy(kind: 'code' | 'link', text: string) {
     }
 }
 
-/* List enter/leave */
-.m3-list-enter-active,
-.m3-list-leave-active {
-    transition: opacity 0.3s, transform 0.5s var(--m3-spring);
-}
 
-.m3-list-enter-from,
-.m3-list-leave-to {
-    opacity: 0;
-    transform: scale(0.9);
-}
 
 @media (max-width: 599px) {
     .room-panel {

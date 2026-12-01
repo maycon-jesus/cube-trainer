@@ -1,19 +1,8 @@
 <template>
-    <v-container class="sync-page py-6 py-md-10" :class="{ 'is-syncing': syncing }">
-        <header class="sync-hero">
-            <v-btn icon="mdi-arrow-left" variant="tonal" class="m3-icon-btn mb-6" to="/settings"
-                :aria-label="t('back')" />
-            <div class="d-flex flex-column flex-sm-row align-start align-sm-center ga-5">
-                <ExpressiveUiShape shape="cookie12" :size="104" color="primary" variant="filled" :spin="syncing"
-                    :morph="syncing" class="hero-shape">
-                    <v-icon :icon="p2p.connected.value ? 'mdi-access-point' : 'mdi-sync'" size="46" />
-                </ExpressiveUiShape>
-                <div class="flex-grow-1">
-                    <h1 class="hero-title">{{ t('title') }}</h1>
-                    <p class="hero-subtitle">{{ t('subtitle') }}</p>
-                </div>
-            </div>
-        </header>
+    <ExpressiveUiPage>
+        <ExpressiveUiHero :title="t('title')" :subtitle="t('subtitle')" shape="cookie12" :size="104"
+            :icon="p2p.connected.value ? 'mdi-access-point' : 'mdi-sync'" :spin="syncing" :morph="syncing"
+            back="/settings" :back-label="t('back')" />
 
         <Transition name="m3-pop">
             <LazySettingsDataSyncRoomErrorAlert v-if="p2p.error.value" class="mb-3" :error="p2p.error.value"
@@ -30,7 +19,7 @@
                 :peers="peerList" :syncing="syncing" :progress="visibleProgress" :phase="phase"
                 @leave="p2p.disconnect()" @sync="startSync" />
         </Transition>
-    </v-container>
+    </ExpressiveUiPage>
 </template>
 
 <script lang="ts" setup>
@@ -264,128 +253,3 @@ async function run(op: () => Promise<void>) {
 </script>
 
 <i18n src="./sync.i18n.json"></i18n>
-
-<style>
-/* Material 3 Expressive tokens, derived from the Vuetify theme so every app theme works */
-.sync-page {
-    --m3-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-    --m3-emphasized: cubic-bezier(0.2, 0, 0, 1);
-    --m3-primary-container: color-mix(in srgb, rgb(var(--v-theme-primary)) 20%, rgb(var(--v-theme-surface)));
-    --m3-on-primary-container: color-mix(in srgb, rgb(var(--v-theme-primary)) 45%, rgb(var(--v-theme-on-surface)));
-    --m3-secondary-container: color-mix(in srgb, rgb(var(--v-theme-secondary)) 20%, rgb(var(--v-theme-surface)));
-    --m3-on-secondary-container: color-mix(in srgb, rgb(var(--v-theme-secondary)) 45%, rgb(var(--v-theme-on-surface)));
-    --m3-surface-container: color-mix(in srgb, rgb(var(--v-theme-on-surface)) 5%, rgb(var(--v-theme-surface)));
-    --m3-surface-container-high: color-mix(in srgb, rgb(var(--v-theme-on-surface)) 9%, rgb(var(--v-theme-surface)));
-    max-width: 920px;
-}
-
-/* Buttons whose shape morphs on press */
-.sync-page .m3-btn {
-    --m3-btn-r: 18px;
-    border-radius: var(--m3-btn-r) !important;
-    text-transform: none;
-    letter-spacing: 0;
-    font-weight: 700;
-    transition: border-radius 0.45s var(--m3-spring), background-color 0.2s, box-shadow 0.2s;
-}
-
-.sync-page .m3-btn:active:not(.v-btn--disabled) {
-    border-radius: 12px !important;
-}
-
-.sync-page .m3-btn--lg {
-    --v-btn-height: 52px;
-    --m3-btn-r: 26px;
-    padding-inline: 24px;
-    font-size: 1rem;
-}
-
-.sync-page .m3-btn--xl {
-    --v-btn-height: 64px;
-    --m3-btn-r: 32px;
-    padding-inline: 32px;
-    font-size: 1.0625rem;
-}
-
-.sync-page .m3-icon-btn {
-    border-radius: 50%;
-    transition: border-radius 0.45s var(--m3-spring);
-}
-
-.sync-page .m3-icon-btn:hover,
-.sync-page .m3-icon-btn:active {
-    border-radius: 14px;
-}
-
-/* Hero */
-.sync-hero {
-    margin-bottom: 32px;
-}
-
-.sync-hero .hero-shape {
-    transition: transform 0.6s var(--m3-spring);
-}
-
-.sync-hero:hover .hero-shape {
-    --shape-rotate: 30deg;
-}
-
-.hero-title {
-    font-size: clamp(2.25rem, 6vw, 3.5rem);
-    line-height: 1.05;
-    font-weight: 900;
-    letter-spacing: -0.035em;
-}
-
-.hero-subtitle {
-    margin-top: 8px;
-    font-size: 1.0625rem;
-    line-height: 1.5;
-    color: rgba(var(--v-theme-on-surface), 0.72);
-    max-width: 52ch;
-}
-
-/* Transitions */
-.m3-swap-enter-active {
-    transition: opacity 0.3s var(--m3-emphasized), transform 0.6s var(--m3-spring);
-}
-
-.m3-swap-leave-active {
-    transition: opacity 0.15s, transform 0.2s var(--m3-emphasized);
-}
-
-.m3-swap-enter-from {
-    opacity: 0;
-    transform: translateY(24px) scale(0.97);
-}
-
-.m3-swap-leave-to {
-    opacity: 0;
-    transform: scale(0.98);
-}
-
-.m3-pop-enter-active {
-    transition: opacity 0.25s, transform 0.5s var(--m3-spring);
-}
-
-.m3-pop-leave-active {
-    transition: opacity 0.2s, transform 0.2s;
-}
-
-.m3-pop-enter-from,
-.m3-pop-leave-to {
-    opacity: 0;
-    transform: scale(0.95);
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .sync-page *,
-    .sync-page *::before,
-    .sync-page *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-    }
-}
-</style>

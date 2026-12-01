@@ -15,7 +15,13 @@
             "title": "Export data",
             "subtitle": "Download your data to take to another device",
             "action": "Export"
-        }
+        },
+        "sync": {
+            "title": "Sync devices",
+            "subtitle": "Merge your data with another device over a direct connection",
+            "action": "Open sync"
+        },
+        "dangerZone": "Danger zone"
     },
     "pt": {
         "title": "Dados",
@@ -33,7 +39,13 @@
             "title": "Exportar dados",
             "subtitle": "Baixe seus dados para levar a outro dispositivo",
             "action": "Exportar"
-        }
+        },
+        "sync": {
+            "title": "Sincronizar dispositivos",
+            "subtitle": "Junte seus dados com outro dispositivo por conexão direta",
+            "action": "Abrir sincronização"
+        },
+        "dangerZone": "Zona de perigo"
     },
     "es": {
         "title": "Datos",
@@ -51,7 +63,13 @@
             "title": "Exportar datos",
             "subtitle": "Descarga tus datos para llevarlos a otro dispositivo",
             "action": "Exportar"
-        }
+        },
+        "sync": {
+            "title": "Sincronizar dispositivos",
+            "subtitle": "Combina tus datos con otro dispositivo mediante conexión directa",
+            "action": "Abrir sincronización"
+        },
+        "dangerZone": "Zona de peligro"
     },
     "zh": {
         "title": "数据",
@@ -69,6 +87,12 @@
             "title": "导出数据",
             "subtitle": "下载你的数据以便迁移到其他设备",
             "action": "导出"
-        }
+        },
+        "sync": {
+            "title": "同步设备",
+            "subtitle": "通过直连与其他设备合并你的数据",
+            "action": "打开同步"
+        },
+        "dangerZone": "危险区域"
     }
 }

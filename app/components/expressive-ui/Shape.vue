@@ -8,13 +8,13 @@
 </template>
 
 <script lang="ts" setup>
+import type { ShapeName } from '~/lib/expressive-ui/shapes'
+
 /**
  * Material 3 Expressive shape: a container clipped to a polygon (cookie, flower…).
  * Every shape uses the same number of points, so `clip-path` can interpolate
  * between them and `morph` gets a real shape-morphing animation.
  */
-type ShapeName = 'circle' | 'cookie4' | 'cookie6' | 'cookie9' | 'cookie12' | 'flower'
-
 const props = withDefaults(defineProps<{
     shape?: ShapeName
     size?: number

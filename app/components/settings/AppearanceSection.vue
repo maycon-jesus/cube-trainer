@@ -1,64 +1,71 @@
 <template>
-    <CustomCard
-        :title="t('title')"
-        :subtitle="t('subtitle')"
-        icon="mdi-palette-outline"
-    >
-        <div class="mb-6">
-            <div class="text-subtitle-2 mb-3">{{ t('theme') }}</div>
+    <section>
+        <ExpressiveUiSectionHeader :title="t('title')" :subtitle="t('subtitle')" icon="mdi-palette-outline"
+            shape="flower" />
 
-            <div ref="gridEl" class="theme-grid">
-                <button
-                    v-for="option in visibleThemes"
-                    :key="option.value"
-                    type="button"
-                    class="theme-tile rounded-lg pa-2"
-                    :class="{ 'theme-tile--active': currentTheme === option.value }"
-                    :aria-pressed="currentTheme === option.value"
-                    @click="currentTheme = option.value"
-                >
-                    <SettingsThemePreview :colors="option.colors" />
+        <ExpressiveUiList :radius="40" class="appearance-group">
+            <ExpressiveUiListItem :hoverable="false">
+                <div class="block-label">{{ t('theme') }}</div>
 
-                    <div class="d-flex align-center ga-2 mt-2 px-1">
-                        <v-icon :icon="option.icon" size="18" />
-                        <span class="text-body-2 font-weight-medium">{{ t(option.label) }}</span>
-                        <v-spacer />
-                        <v-icon
-                            v-if="currentTheme === option.value"
-                            icon="mdi-check-circle"
-                            color="primary"
-                            size="18"
-                        />
-                    </div>
-                </button>
-            </div>
+                <div ref="gridEl" class="theme-grid">
+                    <button
+                        v-for="option in visibleThemes"
+                        :key="option.value"
+                        type="button"
+                        class="theme-tile"
+                        :class="{ 'theme-tile--active': currentTheme === option.value }"
+                        :aria-pressed="currentTheme === option.value"
+                        @click="currentTheme = option.value"
+                    >
+                        <SettingsThemePreview :colors="option.colors" />
 
-            <div v-if="canExpand" class="d-flex justify-center mt-3">
-                <v-btn
-                    variant="text"
-                    color="primary"
-                    rounded="xl"
-                    :append-icon="expanded ? 'mdi-chevron-up' : 'mdi-chevron-down'"
-                    @click="expanded = !expanded"
-                >
-                    {{ expanded ? t('showLess') : t('showMore', { count: hiddenCount }) }}
-                </v-btn>
-            </div>
-        </div>
+                        <div class="d-flex align-center ga-2 mt-2 px-1">
+                            <v-icon :icon="option.icon" size="18" />
+                            <span class="text-body-2 font-weight-bold text-truncate">{{ t(option.label) }}</span>
+                            <v-spacer />
+                            <Transition name="check-pop">
+                                <v-icon
+                                    v-if="currentTheme === option.value"
+                                    icon="mdi-check-circle"
+                                    color="primary"
+                                    size="20"
+                                />
+                            </Transition>
+                        </div>
+                    </button>
+                </div>
 
-        <div class="text-subtitle-2 mb-3">{{ t('language') }}</div>
-        <v-select
-            v-model="currentLocale"
-            :items="availableLocales"
-            item-title="name"
-            item-value="code"
-            prepend-inner-icon="mdi-translate"
-            variant="outlined"
-            rounded="lg"
-            density="comfortable"
-            hide-details
-        />
-    </CustomCard>
+                <div v-if="canExpand" class="d-flex justify-center mt-4">
+                    <v-btn
+                        class="m3-btn"
+                        variant="tonal"
+                        color="primary"
+                        :append-icon="expanded ? 'mdi-chevron-up' : 'mdi-chevron-down'"
+                        @click="expanded = !expanded"
+                    >
+                        {{ expanded ? t('showLess') : t('showMore', { count: hiddenCount }) }}
+                    </v-btn>
+                </div>
+            </ExpressiveUiListItem>
+
+            <ExpressiveUiListItem :hoverable="false">
+                <div class="block-label">{{ t('language') }}</div>
+                <v-select
+                    v-model="currentLocale"
+                    :items="availableLocales"
+                    item-title="name"
+                    item-value="code"
+                    prepend-inner-icon="mdi-translate"
+                    variant="solo"
+                    flat
+                    rounded="pill"
+                    bg-color="surface"
+                    density="comfortable"
+                    hide-details
+                />
+            </ExpressiveUiListItem>
+        </ExpressiveUiList>
+    </section>
 </template>
 
 <script setup lang="ts">
@@ -131,6 +138,20 @@ const currentTheme = computed({
 </script>
 
 <style scoped>
+.appearance-group {
+    --m3-list-item-padding: 24px;
+}
+
+.block-label {
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(var(--v-theme-on-surface), 0.7);
+}
+
+/* Keep the min width in sync with TILE_MIN_WIDTH / GRID_GAP in the script */
 .theme-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -140,20 +161,67 @@ const currentTheme = computed({
 .theme-tile {
     display: block;
     width: 100%;
+    padding: 8px;
     text-align: left;
-    background: transparent;
-    border: 2px solid rgba(var(--v-border-color), var(--v-border-opacity));
+    border: none;
+    border-radius: 20px;
+    background: rgb(var(--v-theme-surface));
     cursor: pointer;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition:
+        border-radius 0.5s var(--m3-spring),
+        transform 0.5s var(--m3-spring),
+        background-color 0.25s;
 }
 
 .theme-tile:hover {
-    border-color: rgba(var(--v-theme-primary), 0.5);
+    border-radius: 28px;
+    background: var(--m3-surface-container-high);
 }
 
-.theme-tile--active {
-    border-color: rgb(var(--v-theme-primary));
-    background: rgba(var(--v-theme-primary), 0.06);
+.theme-tile:active {
+    transform: scale(0.96);
+}
+
+.theme-tile:focus-visible {
+    outline: 3px solid rgba(var(--v-theme-primary), 0.5);
+    outline-offset: 2px;
+}
+
+.theme-tile--active,
+.theme-tile--active:hover {
+    border-radius: 32px;
+    background: var(--m3-primary-container);
+    color: var(--m3-on-primary-container);
+}
+
+.theme-tile :deep(.theme-preview) {
+    border-radius: 14px !important;
+    transition: border-radius 0.5s var(--m3-spring);
+}
+
+.theme-tile--active :deep(.theme-preview),
+.theme-tile:hover :deep(.theme-preview) {
+    border-radius: 24px !important;
+}
+
+.check-pop-enter-active {
+    transition: transform 0.45s var(--m3-spring), opacity 0.2s;
+}
+
+.check-pop-leave-active {
+    transition: transform 0.15s, opacity 0.15s;
+}
+
+.check-pop-enter-from,
+.check-pop-leave-to {
+    opacity: 0;
+    transform: scale(0.4);
+}
+
+@media (max-width: 599px) {
+    .appearance-group {
+        --m3-list-item-padding: 20px 16px;
+    }
 }
 </style>
 
