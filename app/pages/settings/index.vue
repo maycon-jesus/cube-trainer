@@ -5,18 +5,14 @@ usePageSeo('settings')
 </script>
 
 <template>
-  <v-container class="py-6">
-    <h1 class="text-h5 font-weight-bold mb-6">{{ t('title') }}</h1>
+    <ExpressiveUiPage>
+        <ExpressiveUiHero :title="t('title')" :subtitle="t('subtitle')" icon="mdi-cog-outline" shape="cookie9" />
 
-    <v-row>
-      <v-col cols="12">
-        <SettingsAppearanceSection />
-      </v-col>
-      <v-col cols="12">
-        <SettingsDataSection />
-      </v-col>
-    </v-row>
-  </v-container>
+        <div class="d-flex flex-column ga-10">
+            <SettingsAppearanceSection />
+            <SettingsDataSection />
+        </div>
+    </ExpressiveUiPage>
 </template>
 
 <i18n src="./index.i18n.json"></i18n>

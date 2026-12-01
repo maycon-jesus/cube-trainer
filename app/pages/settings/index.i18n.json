@@ -1,14 +1,18 @@
 {
     "en": {
-        "title": "Settings"
+        "title": "Settings",
+        "subtitle": "Make the app yours and keep your data in sync"
     },
     "pt": {
-        "title": "Configurações"
+        "title": "Configurações",
+        "subtitle": "Deixe o app do seu jeito e mantenha seus dados sincronizados"
     },
     "es": {
-        "title": "Ajustes"
+        "title": "Ajustes",
+        "subtitle": "Haz la app a tu manera y mantén tus datos sincronizados"
     },
     "zh": {
-        "title": "设置"
+        "title": "设置",
+        "subtitle": "个性化应用并保持数据同步"
     }
 }

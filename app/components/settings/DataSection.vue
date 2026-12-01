@@ -1,59 +1,42 @@
 <template>
-    <CustomCard :title="t('title')" :subtitle="t('subtitle')" icon="mdi-database-outline">
+    <section>
         <SettingsDialogImport v-model="importDialog" />
         <SettingsDialogExport v-model="exportDialog" />
         <SettingsDialogResetData v-model="resetDialog" />
 
-        <div class="d-flex flex-column ga-3">
-            <div
-                v-for="action in transferActions"
-                :key="action.key"
-                class="data-row d-flex align-center ga-4 pa-3 rounded-lg"
-            >
-                <v-avatar :color="action.color" variant="tonal" rounded="lg" size="44">
-                    <v-icon :icon="action.icon" />
-                </v-avatar>
+        <ExpressiveUiSectionHeader :title="t('title')" :subtitle="t('subtitle')" icon="mdi-database-outline"
+            shape="cookie6" color="secondary" />
 
-                <div class="flex-grow-1">
-                    <div class="text-body-1 font-weight-medium">{{ t(action.title) }}</div>
-                    <div class="text-body-2 text-medium-emphasis">{{ t(action.subtitle) }}</div>
-                </div>
+        <ExpressiveUiList :radius="40">
+            <!-- Featured: device sync -->
+            <ExpressiveUiListItem to="/settings/data/sync" variant="primary" featured icon="mdi-sync"
+                shape="cookie12" :title="t('sync.title')" :subtitle="t('sync.subtitle')" />
 
-                <v-btn
-                    variant="elevated"
-                    rounded="xl"
-                    :color="action.color"
-                    :prepend-icon="action.icon"
-                    @click="action.open"
-                >
-                    {{ t(action.label) }}
-                </v-btn>
-            </div>
-        </div>
+            <ExpressiveUiListItem v-for="action in transferActions" :key="action.key" :icon="action.icon"
+                :shape="action.shape" :title="t(action.title)" :subtitle="t(action.subtitle)">
+                <template #append>
+                    <v-btn class="m3-btn" color="primary" variant="tonal" :prepend-icon="action.icon"
+                        @click="action.open">
+                        {{ t(action.label) }}
+                    </v-btn>
+                </template>
+            </ExpressiveUiListItem>
+        </ExpressiveUiList>
 
-        <v-divider class="my-5" />
-
-        <div class="danger-zone d-flex align-center ga-4 pa-4 rounded-lg">
-            <v-avatar color="error" variant="tonal" rounded="lg" size="44">
-                <v-icon icon="mdi-alert-outline" />
-            </v-avatar>
-
-            <div class="flex-grow-1">
-                <div class="text-body-1 font-weight-medium text-error">{{ t('reset.action') }}</div>
-                <div class="text-body-2 text-medium-emphasis">{{ t('reset.description') }}</div>
-            </div>
-
-            <v-btn
-                color="error"
-                variant="text"
-                rounded="xl"
-                prepend-icon="mdi-delete-outline"
-                @click="resetDialog = true"
-            >
-                {{ t('reset.action') }}
-            </v-btn>
-        </div>
-    </CustomCard>
+        <!-- Danger zone -->
+        <div class="danger-label">{{ t('dangerZone') }}</div>
+        <ExpressiveUiList>
+            <ExpressiveUiListItem variant="error" icon="mdi-alert-outline" shape="flower" :title="t('reset.action')"
+                :subtitle="t('reset.description')">
+                <template #append>
+                    <v-btn class="m3-btn" color="error" variant="flat" prepend-icon="mdi-delete-outline"
+                        @click="resetDialog = true">
+                        {{ t('reset.action') }}
+                    </v-btn>
+                </template>
+            </ExpressiveUiListItem>
+        </ExpressiveUiList>
+    </section>
 </template>
 
 <script setup lang="ts">
@@ -68,7 +51,7 @@ const transferActions = [
     {
         key: 'import',
         icon: 'mdi-database-import-outline',
-        color: 'primary',
+        shape: 'cookie4',
         title: 'import.title',
         subtitle: 'import.subtitle',
         label: 'import.action',
@@ -77,37 +60,24 @@ const transferActions = [
     {
         key: 'export',
         icon: 'mdi-database-export-outline',
-        color: 'primary',
+        shape: 'cookie9',
         title: 'export.title',
         subtitle: 'export.subtitle',
         label: 'export.action',
         open: () => { exportDialog.value = true },
     },
-]
+] as const
 </script>
 
 <style scoped>
-.data-row {
-    border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
-    background: rgba(var(--v-theme-on-surface), 0.02);
-}
-
-.danger-zone {
-    border: 1px solid rgba(var(--v-theme-error), 0.35);
-    background: rgba(var(--v-theme-error), 0.04);
-}
-
-@media (max-width: 599px) {
-    .data-row,
-    .danger-zone {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .data-row .v-btn,
-    .danger-zone .v-btn {
-        width: 100%;
-    }
+.danger-label {
+    margin: 28px 0 8px;
+    padding-inline: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgb(var(--v-theme-error));
 }
 </style>
 

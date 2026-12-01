@@ -27,6 +27,9 @@ export type JournalEntry<KeyType extends IDBValidKey = string> = {
     createdAt: number
 }
 
+export type JournalExportEntry<StoredItem extends StoredItemPreset<object> = any, KeyType extends IDBValidKey = string> =
+    JournalEntry<KeyType> & { targetContent?: StoredItem }
+
 type JournalWriter<KeyType extends IDBValidKey> = (type: JournalEntryType, targetIds: KeyType[]) => void
 
 export const JOURNAL_STORE = '__journal'
@@ -337,6 +340,18 @@ export class IndexedDatabase<StoredItem extends StoredItemPreset<object>, KeyTyp
     }
 
     // journal
+    public async hasJournalEntry(id: string) {
+        return this.runTransaction([JOURNAL_STORE], "readonly", async (tx) => {
+            const entry = await this.waitDbRequest(tx.objectStore(JOURNAL_STORE).get(id))
+            return !!entry
+        })
+    }
+
+    public async countJournal(afterId?: string | null): Promise<number> {
+        const range = afterId ? IDBKeyRange.lowerBound(afterId, true) : undefined
+        return this.runTransaction([JOURNAL_STORE], 'readonly', (tx) =>
+            this.waitDbRequest(tx.objectStore(JOURNAL_STORE).count(range)))
+    }
 
     public async getJournal(afterId?: string, limit?: number): Promise<JournalEntry<KeyType>[]> {
         const range = afterId ? IDBKeyRange.lowerBound(afterId, true) : null
@@ -363,6 +378,56 @@ export class IndexedDatabase<StoredItem extends StoredItemPreset<object>, KeyTyp
             if (page.length < batchSize) break
             after = page[page.length - 1].id!
         }
+    }
+
+    async exportJournalEach(afterId: string | null, batchSize = 1000, onBatch: (rows: JournalExportEntry<StoredItem, KeyType>[]) => Promise<void>): Promise<void> {
+        let range = afterId ? IDBKeyRange.lowerBound(afterId, true) : null
+
+        for (; ;) {
+            const rows = await this.runTransaction([JOURNAL_STORE, this.name], 'readonly', async (t) => {
+                const allJournalEntries: JournalEntry<KeyType>[] = await this.waitDbRequest(t.objectStore(JOURNAL_STORE).getAll(range, batchSize))
+                const store = t.objectStore(this.name)
+                const entries = await Promise.all(allJournalEntries.map(async (j) => {
+                    const item: StoredItem | undefined = await this.waitDbRequest(store.get(j.targetId))
+                    return {
+                        ...j,
+                        targetContent: item
+                    }
+                }))
+                return entries
+            })
+            if (rows.length === 0) break
+            await onBatch(rows)
+            if (rows.length < batchSize) break
+            range = IDBKeyRange.lowerBound(rows[rows.length - 1].id, true)
+        }
+    }
+
+    async importJournalEach(rows: JournalExportEntry<StoredItem, KeyType>[]): Promise<void> {
+        if (rows.length === 0) return
+
+        await this.runTransaction([this.name, JOURNAL_STORE], 'readwrite', async (t) => {
+            const store = t.objectStore(this.name)
+            const journal = t.objectStore(JOURNAL_STORE)
+            const byTarget = journal.index('targetId')
+
+            for (const { targetContent, ...entry } of rows) {
+                if (await this.waitDbRequest(journal.getKey(entry.id)) !== undefined) continue
+
+
+                const latest = await this.waitDbRequest(byTarget.openKeyCursor(IDBKeyRange.only(entry.targetId), 'prev'))
+                const isNewest = !latest || (latest.primaryKey as string) < entry.id
+                if (isNewest) {
+                    if (entry.type === 'delete') {
+                        await this.waitDbRequest(store.delete(entry.targetId))
+                    } else if (targetContent) {
+                        await this.waitDbRequest(store.put(targetContent))
+                    }
+                }
+
+                await this.waitDbRequest(journal.add(entry))
+            }
+        })
     }
 
     /** Restores a backup. Bypasses the journal: restored rows are not new local changes. */
