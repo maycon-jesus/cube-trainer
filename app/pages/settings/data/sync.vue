@@ -31,7 +31,7 @@ import type { JournalExportEntry } from '~~/lib/db/indexedDatabase';
 
 const { t } = useI18n()
 
-const p2p = new P2P('sync')
+const p2p = new P2P()
 const syncing = ref(false)
 const migration = useMigrationStore()
 
