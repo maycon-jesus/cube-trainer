@@ -1,0 +1,54 @@
+{
+    "en": {
+        "setup": {
+            "title": "Connect",
+            "hostTitle": "Share from this device",
+            "hostSubtitle": "Opens a room and shows a QR code for the other devices",
+            "clientTitle": "Join with a code",
+            "clientSubtitle": "Scan the QR code with your camera, or paste the code or link shown on the other device",
+            "create": "Start sync",
+            "join": "Join",
+            "roomCode": "Room code",
+            "or": "or"
+        }
+    },
+    "pt": {
+        "setup": {
+            "title": "Conectar",
+            "hostTitle": "Compartilhar deste dispositivo",
+            "hostSubtitle": "Abre uma sala e mostra um QR code para os outros dispositivos",
+            "clientTitle": "Entrar com código",
+            "clientSubtitle": "Escaneie o QR code com a câmera, ou cole o código ou link exibido no outro dispositivo",
+            "create": "Iniciar sincronização",
+            "join": "Entrar",
+            "roomCode": "Código da sala",
+            "or": "ou"
+        }
+    },
+    "es": {
+        "setup": {
+            "title": "Conectar",
+            "hostTitle": "Compartir desde este dispositivo",
+            "hostSubtitle": "Abre una sala y muestra un código QR para los otros dispositivos",
+            "clientTitle": "Unirse con código",
+            "clientSubtitle": "Escanea el código QR con la cámara, o pega el código o enlace que aparece en el otro dispositivo",
+            "create": "Iniciar sincronización",
+            "join": "Unirse",
+            "roomCode": "Código de la sala",
+            "or": "o"
+        }
+    },
+    "zh": {
+        "setup": {
+            "title": "连接",
+            "hostTitle": "从此设备共享",
+            "hostSubtitle": "创建房间并显示二维码供其他设备扫描",
+            "clientTitle": "使用代码加入",
+            "clientSubtitle": "用相机扫描二维码，或粘贴另一台设备上显示的代码或链接",
+            "create": "开始同步",
+            "join": "加入",
+            "roomCode": "房间代码",
+            "or": "或"
+        }
+    }
+}

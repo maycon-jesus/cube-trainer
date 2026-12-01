@@ -1,0 +1,182 @@
+{
+    "en": {
+        "room": {
+            "title": "Room",
+            "host": "Host",
+            "client": "Guest",
+            "code": "Room code",
+            "copy": "Copy",
+            "devices": "Connected devices",
+            "device": "Device {id}",
+            "waitingClients": "Waiting for devices to join…",
+            "waitingHost": "Connecting to the host…",
+            "leave": "Leave",
+            "scanTitle": "Scan to join",
+            "scanSubtitle": "Point the other device's camera at the QR code, or share the code below",
+            "copyLink": "Copy link",
+            "qrAlt": "QR code to join the room",
+            "connected": "Connected"
+        },
+        "sync": {
+            "start": "Sync now",
+            "progress": "Progress",
+            "databases": {
+                "config": "Settings",
+                "sessions": "Sessions",
+                "trainingPlaylists": "Training playlists",
+                "solves": "Solves"
+            },
+            "phase": {
+                "host": {
+                    "collect": "Step 1 of 2: collecting data from devices",
+                    "distribute": "Step 2 of 2: sending final data to devices"
+                },
+                "guest": {
+                    "collect": "Step 1 of 2: sending data to the host",
+                    "distribute": "Step 2 of 2: receiving final data from the host"
+                }
+            },
+            "waiting": "Waiting…",
+            "syncing": "Syncing…"
+        },
+        "ping": {
+            "label": "Latency",
+            "timeout": "No response"
+        }
+    },
+    "pt": {
+        "room": {
+            "title": "Sala",
+            "host": "Host",
+            "client": "Convidado",
+            "code": "Código da sala",
+            "copy": "Copiar",
+            "devices": "Dispositivos conectados",
+            "device": "Dispositivo {id}",
+            "waitingClients": "Aguardando dispositivos entrarem…",
+            "waitingHost": "Conectando ao host…",
+            "leave": "Sair",
+            "scanTitle": "Escaneie para entrar",
+            "scanSubtitle": "Aponte a câmera do outro dispositivo para o QR code, ou compartilhe o código abaixo",
+            "copyLink": "Copiar link",
+            "qrAlt": "QR code para entrar na sala",
+            "connected": "Conectado"
+        },
+        "sync": {
+            "start": "Sincronizar agora",
+            "progress": "Progresso",
+            "databases": {
+                "config": "Configurações",
+                "sessions": "Sessões",
+                "trainingPlaylists": "Playlists de treino",
+                "solves": "Resoluções"
+            },
+            "phase": {
+                "host": {
+                    "collect": "Etapa 1 de 2: coletando dados dos dispositivos",
+                    "distribute": "Etapa 2 de 2: enviando dados finais aos dispositivos"
+                },
+                "guest": {
+                    "collect": "Etapa 1 de 2: enviando dados ao host",
+                    "distribute": "Etapa 2 de 2: recebendo dados finais do host"
+                }
+            },
+            "waiting": "Aguardando…",
+            "syncing": "Sincronizando…"
+        },
+        "ping": {
+            "label": "Latência",
+            "timeout": "Sem resposta"
+        }
+    },
+    "es": {
+        "room": {
+            "title": "Sala",
+            "host": "Host",
+            "client": "Invitado",
+            "code": "Código de la sala",
+            "copy": "Copiar",
+            "devices": "Dispositivos conectados",
+            "device": "Dispositivo {id}",
+            "waitingClients": "Esperando a que se unan dispositivos…",
+            "waitingHost": "Conectando con el host…",
+            "leave": "Salir",
+            "scanTitle": "Escanea para unirte",
+            "scanSubtitle": "Apunta la cámara del otro dispositivo al código QR, o comparte el código de abajo",
+            "copyLink": "Copiar enlace",
+            "qrAlt": "Código QR para unirse a la sala",
+            "connected": "Conectado"
+        },
+        "sync": {
+            "start": "Sincronizar ahora",
+            "progress": "Progreso",
+            "databases": {
+                "config": "Configuración",
+                "sessions": "Sesiones",
+                "trainingPlaylists": "Playlists de entrenamiento",
+                "solves": "Resoluciones"
+            },
+            "phase": {
+                "host": {
+                    "collect": "Paso 1 de 2: recopilando datos de los dispositivos",
+                    "distribute": "Paso 2 de 2: enviando datos finales a los dispositivos"
+                },
+                "guest": {
+                    "collect": "Paso 1 de 2: enviando datos al host",
+                    "distribute": "Paso 2 de 2: recibiendo datos finales del host"
+                }
+            },
+            "waiting": "Esperando…",
+            "syncing": "Sincronizando…"
+        },
+        "ping": {
+            "label": "Latencia",
+            "timeout": "Sin respuesta"
+        }
+    },
+    "zh": {
+        "room": {
+            "title": "房间",
+            "host": "主机",
+            "client": "访客",
+            "code": "房间代码",
+            "copy": "复制",
+            "devices": "已连接设备",
+            "device": "设备 {id}",
+            "waitingClients": "等待设备加入…",
+            "waitingHost": "正在连接主机…",
+            "leave": "离开",
+            "scanTitle": "扫码加入",
+            "scanSubtitle": "用另一台设备的相机扫描二维码，或分享下方代码",
+            "copyLink": "复制链接",
+            "qrAlt": "加入房间的二维码",
+            "connected": "已连接"
+        },
+        "sync": {
+            "start": "立即同步",
+            "progress": "进度",
+            "databases": {
+                "config": "设置",
+                "sessions": "会话",
+                "trainingPlaylists": "训练列表",
+                "solves": "还原记录"
+            },
+            "phase": {
+                "host": {
+                    "collect": "第 1 步，共 2 步：正在从设备收集数据",
+                    "distribute": "第 2 步，共 2 步：正在向设备发送最终数据"
+                },
+                "guest": {
+                    "collect": "第 1 步，共 2 步：正在向主机发送数据",
+                    "distribute": "第 2 步，共 2 步：正在从主机接收最终数据"
+                }
+            },
+            "waiting": "等待中…",
+            "syncing": "正在同步…"
+        },
+        "ping": {
+            "label": "延迟",
+            "timeout": "无响应"
+        }
+    }
+}

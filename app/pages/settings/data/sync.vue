@@ -1,504 +1,391 @@
 <template>
-    <v-container class="py-6 sync-page">
-        <div class="d-flex align-center ga-2 mb-6">
-            <v-btn icon="mdi-arrow-left" variant="text" to="/settings" :aria-label="t('back')" />
-            <div>
-                <h1 class="text-h5 font-weight-bold">{{ t('title') }}</h1>
-                <div class="text-body-2 text-medium-emphasis">{{ t('subtitle') }}</div>
-            </div>
-        </div>
-
-        <!-- Not connected: start a room or join one -->
-        <CustomCard v-if="!connected" :title="t('setup.title')" icon="mdi-access-point-network">
-            <div class="data-row d-flex align-center ga-4 pa-4 rounded-lg">
-                <v-avatar color="primary" variant="tonal" rounded="lg" size="44">
-                    <v-icon icon="mdi-qrcode" />
-                </v-avatar>
+    <v-container class="sync-page py-6 py-md-10" :class="{ 'is-syncing': syncing }">
+        <header class="sync-hero">
+            <v-btn icon="mdi-arrow-left" variant="tonal" class="m3-icon-btn mb-6" to="/settings"
+                :aria-label="t('back')" />
+            <div class="d-flex flex-column flex-sm-row align-start align-sm-center ga-5">
+                <ExpressiveUiShape shape="cookie12" :size="104" color="primary" variant="filled" :spin="syncing"
+                    :morph="syncing" class="hero-shape">
+                    <v-icon :icon="p2p.connected.value ? 'mdi-access-point' : 'mdi-sync'" size="46" />
+                </ExpressiveUiShape>
                 <div class="flex-grow-1">
-                    <div class="text-body-1 font-weight-medium">{{ t('setup.hostTitle') }}</div>
-                    <div class="text-body-2 text-medium-emphasis">{{ t('setup.hostSubtitle') }}</div>
+                    <h1 class="hero-title">{{ t('title') }}</h1>
+                    <p class="hero-subtitle">{{ t('subtitle') }}</p>
                 </div>
-                <v-btn color="primary" variant="elevated" rounded="xl" prepend-icon="mdi-sync" @click="createHost">
-                    {{ t('setup.create') }}
-                </v-btn>
             </div>
+        </header>
 
-            <div class="d-flex align-center ga-3 my-5">
-                <v-divider />
-                <span class="text-caption text-medium-emphasis text-uppercase">{{ t('setup.or') }}</span>
-                <v-divider />
-            </div>
+        <Transition name="m3-pop">
+            <LazySettingsDataSyncRoomErrorAlert v-if="p2p.error.value" class="mb-3" :error="p2p.error.value"
+                @close="p2p.error.value = undefined" />
+        </Transition>
 
-            <div class="text-body-1 font-weight-medium">{{ t('setup.clientTitle') }}</div>
-            <div class="text-body-2 text-medium-emphasis mb-3">{{ t('setup.clientSubtitle') }}</div>
-            <v-form class="d-flex ga-2 align-start join-form" @submit.prevent="connect(joinCode)">
-                <v-text-field v-model="joinCode" :label="t('setup.roomCode')" prepend-inner-icon="mdi-key-outline"
-                    variant="outlined" rounded="lg" density="comfortable" autocomplete="off" hide-details />
-                <v-btn type="submit" color="primary" variant="tonal" rounded="xl" size="large" prepend-icon="mdi-login"
-                    :disabled="!joinCode.trim()">
-                    {{ t('setup.join') }}
-                </v-btn>
-            </v-form>
-        </CustomCard>
+        <Transition name="m3-swap" mode="out-in">
+            <!-- Not connected: start a room or join one -->
+            <SettingsDataSyncConnectJoin v-if="!p2p.connected.value" key="connect" @create="run(() => p2p.createRoom())"
+                @join="run(() => p2p.joinRoom($event))" />
 
-        <!-- Connected: room info, devices and sync -->
-        <template v-else>
-            <CustomCard :title="t('room.title')" icon="mdi-access-point">
-                <template #title-append>
-                    <v-chip :color="isHost ? 'primary' : 'secondary'"
-                        :prepend-icon="isHost ? 'mdi-crown-outline' : 'mdi-cellphone-link'" variant="tonal"
-                        size="small">
-                        {{ isHost ? t('room.host') : t('room.client') }}
-                    </v-chip>
-                </template>
-
-                <div v-if="isHost"
-                    class="room-code d-flex flex-column flex-sm-row align-center ga-4 pa-4 rounded-lg mb-5">
-                    <div class="qr-frame rounded-lg pa-2">
-                        <img v-if="qrDataUrl" :src="qrDataUrl" :alt="t('room.qrAlt')" width="168" height="168">
-                        <v-skeleton-loader v-else type="image" width="168" height="168" />
-                    </div>
-                    <div class="flex-grow-1 overflow-hidden text-center text-sm-left w-100">
-                        <div class="text-body-1 font-weight-medium mb-1">{{ t('room.scanTitle') }}</div>
-                        <div class="text-body-2 text-medium-emphasis mb-3">{{ t('room.scanSubtitle') }}</div>
-                        <div class="text-caption text-medium-emphasis">{{ t('room.code') }}</div>
-                        <div class="d-flex align-center ga-1">
-                            <code class="room-code-value text-body-2 font-weight-bold text-truncate flex-grow-1">{{ joinCodeShared
-                }}</code>
-                            <v-btn :icon="copied === 'code' ? 'mdi-check' : 'mdi-content-copy'"
-                                :color="copied === 'code' ? 'success' : undefined" variant="text" size="small"
-                                :aria-label="t('room.copy')" @click="copy('code', joinCodeShared)" />
-                            <v-btn :icon="copied === 'link' ? 'mdi-check' : 'mdi-link-variant'"
-                                :color="copied === 'link' ? 'success' : undefined" variant="text" size="small"
-                                :aria-label="t('room.copyLink')" @click="copy('link', joinUrl)" />
-                        </div>
-                    </div>
-                </div>
-
-                <div class="d-flex align-center mb-2">
-                    <div class="text-subtitle-2">{{ t('room.devices') }}</div>
-                    <v-spacer />
-                    <v-chip size="x-small" variant="tonal">{{ peers.length }}</v-chip>
-                </div>
-
-                <div v-if="peers.length === 0" class="empty-peers d-flex align-center ga-3 pa-4 rounded-lg">
-                    <v-progress-circular indeterminate size="20" width="2" color="primary" />
-                    <span class="text-body-2 text-medium-emphasis">
-                        {{ isHost ? t('room.waitingClients') : t('room.waitingHost') }}
-                    </span>
-                </div>
-
-                <div v-else class="d-flex flex-column ga-2">
-                    <div v-for="peer in peers" :key="peer.id" class="data-row d-flex align-center ga-3 pa-3 rounded-lg">
-                        <v-avatar color="primary" variant="tonal" rounded="lg" size="36">
-                            <v-icon icon="mdi-devices" size="20" />
-                        </v-avatar>
-                        <div class="flex-grow-1 overflow-hidden">
-                            <div class="text-body-2 font-weight-medium text-truncate">
-                                {{ t('room.device', { id: peer.id.slice(0, 8) }) }}
-                            </div>
-                        </div>
-                        <v-badge dot inline color="success" />
-                    </div>
-                </div>
-
-                <template #actions>
-                    <v-btn variant="text" color="error" rounded="xl" prepend-icon="mdi-logout" :disabled="syncing"
-                        @click="leave">
-                        {{ t('room.leave') }}
-                    </v-btn>
-                    <v-spacer />
-                    <v-btn v-if="isHost" variant="elevated" color="primary" rounded="xl" prepend-icon="mdi-sync"
-                        :loading="syncing" :disabled="syncing || peers.length === 0" @click="startMigration">
-                        {{ t('sync.start') }}
-                    </v-btn>
-                </template>
-            </CustomCard>
-
-            <CustomCard v-if="syncState !== 'idle'" class="mt-4" :title="t('sync.title')" :icon="stateMeta.icon"
-                :icon-color="stateMeta.color">
-                <div class="d-flex align-center ga-2 mb-3">
-                    <span class="text-body-1 flex-grow-1">{{ syncStatus }}</span>
-                    <span v-if="syncState === 'syncing' && isHost" class="text-body-2 font-weight-bold">
-                        {{ progress }}%
-                    </span>
-                </div>
-                <v-progress-linear :model-value="syncState === 'syncing' ? progress : 100"
-                    :indeterminate="syncState === 'syncing' && !isHost" :color="stateMeta.color" height="8" rounded />
-            </CustomCard>
-        </template>
-
-        <v-alert v-if="errorMessage" class="mt-4" type="error" variant="tonal" rounded="lg" closable
-            @click:close="errorMessage = ''">
-            {{ errorMessage }}
-        </v-alert>
+            <!-- Connected: room info and devices -->
+            <LazySettingsDataSyncRoomCard v-else key="room" :is-host="p2p.isHost.value" :code="p2p.roomId.value"
+                :peers="peerList" :syncing="syncing" :progress="visibleProgress" :phase="phase"
+                @leave="p2p.disconnect()" @sync="startSync" />
+        </Transition>
     </v-container>
 </template>
 
 <script lang="ts" setup>
-import QRCode from 'qrcode'
-import { joinRoom, roles, type RequestAction, type RoomWithPlugins, type RoomPlugin, type RolesPluginApi } from 'trystero'
-import { useSolvesStore } from '~/stores/db/solves'
-import { useSessionsStore } from '~/stores/db/sessions'
-import { useTrainingPlaylistsStore } from '~/stores/db/trainingPlaylists'
+import type { RequestAction } from 'trystero';
+import { P2P, P2PError } from '~/lib/p2p/p2p';
+import { configDb } from '~/stores/db/config';
+import { sessionsDb } from '~/stores/db/sessions';
+import { solvesDb } from '~/stores/db/solves';
+import { trainingPlaylistsDb } from '~/stores/db/trainingPlaylists';
+import type { JournalExportEntry } from '~~/lib/db/indexedDatabase';
 
 const { t } = useI18n()
 
-const solvesStore = useSolvesStore()
-const sessionsStore = useSessionsStore()
-const trainingPlaylistsStore = useTrainingPlaylistsStore()
-
-// Order matters: sessions before solves, since solves reference a sessionId.
-const syncStores = {
-    sessions: sessionsStore,
-    trainingPlaylists: trainingPlaylistsStore,
-    solves: solvesStore,
-} as const
-type SyncStoreName = keyof typeof syncStores
-
-type SyncBatch = { store: SyncStoreName; seq: number; rows: any[] }
-type SyncDone = { totals: Record<SyncStoreName, number> }
-type SyncPullResult = Record<SyncStoreName, number>
-type SyncState = 'idle' | 'syncing' | 'done' | 'warning' | 'error'
-
-const BATCH_SIZE = 500
-
-// Code typed (or read from the URL hash) by a device joining a room.
-const joinCode = ref('')
-// Id other devices must use to join, as reported by trystero.
-const roomId = ref('')
-const joinCodeShared = computed(() => roomId.value ? encodeRoomCode(roomId.value) : '')
-const joinUrl = computed(() => joinCodeShared.value
-    ? `${window.location.origin}${window.location.pathname}#${joinCodeShared.value}`
-    : '')
-const qrDataUrl = ref('')
-const connected = ref(false)
-const isHost = ref(false)
-const peers = ref<{ id: string }[]>([])
-const copied = ref<'code' | 'link' | null>(null)
-
+const p2p = new P2P('sync')
 const syncing = ref(false)
-const syncState = ref<SyncState>('idle')
-const syncStatus = ref('')
-const progress = ref(0)
-const errorMessage = ref('')
 
-const stateMeta = computed(() => ({
-    idle: { icon: 'mdi-sync', color: 'primary' },
-    syncing: { icon: 'mdi-sync', color: 'primary' },
-    done: { icon: 'mdi-check-circle-outline', color: 'success' },
-    warning: { icon: 'mdi-alert-outline', color: 'warning' },
-    error: { icon: 'mdi-alert-circle-outline', color: 'error' },
-}[syncState.value]))
-
-let room: RoomWithPlugins<readonly [RoomPlugin<"roles", RolesPluginApi>]> | undefined
-let unsubscribers: (() => void)[] = []
-let readyCheck: RequestAction<null, boolean> | undefined
-let syncBatch: RequestAction<SyncBatch, number> | undefined
-let syncDone: RequestAction<SyncDone, boolean> | undefined
-let syncPull: RequestAction<null, SyncPullResult> | undefined
-let syncUpload: RequestAction<SyncBatch, number> | undefined
-
-// Client: ids received from the host during this sync, so they are not sent back.
-let received = emptyIdSets()
-
-function emptyIdSets(): Record<SyncStoreName, Set<string>> {
-    return { sessions: new Set(), trainingPlaylists: new Set(), solves: new Set() }
+const dbs = {
+    'config': configDb,
+    'sessions': sessionsDb,
+    'trainingPlaylists': trainingPlaylistsDb,
+    'solves': solvesDb
 }
 
-function storeLabel(store: SyncStoreName) {
-    return t(`stores.${store}`)
+type DatabaseName = keyof typeof dbs
+
+function isDatabaseName(name: string): name is DatabaseName {
+    return Object.hasOwn(dbs, name)
 }
 
-function setStatus(state: SyncState, message: string) {
-    syncState.value = state
-    syncStatus.value = message
-}
+/** started: false while no peer has announced a total for this database yet. */
+type SyncProgress = { name: DatabaseName, done: number, total: number, started: boolean }
+/** collect: host pulls from every peer. distribute: host pushes its final state to every peer. */
+type SyncPhase = 'collect' | 'distribute'
 
-// base64url of the UTF-8 room id, so it fits cleanly in a URL hash.
-function encodeRoomCode(id: string) {
-    const bytes = new TextEncoder().encode(id)
-    return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
-}
+type Progress = { done: number, total: number }
+/** Key: `${peerId}:${databaseName}` */
+const progress = ref<Record<string, Progress>>({})
+const phase = ref<SyncPhase | null>(null)
 
-function decodeRoomCode(code: string) {
-    // Accept a pasted join link as well as the bare code.
-    const raw = (code.includes('#') ? code.slice(code.lastIndexOf('#') + 1) : code).trim()
-    const b64 = raw.replace(/-/g, '+').replace(/_/g, '/')
-    const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4)
-    const bytes = Uint8Array.from(atob(padded), c => c.charCodeAt(0))
-    return new TextDecoder().decode(bytes)
-}
+type WritePayload = { databaseName: string, rows: JournalExportEntry[], sent: number, total: number }
 
-async function copy(kind: 'code' | 'link', text: string) {
-    try {
-        await navigator.clipboard.writeText(text)
-        copied.value = kind
-        setTimeout(() => { copied.value = null }, 1500)
-    } catch {
-        // Clipboard unavailable; the code is still visible on screen.
-    }
-}
+const BATCH_SIZE = 1000
+const WRITE_TIMEOUT_MS = 60_000
 
-watch(joinUrl, async (url) => {
-    qrDataUrl.value = url ? await QRCode.toDataURL(url, { width: 336, margin: 1 }) : ''
+let requestDatabaseUpload: RequestAction<{ databaseName: string }, number> | undefined = undefined
+let writeDatabaseData: RequestAction<WritePayload, number> | undefined = undefined
+let announceSyncPhase: RequestAction<{ phase: SyncPhase | null }, boolean> | undefined = undefined
+
+p2p.onJoin(() => {
+    const upload = p2p.makeRequestAction<{ databaseName: string }, number>('upload-database')
+    const write = p2p.makeRequestAction<WritePayload, number>('write-database-data')
+    requestDatabaseUpload = upload
+    writeDatabaseData = write
+
+    const syncPhase = p2p.makeRequestAction<{ phase: SyncPhase | null }, boolean>('sync-phase')
+    announceSyncPhase = syncPhase
+
+    // Guests: follow the phase the host is in, so they can show their own progress
+    syncPhase.onRequest((data) => {
+        if (data.phase !== null && data.phase !== phase.value) progress.value = {}
+        phase.value = data.phase
+        syncing.value = data.phase !== null
+        return true
+    })
+
+    // Sender: answer with the total right away and export in the background
+    upload.onRequest(async (data, ctx) => {
+        if (!isDatabaseName(data.databaseName)) return 0
+        const databaseName = data.databaseName
+        const db = dbs[databaseName]
+        const total = await db.countJournal(null)
+
+        // Sender side progress: how much of this database the host already confirmed
+        const key = `${ctx.peerId}:${databaseName}`
+        progress.value[key] = { done: 0, total }
+
+        let sent = 0
+        void db.exportJournalEach(null, BATCH_SIZE, async (rows) => {
+            sent += rows.length
+            await write.request(
+                { databaseName, rows, sent, total },
+                { target: ctx.peerId, timeoutMs: WRITE_TIMEOUT_MS },
+            )
+            progress.value[key] = { done: sent, total }
+        }).catch(console.error)
+
+        return total
+    })
+
+    // Receiver: the host in the collect phase, the peers in the distribute phase
+    write.onRequest(async (data, ctx) => {
+        if (!isDatabaseName(data.databaseName)) return 0
+        await dbs[data.databaseName].importJournalEach(data.rows)
+        progress.value[`${ctx.peerId}:${data.databaseName}`] = { done: data.sent, total: data.total }
+        return data.rows.length
+    })
 })
 
-function refreshPeers() {
-    peers.value = Object.keys(room?.getUsers() ?? {}).map(id => ({ id }))
-}
+/** Phase 1: ask every peer to upload its journal and wait until all of it arrived. */
+async function collect(targets: string[]) {
+    if (!requestDatabaseUpload) return
+    phase.value = 'collect'
+    progress.value = {}
 
-function setupActions() {
-    unsubscribers.push(
-        room!.onUserJoin(refreshPeers),
-        room!.onUserLeave(refreshPeers),
-    )
-    refreshPeers()
-
-    readyCheck = room?.makeAction<null, boolean>('ready-check', { kind: 'request', roles: ['admin'] })
-    readyCheck?.onRequest(() => {
-        received = emptyIdSets()
-        progress.value = 0
-        setStatus('syncing', t('status.preparing'))
-        return true
-    })
-
-    // Only the host (admin) sends; clients import and ack with the row count.
-    syncBatch = room?.makeAction<SyncBatch, number>('sync-batch', { kind: 'request', roles: ['admin'] })
-    syncBatch?.onRequest(async ({ store, seq, rows }) => {
-        const target = syncStores[store]
-        if (!target) throw new Error(t('errors.unknownStore', { store }))
-        await target.importBatch(rows)
-        for (const row of rows) received[store].add(row.id)
-        setStatus('syncing', t('status.receiving', { store: storeLabel(store), batch: seq + 1 }))
-        return rows.length
-    })
-
-    syncDone = room?.makeAction<SyncDone, boolean>('sync-done', { kind: 'request', roles: ['admin'] })
-    syncDone?.onRequest(async ({ totals }) => {
-        await Promise.all([sessionsStore.load(), trainingPlaylistsStore.load(), solvesStore.load()])
-        for (const name of Object.keys(syncStores) as SyncStoreName[]) {
-            if ((await syncStores[name].count()) < totals[name]) {
-                setStatus('warning', t('status.mismatch'))
-                return false
-            }
+    for (const databaseName in dbs) {
+        const results = await requestDatabaseUpload.requestMany({ databaseName }, { targets })
+        for (const r of results) {
+            if (r.status !== 'fulfilled') continue
+            // A batch may arrive before this response; don't overwrite it
+            progress.value[`${r.peerId}:${databaseName}`] ??= { done: 0, total: r.value }
         }
-        progress.value = 100
-        setStatus('done', t('status.done'))
-        return true
-    })
+    }
 
-    // Host -> client: "send me everything you have that I didn't send you".
-    syncPull = room?.makeAction<null, SyncPullResult>('sync-pull', { kind: 'request', roles: ['admin'] })
-    syncPull?.onRequest(async (_, { userId: hostId }) => {
-        const sentCounts = { sessions: 0, trainingPlaylists: 0, solves: 0 } as SyncPullResult
-        for (const name of Object.keys(syncStores) as SyncStoreName[]) {
-            let seq = 0
-            await syncStores[name].exportEach(async (rows) => {
-                const own = rows.filter(row => !received[name].has(row.id))
-                if (own.length === 0) return
-                setStatus('syncing', t('status.uploading', { store: storeLabel(name), batch: seq + 1 }))
-                await syncUpload!.request({ store: name, seq: seq++, rows: own }, { target: hostId, timeoutMs: 15000 })
-                sentCounts[name] += own.length
-            }, BATCH_SIZE)
+    await waitUntilComplete()
+}
+
+async function distribute(targets: string[]) {
+    const write = writeDatabaseData
+    if (!write) return
+    phase.value = 'distribute'
+    progress.value = {}
+
+    const totals = {} as Record<DatabaseName, number>
+    for (const name of Object.keys(dbs) as DatabaseName[]) {
+        totals[name] = await dbs[name].countJournal(null)
+        for (const peerId of targets) {
+            progress.value[`${peerId}:${name}`] = { done: 0, total: totals[name] }
         }
-        return sentCounts
-    })
-
-    // Client -> host. Any peer may send, so the handler only accepts it on the host.
-    syncUpload = room?.makeAction<SyncBatch, number>('sync-upload', { kind: 'request' })
-    syncUpload?.onRequest(async ({ store, seq, rows }, { userId }) => {
-        if (!isHost.value || !syncing.value) throw new Error(t('errors.notSyncing'))
-        const target = syncStores[store]
-        if (!target) throw new Error(t('errors.unknownStore', { store }))
-        await target.importBatch(rows)
-        setStatus('syncing', t('status.receivingFrom', { store: storeLabel(store), device: userId.slice(0, 8), batch: seq + 1 }))
-        return rows.length
-    })
-}
-
-function describeFailures(list: { userId: string; status: string }[]) {
-    return list.map(f => `${f.userId.slice(0, 8)} (${f.status})`).join(', ')
-}
-
-async function sendBatch(store: SyncStoreName, seq: number, rows: any[], targets: string[]) {
-    const acks = await syncBatch!.requestMany({ store, seq, rows }, { targets, timeoutMs: 15000 })
-    const failed = acks.filter(ack => ack.status !== 'fulfilled')
-    if (failed.length) {
-        throw new Error(t('errors.batchFailed', { batch: seq + 1, store: storeLabel(store), devices: describeFailures(failed) }))
-    }
-}
-
-async function broadcastAll(targets: string[], onBatch?: (rows: any[]) => void) {
-    for (const name of Object.keys(syncStores) as SyncStoreName[]) {
-        let seq = 0
-        await syncStores[name].exportEach(async (rows) => {
-            setStatus('syncing', t('status.sending', { store: storeLabel(name), batch: seq + 1 }))
-            await sendBatch(name, seq++, rows, targets)
-            onBatch?.(rows)
-        }, BATCH_SIZE)
-    }
-}
-
-async function startMigration() {
-    errorMessage.value = ''
-    const targets = Object.keys(room?.getUsers() ?? {})
-
-    if (targets.length === 0) {
-        errorMessage.value = t('errors.noDevices')
-        return
     }
 
-    syncing.value = true
-    progress.value = 0
-    setStatus('syncing', t('status.checking'))
-    try {
-        const results = await readyCheck?.requestMany(null, { targets, timeoutMs: 5000 })
-        const everyoneReady = results?.every(r => r.status === 'fulfilled' && r.value)
-        if (!everyoneReady) throw new Error(t('errors.notReady'))
-
-        const names = Object.keys(syncStores) as SyncStoreName[]
-        const totals = {} as Record<SyncStoreName, number>
-        for (const name of names) totals[name] = await syncStores[name].count()
-        const grandTotal = Object.values(totals).reduce((sum, n) => sum + n, 0)
+    for (const databaseName of Object.keys(dbs) as DatabaseName[]) {
+        const total = totals[databaseName]
         let sent = 0
-
-        // 1. Host -> clients.
-        await broadcastAll(targets, (rows) => {
+        await dbs[databaseName].exportJournalEach(null, BATCH_SIZE, async (rows) => {
             sent += rows.length
-            progress.value = grandTotal ? Math.round((sent / grandTotal) * 100) : 100
+            const results = await write.requestMany(
+                { databaseName, rows, sent, total },
+                { targets, timeoutMs: WRITE_TIMEOUT_MS },
+            )
+            for (const r of results) {
+                if (r.status === 'fulfilled') {
+                    progress.value[`${r.peerId}:${databaseName}`] = { done: sent, total }
+                }
+            }
         })
+    }
+}
 
-        // 2. Clients -> host: each client uploads what the host didn't have.
-        setStatus('syncing', t('status.pulling'))
-        const pulls = await syncPull!.requestMany(null, { targets, timeoutMs: 10 * 60_000 })
-        const failedPulls = pulls.filter(p => p.status !== 'fulfilled')
-        if (failedPulls.length) {
-            throw new Error(t('errors.pullFailed', { devices: describeFailures(failedPulls) }))
+/** Resolves once every connected peer has sent everything it announced. */
+function waitUntilComplete() {
+    return new Promise<void>((resolve) => {
+        let stop: (() => void) | undefined
+        let done = false
+        const check = (list: SyncProgress[]) => {
+            if (done || !list.every(p => p.done >= p.total)) return
+            done = true
+            stop?.()
+            resolve()
         }
+        stop = watch(progressByDatabase, check)
+        check(progressByDatabase.value)
+        if (done) stop()
+    })
+}
 
-        // 3. With several clients, resend the host's (now merged) database so each
-        //    client also gets the others' data. Rows already present are just overwritten.
-        if (targets.length > 1) await broadcastAll(targets)
+/** Tells every guest which phase starts, and waits for them to acknowledge it. */
+async function announcePhase(targets: string[], next: SyncPhase | null) {
+    await announceSyncPhase?.requestMany({ phase: next }, { targets })
+}
 
-        for (const name of names) totals[name] = await syncStores[name].count()
-        await Promise.all([sessionsStore.load(), trainingPlaylistsStore.load(), solvesStore.load()])
+async function startSync() {
+    if (syncing.value) return
+    syncing.value = true
+    const targets = p2p.getAllPeersIds()
 
-        const done = await syncDone!.requestMany({ totals }, { targets, timeoutMs: 10000 })
-        const ok = done.every(r => r.status === 'fulfilled' && r.value)
-        progress.value = 100
-        if (ok) setStatus('done', t('status.done'))
-        else setStatus('warning', t('status.mismatch'))
-    } catch (error) {
-        console.error(error)
-        setStatus('error', t('status.failed'))
-        errorMessage.value = (error as Error).message
+    try {
+        await announcePhase(targets, 'collect')
+        await collect(targets)
+        await announcePhase(targets, 'distribute')
+        await distribute(targets)
+    } catch (e) {
+        console.error(e)
     } finally {
         syncing.value = false
+        phase.value = null
+        announcePhase(targets, null).catch(console.error)
     }
 }
 
-async function createHost() {
-    errorMessage.value = ''
-    isHost.value = true
-    room = joinRoom({
-        appId: 'cubetrainer.net',
-        use: [roles({ selfAsAdmin: true })],
-    }, crypto.randomUUID())
-    setupActions()
-    connected.value = true
-    roomId.value = (await room.getSelf()).roomId
-}
+/** Progress per database, summed over the peers that are still connected. */
+const progressByDatabase = computed<SyncProgress[]>(() => {
+    const grouped = Object.fromEntries(
+        (Object.keys(dbs) as DatabaseName[]).map(name => [name, { name, done: 0, total: 0, started: false }]),
+    ) as Record<DatabaseName, SyncProgress>
 
-async function connect(code: string) {
-    errorMessage.value = ''
-    let id: string
-    try {
-        id = decodeRoomCode(code)
-        if (!id) throw new Error()
-    } catch {
-        errorMessage.value = t('errors.invalidCode')
-        return
+    for (const [key, p] of Object.entries(progress.value)) {
+        const sep = key.lastIndexOf(':')
+        const peerId = key.slice(0, sep)
+        const name = key.slice(sep + 1)
+        if (!isDatabaseName(name) || !(peerId in p2p.peers.value)) continue
+        grouped[name].done += Math.min(p.done, p.total)
+        grouped[name].total += p.total
+        grouped[name].started = true
     }
+    return Object.values(grouped)
+})
 
-    isHost.value = false
-    room = joinRoom({
-        appId: 'cubetrainer.net',
-        use: [roles()],
-    }, id)
+const visibleProgress = computed(() => Object.keys(progress.value).length ? progressByDatabase.value : [])
 
-    setupActions()
-    connected.value = true
-    roomId.value = (await room.getSelf()).roomId
-}
-
-function leave() {
-    unsubscribers.forEach(unsub => unsub())
-    unsubscribers = []
-    room?.leave()
-    room = undefined
-    connected.value = false
-    roomId.value = ''
-    peers.value = []
-    progress.value = 0
-    setStatus('idle', '')
-}
+const peerList = computed(() => Object.values(p2p.peers.value).map(p => ({ id: p.id, ping: p.ping })))
 
 // Opened from the QR code / join link: join straight away and drop the hash.
 const route = useRoute()
 const router = useRouter()
 
 onMounted(() => {
-    const code = route.hash.slice(1)
+    const code = decodeURIComponent(route.hash.slice(1)).trim()
     if (!code) return
     router.replace({ query: route.query, hash: '' })
-    joinCode.value = code
-    connect(code)
+    void run(() => p2p.joinRoom(code))
 })
 
-onBeforeUnmount(leave)
+async function run(op: () => Promise<void>) {
+    try {
+        await op()
+    } catch (e) {
+        console.error(e)
+        p2p.error.value = P2PError.from(e)
+    }
+}
 </script>
 
-<style scoped>
+<i18n src="./sync.i18n.json"></i18n>
+
+<style>
+/* Material 3 Expressive tokens, derived from the Vuetify theme so every app theme works */
 .sync-page {
-    max-width: 720px;
+    --m3-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --m3-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --m3-primary-container: color-mix(in srgb, rgb(var(--v-theme-primary)) 20%, rgb(var(--v-theme-surface)));
+    --m3-on-primary-container: color-mix(in srgb, rgb(var(--v-theme-primary)) 45%, rgb(var(--v-theme-on-surface)));
+    --m3-secondary-container: color-mix(in srgb, rgb(var(--v-theme-secondary)) 20%, rgb(var(--v-theme-surface)));
+    --m3-on-secondary-container: color-mix(in srgb, rgb(var(--v-theme-secondary)) 45%, rgb(var(--v-theme-on-surface)));
+    --m3-surface-container: color-mix(in srgb, rgb(var(--v-theme-on-surface)) 5%, rgb(var(--v-theme-surface)));
+    --m3-surface-container-high: color-mix(in srgb, rgb(var(--v-theme-on-surface)) 9%, rgb(var(--v-theme-surface)));
+    max-width: 920px;
 }
 
-.qr-frame {
-    background: #fff;
-    line-height: 0;
-    flex-shrink: 0;
+/* Buttons whose shape morphs on press */
+.sync-page .m3-btn {
+    --m3-btn-r: 18px;
+    border-radius: var(--m3-btn-r) !important;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 700;
+    transition: border-radius 0.45s var(--m3-spring), background-color 0.2s, box-shadow 0.2s;
 }
 
-.room-code-value {
-    font-family: ui-monospace, monospace;
+.sync-page .m3-btn:active:not(.v-btn--disabled) {
+    border-radius: 12px !important;
 }
 
-.join-form .v-btn {
-    height: 48px;
+.sync-page .m3-btn--lg {
+    --v-btn-height: 52px;
+    --m3-btn-r: 26px;
+    padding-inline: 24px;
+    font-size: 1rem;
 }
 
-@media (max-width: 599px) {
-    .data-row {
-        flex-direction: column;
-        text-align: center;
+.sync-page .m3-btn--xl {
+    --v-btn-height: 64px;
+    --m3-btn-r: 32px;
+    padding-inline: 32px;
+    font-size: 1.0625rem;
+}
+
+.sync-page .m3-icon-btn {
+    border-radius: 50%;
+    transition: border-radius 0.45s var(--m3-spring);
+}
+
+.sync-page .m3-icon-btn:hover,
+.sync-page .m3-icon-btn:active {
+    border-radius: 14px;
+}
+
+/* Hero */
+.sync-hero {
+    margin-bottom: 32px;
+}
+
+.sync-hero .hero-shape {
+    transition: transform 0.6s var(--m3-spring);
+}
+
+.sync-hero:hover .hero-shape {
+    --shape-rotate: 30deg;
+}
+
+.hero-title {
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+}
+
+.hero-subtitle {
+    margin-top: 8px;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: rgba(var(--v-theme-on-surface), 0.72);
+    max-width: 52ch;
+}
+
+/* Transitions */
+.m3-swap-enter-active {
+    transition: opacity 0.3s var(--m3-emphasized), transform 0.6s var(--m3-spring);
+}
+
+.m3-swap-leave-active {
+    transition: opacity 0.15s, transform 0.2s var(--m3-emphasized);
+}
+
+.m3-swap-enter-from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+}
+
+.m3-swap-leave-to {
+    opacity: 0;
+    transform: scale(0.98);
+}
+
+.m3-pop-enter-active {
+    transition: opacity 0.25s, transform 0.5s var(--m3-spring);
+}
+
+.m3-pop-leave-active {
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.m3-pop-enter-from,
+.m3-pop-leave-to {
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sync-page *,
+    .sync-page *::before,
+    .sync-page *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
-
-    .data-row .v-btn {
-        width: 100%;
-    }
-}
-
-.room-code {
-    border: 1px dashed rgba(var(--v-theme-primary), 0.5);
-    background: rgba(var(--v-theme-primary), 0.06);
-}
-
-.data-row,
-.empty-peers {
-    border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
-    background: rgba(var(--v-theme-on-surface), 0.02);
 }
 </style>
-
-<i18n src="./sync.i18n.json"></i18n>
