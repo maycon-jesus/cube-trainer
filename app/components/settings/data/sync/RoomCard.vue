@@ -90,28 +90,54 @@
                 <div class="d-flex align-end ga-4 mb-5">
                     <div class="flex-grow-1">
                         <div class="phase-steps" aria-hidden="true">
-                            <span v-for="n in 2" :key="n" class="phase-step"
-                                :class="{ 'is-done': n < step, 'is-current': n === step && !finished, 'is-finished': finished }" />
+                            <span v-for="n in 2" :key="n" class="phase-step" :class="{
+                                'is-done': n < step,
+                                'is-current': n === step && !finished,
+                                'is-finished': finished && !interrupted,
+                                'is-interrupted': finished && interrupted,
+                            }" />
                         </div>
                         <h3 class="section-title mt-3">
-                            {{ phase ? t(`sync.phase.${isHost ? 'host' : 'guest'}.${phase}`) : t('sync.progress') }}
+                            {{ title }}
                         </h3>
                     </div>
-                    <div class="overall" :class="{ 'is-complete': overall >= 100 }">
+                    <div class="overall"
+                        :class="{ 'is-complete': overall >= 100 && !interrupted, 'is-interrupted': finished && interrupted }">
                         {{ overall }}<span>%</span>
                     </div>
                 </div>
+
+                <Transition name="m3-pop">
+                    <div v-if="interrupted" class="interrupted-card mb-5" role="status">
+                        <ExpressiveUiShape shape="cookie4" :size="40" color="warning" variant="filled">
+                            <v-icon icon="mdi-link-variant-off" size="20" />
+                        </ExpressiveUiShape>
+                        <div class="flex-grow-1">
+                            <div class="font-weight-bold">
+                                {{ isHost ? t('sync.dropped.host.title', droppedDevices) : t('sync.dropped.guest.title') }}
+                            </div>
+                            <div class="text-body-2 interrupted-text">
+                                {{ isHost ? t('sync.dropped.host.text', droppedDevices) : t('sync.dropped.guest.text') }}
+                            </div>
+                        </div>
+                    </div>
+                </Transition>
 
                 <div class="d-flex flex-column ga-4">
                     <div v-for="db in progress" :key="db.name">
                         <div class="d-flex align-center text-body-2 mb-2">
                             <span class="font-weight-medium">{{ t(`sync.databases.${db.name}`) }}</span>
                             <v-spacer />
+                            <span v-if="db.dropped" class="dropped-chip">
+                                <v-icon icon="mdi-link-variant-off" size="14" />
+                                {{ t('sync.dropped.badge') }}
+                            </span>
                             <span class="progress-count">
                                 {{ db.started ? `${db.done} / ${db.total}` : t('sync.waiting') }}
                             </span>
                         </div>
-                        <ExpressiveUiWavyProgress :value="percent(db)" :animated="syncing"
+                        <ExpressiveUiWavyProgress :value="percent(db)" :animated="syncing && !db.dropped"
+                            :color="db.dropped ? 'warning' : 'primary'"
                             :aria-label="t(`sync.databases.${db.name}`)" />
                     </div>
                 </div>
@@ -138,7 +164,7 @@
 <script lang="ts" setup>
 import QRCode from 'qrcode'
 
-type DbProgress = { name: string, done: number, total: number, started: boolean }
+type DbProgress = { name: string, done: number, total: number, started: boolean, dropped?: boolean }
 
 const props = withDefaults(defineProps<{
     isHost: boolean
@@ -147,8 +173,10 @@ const props = withDefaults(defineProps<{
     syncing?: boolean
     progress?: DbProgress[]
     phase?: 'collect' | 'distribute' | null
+    droppedDevices?: number
 }>(), {
     phase: null,
+    droppedDevices: 0,
     syncing: false,
     progress: () => [],
 })
@@ -174,6 +202,12 @@ watch(joinUrl, async (url) => {
 /** Current step of the two-phase sync; past both steps once the sync is over. */
 const step = computed(() => props.phase === 'collect' ? 1 : props.phase === 'distribute' ? 2 : 3)
 const finished = computed(() => !props.phase)
+const interrupted = computed(() => props.droppedDevices > 0)
+
+const title = computed(() => {
+    if (props.phase) return t(`sync.phase.${props.isHost ? 'host' : 'guest'}.${props.phase}`)
+    return interrupted.value ? t('sync.incomplete') : t('sync.progress')
+})
 
 const overall = computed(() => {
     const started = props.progress.filter(p => p.started)
@@ -457,6 +491,38 @@ async function copy(kind: 'code' | 'link', text: string) {
     background: rgb(var(--v-theme-success));
 }
 
+.phase-step.is-interrupted {
+    background: rgb(var(--v-theme-warning));
+}
+
+.interrupted-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px 14px 14px;
+    border-radius: 24px;
+    background: color-mix(in srgb, rgb(var(--v-theme-warning)) 16%, rgb(var(--v-theme-surface)));
+    color: color-mix(in srgb, rgb(var(--v-theme-warning)) 45%, rgb(var(--v-theme-on-surface)));
+}
+
+.interrupted-text {
+    opacity: 0.85;
+    line-height: 1.4;
+}
+
+.dropped-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: 10px;
+    padding: 2px 10px 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: color-mix(in srgb, rgb(var(--v-theme-warning)) 18%, rgb(var(--v-theme-surface)));
+    color: rgb(var(--v-theme-warning));
+}
+
 .overall {
     font-size: 3.25rem;
     line-height: 1;
@@ -475,6 +541,10 @@ async function copy(kind: 'code' | 'link', text: string) {
 
 .overall.is-complete {
     color: rgb(var(--v-theme-success));
+}
+
+.overall.is-interrupted {
+    color: rgb(var(--v-theme-warning));
 }
 
 .progress-count {

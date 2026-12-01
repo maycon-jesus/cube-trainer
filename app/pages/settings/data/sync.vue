@@ -17,6 +17,7 @@
             <!-- Connected: room info and devices -->
             <LazySettingsDataSyncRoomCard v-else key="room" :is-host="p2p.isHost.value" :code="p2p.roomId.value"
                 :peers="peerList" :syncing="syncing" :progress="visibleProgress" :phase="phase"
+                :dropped-devices="droppedDevices"
                 @leave="p2p.disconnect()" @sync="startSync" />
         </Transition>
     </ExpressiveUiPage>
@@ -34,15 +35,31 @@ const p2p = new P2P('sync')
 const syncing = ref(false)
 const migration = useMigrationStore()
 
-/** started: false while no peer has announced a total for this database yet. */
-type SyncProgress = { name: DatabaseName, done: number, total: number, started: boolean }
-/** collect: host pulls from every peer. distribute: host pushes its final state to every peer. */
+type SyncProgress = { name: DatabaseName, done: number, total: number, started: boolean, dropped: boolean }
+/** collect: host pulls from peers. distribute: host pushes the merged data back. */
 type SyncPhase = 'collect' | 'distribute'
 
-type Progress = { done: number, total: number }
+type Progress = { done: number, total: number, dropped?: boolean }
 /** Key: `${peerId}:${databaseName}` */
 const progress = ref<Record<string, Progress>>({})
+
+function peerIdOf(key: string) {
+    return key.slice(0, key.lastIndexOf(':'))
+}
+
+/** Keeps the dropped flag. */
+function setProgress(key: string, done: number, total: number) {
+    const dropped = progress.value[key]?.dropped
+    progress.value[key] = dropped ? { done, total, dropped } : { done, total }
+}
+
 const phase = ref<SyncPhase | null>(null)
+
+function resetState() {
+    progress.value = {}
+    phase.value = null
+    syncing.value = false
+}
 
 type WritePayload = { databaseName: string, rows: JournalExportEntry[], sent: number, total: number }
 
@@ -54,6 +71,7 @@ type PhasePayload = { phase: SyncPhase | null, totals?: Partial<Record<DatabaseN
 let announceSyncPhase: RequestAction<PhasePayload, boolean> | undefined = undefined
 
 p2p.onJoin(() => {
+    resetState()
     const upload = p2p.makeRequestAction<{ databaseName: string }, number>('upload-database')
     const write = p2p.makeRequestAction<WritePayload, number>('write-database-data')
     requestDatabaseUpload = upload
@@ -62,30 +80,27 @@ p2p.onJoin(() => {
     const syncPhase = p2p.makeRequestAction<PhasePayload, boolean>('sync-phase')
     announceSyncPhase = syncPhase
 
-    // Guests: follow the phase the host is in, so they can show their own progress
+    // Guest: follows the host's phase
     syncPhase.onRequest((data, ctx) => {
         if (data.phase !== null && data.phase !== phase.value) progress.value = {}
-        // Distribute: the host sends its totals up front, so databases with nothing
         if (data.totals) {
             for (const [name, total] of Object.entries(data.totals)) {
                 if (!isDatabaseName(name) || total === undefined) continue
                 progress.value[`${ctx.peerId}:${name}`] ??= { done: 0, total }
             }
         }
-        // Sync finished: refresh the in-memory stores with the merged data
         if (data.phase === null && phase.value !== null) migration.load().catch(console.error)
         phase.value = data.phase
         syncing.value = data.phase !== null
         return true
     })
 
-    // Sender: answer with the total right away and export in the background
+    // Answers with the total right away and exports in the background
     upload.onRequest(async (data, ctx) => {
         if (!isDatabaseName(data.databaseName)) return 0
         const databaseName = data.databaseName
         const total = await migration.countJournal(databaseName)
 
-        // Sender side progress: how much of this database the host already confirmed
         const key = `${ctx.peerId}:${databaseName}`
         progress.value[key] = { done: 0, total }
 
@@ -96,22 +111,20 @@ p2p.onJoin(() => {
                 { databaseName, rows, sent, total },
                 { target: ctx.peerId, timeoutMs: WRITE_TIMEOUT_MS },
             )
-            progress.value[key] = { done: sent, total }
+            setProgress(key, sent, total)
         }).catch(console.error)
 
         return total
     })
 
-    // Receiver: the host in the collect phase, the peers in the distribute phase
     write.onRequest(async (data, ctx) => {
         if (!isDatabaseName(data.databaseName)) return 0
         await migration.importJournal(data.databaseName, data.rows)
-        progress.value[`${ctx.peerId}:${data.databaseName}`] = { done: data.sent, total: data.total }
+        setProgress(`${ctx.peerId}:${data.databaseName}`, data.sent, data.total)
         return data.rows.length
     })
 })
 
-/** Phase 1: ask every peer to upload its journal and wait until all of it arrived. */
 async function collect(targets: string[]) {
     if (!requestDatabaseUpload) return
     phase.value = 'collect'
@@ -121,7 +134,7 @@ async function collect(targets: string[]) {
         const results = await requestDatabaseUpload.requestMany({ databaseName }, { targets })
         for (const r of results) {
             if (r.status !== 'fulfilled') continue
-            // A batch may arrive before this response; don't overwrite it
+            // A batch may have arrived first
             progress.value[`${r.peerId}:${databaseName}`] ??= { done: 0, total: r.value }
         }
     }
@@ -158,31 +171,31 @@ async function distribute(targets: string[], totals: Record<DatabaseName, number
             )
             for (const r of results) {
                 if (r.status === 'fulfilled') {
-                    progress.value[`${r.peerId}:${databaseName}`] = { done: sent, total }
+                    setProgress(`${r.peerId}:${databaseName}`, sent, total)
                 }
             }
         })
     }
 }
 
-/** Resolves once every connected peer has sent everything it announced. */
+const allSettled = computed(() => Object.values(progress.value).every(p => p.dropped || p.done >= p.total))
+
 function waitUntilComplete() {
     return new Promise<void>((resolve) => {
         let stop: (() => void) | undefined
         let done = false
-        const check = (list: SyncProgress[]) => {
-            if (done || !list.every(p => p.done >= p.total)) return
+        const check = (settled: boolean) => {
+            if (done || !settled) return
             done = true
             stop?.()
             resolve()
         }
-        stop = watch(progressByDatabase, check)
-        check(progressByDatabase.value)
+        stop = watch(allSettled, check)
+        check(allSettled.value)
         if (done) stop()
     })
 }
 
-/** Tells every guest which phase starts, and waits for them to acknowledge it. */
 async function announcePhase(targets: string[], next: SyncPhase | null, totals?: PhasePayload['totals']) {
     await announceSyncPhase?.requestMany({ phase: next, totals }, { targets })
 }
@@ -204,34 +217,62 @@ async function startSync() {
         syncing.value = false
         phase.value = null
         announcePhase(targets, null).catch(console.error)
-        // Refresh the in-memory stores with the merged data
         migration.load().catch(console.error)
     }
 }
 
-/** Progress per database, summed over the peers that are still connected. */
+/** Includes peers that left, so the result stays after the sync ends. */
 const progressByDatabase = computed<SyncProgress[]>(() => {
     const grouped = Object.fromEntries(
-        DATABASE_NAMES.map(name => [name, { name, done: 0, total: 0, started: false }]),
+        DATABASE_NAMES.map(name => [name, { name, done: 0, total: 0, started: false, dropped: false }]),
     ) as Record<DatabaseName, SyncProgress>
 
     for (const [key, p] of Object.entries(progress.value)) {
-        const sep = key.lastIndexOf(':')
-        const peerId = key.slice(0, sep)
-        const name = key.slice(sep + 1)
-        if (!isDatabaseName(name) || !(peerId in p2p.peers.value)) continue
+        const name = key.slice(key.lastIndexOf(':') + 1)
+        if (!isDatabaseName(name)) continue
         grouped[name].done += Math.min(p.done, p.total)
         grouped[name].total += p.total
         grouped[name].started = true
+        if (p.dropped && p.done < p.total) grouped[name].dropped = true
     }
     return Object.values(grouped)
+})
+
+const droppedDevices = computed(() => {
+    const ids = new Set<string>()
+    for (const [key, p] of Object.entries(progress.value)) {
+        if (p.dropped && p.done < p.total) ids.add(peerIdOf(key))
+    }
+    return ids.size
+})
+
+watch(() => p2p.connected.value, (connected) => {
+    if (!connected) resetState()
+})
+
+// Mid-sync only: marks peers that left so the sync goes on without them
+watch(() => Object.keys(p2p.peers.value), (now, before = []) => {
+    if (!p2p.connected.value || phase.value === null) return
+    const left = new Set(before.filter(id => !now.includes(id)))
+    if (!left.size) return
+
+    for (const [key, p] of Object.entries(progress.value)) {
+        if (left.has(peerIdOf(key))) p.dropped = true
+    }
+
+    // Guest: nobody is left to end the sync
+    if (!p2p.isHost.value) {
+        phase.value = null
+        syncing.value = false
+        migration.load().catch(console.error)
+    }
 })
 
 const visibleProgress = computed(() => Object.keys(progress.value).length ? progressByDatabase.value : [])
 
 const peerList = computed(() => Object.values(p2p.peers.value).map(p => ({ id: p.id, ping: p.ping })))
 
-// Opened from the QR code / join link: join straight away and drop the hash.
+// Join link: join right away and drop the hash
 const route = useRoute()
 const router = useRouter()
 

@@ -37,7 +37,19 @@
                 }
             },
             "waiting": "Waiting…",
-            "syncing": "Syncing…"
+            "syncing": "Syncing…",
+            "incomplete": "Sync incomplete",
+            "dropped": {
+                "badge": "Interrupted",
+                "host": {
+                    "title": "A device disconnected | {n} devices disconnected",
+                    "text": "It left before the sync finished, so it may be missing data. Sync again when it reconnects. | They left before the sync finished, so they may be missing data. Sync again when they reconnect."
+                },
+                "guest": {
+                    "title": "The host disconnected",
+                    "text": "The sync stopped before finishing. Everything received so far was saved; join again to finish."
+                }
+            }
         },
         "ping": {
             "label": "Latency",
@@ -82,7 +94,19 @@
                 }
             },
             "waiting": "Aguardando…",
-            "syncing": "Sincronizando…"
+            "syncing": "Sincronizando…",
+            "incomplete": "Sincronização incompleta",
+            "dropped": {
+                "badge": "Interrompido",
+                "host": {
+                    "title": "Um dispositivo desconectou | {n} dispositivos desconectaram",
+                    "text": "Ele saiu antes do fim da sincronização e pode ter ficado com dados faltando. Sincronize de novo quando ele voltar. | Eles saíram antes do fim da sincronização e podem ter ficado com dados faltando. Sincronize de novo quando voltarem."
+                },
+                "guest": {
+                    "title": "O host desconectou",
+                    "text": "A sincronização parou antes de terminar. O que já foi recebido foi salvo; entre de novo para concluir."
+                }
+            }
         },
         "ping": {
             "label": "Latência",
@@ -127,7 +151,19 @@
                 }
             },
             "waiting": "Esperando…",
-            "syncing": "Sincronizando…"
+            "syncing": "Sincronizando…",
+            "incomplete": "Sincronización incompleta",
+            "dropped": {
+                "badge": "Interrumpido",
+                "host": {
+                    "title": "Un dispositivo se desconectó | {n} dispositivos se desconectaron",
+                    "text": "Salió antes de terminar la sincronización y puede que le falten datos. Vuelve a sincronizar cuando se reconecte. | Salieron antes de terminar la sincronización y puede que les falten datos. Vuelve a sincronizar cuando se reconecten."
+                },
+                "guest": {
+                    "title": "El host se desconectó",
+                    "text": "La sincronización se detuvo antes de terminar. Lo recibido hasta ahora se guardó; vuelve a unirte para completarla."
+                }
+            }
         },
         "ping": {
             "label": "Latencia",
@@ -172,7 +208,19 @@
                 }
             },
             "waiting": "等待中…",
-            "syncing": "正在同步…"
+            "syncing": "正在同步…",
+            "incomplete": "同步未完成",
+            "dropped": {
+                "badge": "已中断",
+                "host": {
+                    "title": "{n} 台设备已断开",
+                    "text": "设备在同步完成前离开，可能缺少数据。重新连接后请再次同步。"
+                },
+                "guest": {
+                    "title": "主机已断开",
+                    "text": "同步在完成前停止。已接收的数据已保存；重新加入以完成同步。"
+                }
+            }
         },
         "ping": {
             "label": "延迟",
