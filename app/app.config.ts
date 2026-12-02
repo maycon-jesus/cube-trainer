@@ -1,6 +1,6 @@
 export default defineAppConfig({
   ui: {
-    // Base palettes; the active theme overrides the semantic tokens (see config/themes.ts).
+    // Overridden by config/themes.ts.
     colors: {
       primary: 'orange',
       secondary: 'blue',
