@@ -2,7 +2,7 @@
   <UCard class="cursor-pointer select-none transition-[box-shadow,background-color] duration-200"
     :class="surfaceClass"
     :ui="{ root: 'ring-2', body: 'min-h-[340px] flex flex-col items-center justify-center p-4 sm:p-4' }"
-    @touchstart.prevent="onTouchStart" @touchend.prevent="onTouchEnd">
+    v-on="touchHandlers">
     <div class="text-[clamp(3.5rem,15vw,10rem)] font-bold leading-none tracking-tight tabular-nums transition"
       :class="[timerColor, { 'scale-105': phase === 'ready' }]">
       {{ display }}
@@ -125,64 +125,63 @@ async function stopRunning() {
   emits('stop')
 }
 
+// --- Press/release --------------------------------------------------------
+/** Stops a running timer or starts arming. Returns whether it armed. */
+function press(): boolean {
+  if (phase.value === 'running') {
+    stopRunning()
+    return false
+  }
+  if (phase.value !== 'idle') return false
+  phase.value = 'holding'
+  holdTimer = setTimeout(() => {
+    if (phase.value === 'holding') phase.value = 'ready'
+  }, HOLD_THRESHOLD)
+  return true
+}
+
+function clearHoldTimer() {
+  if (holdTimer) {
+    clearTimeout(holdTimer)
+    holdTimer = null
+  }
+}
+
+function release() {
+  clearHoldTimer()
+  if (phase.value === 'ready') startRunning()
+  else if (phase.value === 'holding') phase.value = 'idle'
+}
+
+function disarm() {
+  clearHoldTimer()
+  if (phase.value === 'holding' || phase.value === 'ready') phase.value = 'idle'
+}
+
 // --- Keyboard handling ----------------------------------------------------
 function onKeyDown(e: KeyboardEvent) {
   if (e.code !== 'Space') return
-  // Avoid scrolling / button activation while interacting with the timer.
-  if (e.repeat) {
-    e.preventDefault()
-    return
-  }
   e.preventDefault()
-
-  if (phase.value === 'running') {
-    stopRunning()
-    return
-  }
-  if (phase.value === 'idle') {
-    phase.value = 'holding'
-    holdTimer = setTimeout(() => {
-      if (phase.value === 'holding') phase.value = 'ready'
-    }, HOLD_THRESHOLD)
-  }
+  if (e.repeat) return
+  press()
 }
 
 function onKeyUp(e: KeyboardEvent) {
   if (e.code !== 'Space') return
   e.preventDefault()
-  if (holdTimer) {
-    clearTimeout(holdTimer)
-    holdTimer = null
-  }
-  if (phase.value === 'ready') {
-    startRunning()
-  } else if (phase.value === 'holding') {
-    // Released too early, cancel the arm.
-    phase.value = 'idle'
-  }
+  release()
 }
 
 // --- Touch handling (mobile) ---------------------------------------------
-function onTouchStart() {
-  if (phase.value === 'running') {
-    stopRunning()
-    return
-  }
-  if (phase.value === 'idle') {
-    phase.value = 'holding'
-    holdTimer = setTimeout(() => {
-      if (phase.value === 'holding') phase.value = 'ready'
-    }, HOLD_THRESHOLD)
-  }
-}
-function onTouchEnd() {
-  if (holdTimer) {
-    clearTimeout(holdTimer)
-    holdTimer = null
-  }
-  if (phase.value === 'ready') startRunning()
-  else if (phase.value === 'holding') phase.value = 'idle'
-}
+const { handlers: touchHandlers } = useTouchPress({
+  onPress: (e) => {
+    if (phase.value === 'running' && e.cancelable) e.preventDefault()
+    return press()
+  },
+  onRelease: release,
+  onCancel: disarm,
+  lockScroll: () => phase.value === 'ready',
+})
 
 
 // --- Lifecycle ------------------------------------------------------------
