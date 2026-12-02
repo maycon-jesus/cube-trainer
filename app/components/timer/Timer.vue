@@ -159,8 +159,16 @@ function disarm() {
 }
 
 // --- Keyboard handling ----------------------------------------------------
+function isEditableTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false
+  if (target.isContentEditable) return true
+  if (target.closest('input, textarea, select, [role="textbox"], [role="combobox"], [role="listbox"], [role="menu"], [role="dialog"]')) return true
+  return false
+}
+
 function onKeyDown(e: KeyboardEvent) {
   if (e.code !== 'Space') return
+  if (isEditableTarget(e.target)) return
   e.preventDefault()
   if (e.repeat) return
   press()
@@ -168,6 +176,7 @@ function onKeyDown(e: KeyboardEvent) {
 
 function onKeyUp(e: KeyboardEvent) {
   if (e.code !== 'Space') return
+  if (isEditableTarget(e.target)) return
   e.preventDefault()
   release()
 }
