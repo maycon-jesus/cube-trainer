@@ -1,4 +1,4 @@
-import { joinRoom, roles, type TurnServerConfig, type DataPayload, type PeerInfo, type RequestAction, type RolesPluginApi, type RoomError, type RoomPlugin, type RoomWithPlugins, type Unsubscribe } from "trystero"
+import { joinRoom, roles, type DataPayload, type PeerInfo, type RequestAction, type RolesPluginApi, type RoomError, type RoomPlugin, type RoomWithPlugins, type Unsubscribe } from "trystero"
 
 export class Peer {
     public id: string
@@ -52,21 +52,6 @@ export class P2PError extends Error {
  * - `connected`: the host is in its room, or the guest reached the host.
  */
 export type P2PStatus = 'disconnected' | 'connecting' | 'connected'
-
-/**
- * TURN relay from /api/turn, used only when a direct connection fails
- * (e.g. a peer behind a symmetric NAT). Fetched once per page load.
- */
-let turnConfigPromise: Promise<TurnServerConfig[]> | undefined
-
-function getTurnConfig() {
-    turnConfigPromise ??= $fetch<TurnServerConfig[]>('/api/turn').catch((e) => {
-        console.error(e)
-        turnConfigPromise = undefined // retry on the next join
-        return [] // STUN only
-    })
-    return turnConfigPromise
-}
 
 /** Without ambiguous chars (0/O, 1/I/L). */
 const ROOM_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
@@ -162,10 +147,8 @@ export class P2P {
     private async enterRoom(roomId: string, host: boolean) {
         try {
             this.status.value = 'connecting'
-            const turnConfig = await getTurnConfig()
             this.room = joinRoom({
                 appId: 'cubetrainer.net',
-                turnConfig,
                 use: [host ? roles({ selfAsAdmin: true }) : roles()],
             }, roomId)
             this.isHost.value = host
