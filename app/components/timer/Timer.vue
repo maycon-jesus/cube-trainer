@@ -1,15 +1,17 @@
 <template>
   <UCard class="cursor-pointer select-none transition-[box-shadow,background-color] duration-200"
     :class="surfaceClass"
-    :ui="{ root: 'ring-2', body: 'min-h-[340px] flex flex-col items-center justify-center p-4 sm:p-4' }"
+    :ui="{ root: 'ring-2 flex flex-col', body: 'flex-1 min-h-[340px] flex flex-col items-center justify-center p-4 sm:p-4' }"
     v-on="touchHandlers">
     <div class="text-[clamp(3.5rem,15vw,10rem)] font-bold leading-none tracking-tight tabular-nums transition"
       :class="[timerColor, { 'scale-105': phase === 'ready' }]">
       {{ display }}
     </div>
+    <!-- Fixed-height slot so the time stays put when the hint/actions swap or disappear -->
+    <div class="mt-6 min-h-8 flex items-center justify-center">
     <Transition mode="out-in" enter-active-class="transition-opacity duration-150"
       leave-active-class="transition-opacity duration-150" enter-from-class="opacity-0" leave-to-class="opacity-0">
-      <div v-if="showActions" key="actions" class="mt-6 flex flex-wrap items-center justify-center gap-2"
+      <div v-if="showActions" key="actions" class="flex flex-wrap items-center justify-center gap-2"
         @touchstart.stop @touchend.stop>
         <UButton :label="t('timer.actions.ok')" color="success" size="sm"
           :variant="lastSolve?.penalty === 'none' ? 'solid' : 'outline'" @click="setPenalty('none')" />
@@ -21,12 +23,13 @@
           @click="deleteSolve()" />
       </div>
       <i18n-t v-else-if="phase !== 'running'" key="hint" keypath="timer.hint" tag="div"
-        class="mt-6 text-sm text-muted" scope="global">
+        class="text-sm text-muted" scope="global">
         <template #key>
           <UKbd :value="t('timer.hintKey')" />
         </template>
       </i18n-t>
     </Transition>
+    </div>
   </UCard>
 </template>
 
