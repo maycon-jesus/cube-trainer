@@ -5,7 +5,7 @@
         <div class="grid gap-3 sm:grid-cols-3">
             <SolveTypeSelector v-model="type" show-all-option />
             <SessionSelector v-model="sessionId" show-all-option />
-            <CubeSelector v-model="puzzle" show-all-option />
+            <PuzzleSelector v-model="puzzle" show-all-option />
         </div>
 
         <CustomCard :title="t('page.solves')" :subtitle="t('page.count', { count: total }, total)">
@@ -58,7 +58,7 @@
 <script setup lang="ts">
 import { useSolvesStore, type Penalty, type Solve, type SolvesFilter, type Type } from '~/stores/db/solves'
 import { useSessionsStore } from '~/stores/db/sessions'
-import CubeSelector from '~/components/session/CubeSelector.vue'
+import PuzzleSelector from '~/components/session/PuzzleSelector.vue'
 import SessionSelector from '~/components/session/SessionSelector.vue'
 import SolveTypeSelector from '~/components/solve/TypeSelector.vue'
 import { useConfigStore } from '~/stores/db/config'

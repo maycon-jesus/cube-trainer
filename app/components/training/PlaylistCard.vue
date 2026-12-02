@@ -2,9 +2,9 @@
   <UCard class="transition hover:-translate-y-0.5 hover:shadow-lg hover:ring-primary/50"
     :ui="{ root: 'flex flex-col', body: 'flex flex-1 flex-col gap-4 p-4 sm:p-4' }">
     <div class="flex items-center gap-3">
-      <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary ring ring-primary/20">
+      <CustomIconTile>
         <IconPuzzle :puzzle-id="props.playlist.puzzleId" class="size-6" />
-      </span>
+      </CustomIconTile>
       <div class="min-w-0 flex-1">
         <h3 class="truncate font-bold text-highlighted">{{ playlist.name }}</h3>
         <span class="text-sm text-muted">{{ puzzle?.name }}</span>

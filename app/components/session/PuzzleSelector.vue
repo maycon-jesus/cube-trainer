@@ -1,13 +1,16 @@
 <template>
     <UFormField :label="t('puzzle.label')">
-        <USelect v-model="model" :items="items" class="w-full">
+        <USelectMenu v-model="model" :items="items" value-key="value" class="w-full">
             <template #leading>
-                <IconPuzzle v-if="model" :puzzle-id="model" class="size-5" />
+                <IconPuzzle v-if="model" :puzzle-id="model" class="size-5 shrink-0 text-dimmed" />
             </template>
             <template #item-leading="{ item }">
-                <IconPuzzle :puzzle-id="item.value" class="size-5" />
+                <IconPuzzle
+                    :puzzle-id="item.value"
+                    class="size-5 shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors"
+                />
             </template>
-        </USelect>
+        </USelectMenu>
     </UFormField>
 </template>
 

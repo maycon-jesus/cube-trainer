@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col gap-2">
     <UUser :name="props.algorithm.name" :description="t('training.currentCase')"
-      :avatar="props.algorithm.imageUrl ? { src: props.algorithm.imageUrl, alt: props.algorithm.name } : undefined"
+      :avatar="props.algorithm.imageUrl ? { src: props.algorithm.imageUrl, alt: props.algorithm.name, ui: { root: 'rounded-none bg-transparent', image: 'object-contain' } } : undefined"
       size="xl" />
 
     <UCollapsible v-model:open="showSolutions">

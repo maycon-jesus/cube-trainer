@@ -34,7 +34,7 @@
         <UCard v-if="algorithm" variant="subtle" :ui="{ body: 'p-3 sm:p-3' }">
           <p class="mb-1 text-xs text-muted">{{ t('solve.details.training') }}</p>
           <UUser :name="algorithm.name" :description="trainingSet?.name"
-            :avatar="algorithm.imageUrl ? { src: algorithm.imageUrl, alt: algorithm.name } : undefined" size="xl" />
+            :avatar="algorithm.imageUrl ? { src: algorithm.imageUrl, alt: algorithm.name, ui: { root: 'rounded-none bg-transparent', image: 'object-contain' } } : undefined" size="xl" />
         </UCard>
 
         <UCard variant="subtle" :ui="{ body: 'p-3 sm:p-3' }">

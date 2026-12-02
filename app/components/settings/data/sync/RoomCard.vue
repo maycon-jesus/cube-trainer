@@ -68,44 +68,50 @@
         </UCard>
 
         <!-- Progress -->
-        <UCard v-if="progress.length" variant="subtle" :ui="{ body: 'flex flex-col gap-5' }">
-            <div class="flex items-end gap-4">
-                <div class="flex-1">
-                    <div class="flex gap-1.5" aria-hidden="true">
-                        <span v-for="n in 2" :key="n" class="h-2 rounded-full transition-all duration-500" :class="[
-                            n === step && !finished ? 'w-18' : 'w-8',
-                            finished ? (interrupted ? 'bg-warning' : 'bg-success') : n <= step ? 'bg-primary' : 'bg-primary/25',
-                        ]" />
+        <Transition enter-active-class="transition duration-300 ease-out" leave-active-class="transition duration-200 ease-in"
+            enter-from-class="scale-95 opacity-0" leave-to-class="scale-95 opacity-0">
+            <UCard v-if="progress.length" variant="subtle" :ui="{ body: 'flex flex-col gap-5' }">
+                <div class="flex items-end gap-4">
+                    <div class="flex-1">
+                        <div class="flex gap-1.5" aria-hidden="true">
+                            <span v-for="n in 2" :key="n" class="h-2 rounded-full transition-all duration-500" :class="[
+                                n === step && !finished ? 'w-18' : 'w-8',
+                                finished ? (interrupted ? 'bg-warning' : 'bg-success') : n <= step ? 'bg-primary' : 'bg-primary/25',
+                            ]" />
+                        </div>
+                        <h3 class="mt-3 text-xl font-extrabold text-highlighted">
+                            {{ title }}
+                        </h3>
                     </div>
-                    <h3 class="mt-3 text-xl font-extrabold text-highlighted">
-                        {{ title }}
-                    </h3>
+                    <div class="text-5xl font-black tracking-tighter tabular-nums" :class="finished && interrupted
+                        ? 'text-warning'
+                        : overall >= 100 ? 'text-success' : 'text-primary'">
+                        {{ overall }}<span class="ms-0.5 text-2xl">%</span>
+                    </div>
                 </div>
-                <div class="text-5xl font-black tracking-tighter tabular-nums" :class="finished && interrupted
-                    ? 'text-warning'
-                    : overall >= 100 ? 'text-success' : 'text-primary'">
-                    {{ overall }}<span class="ms-0.5 text-2xl">%</span>
-                </div>
-            </div>
 
-            <UAlert v-if="interrupted" color="warning" variant="subtle" icon="i-mdi-link-variant-off" role="status"
-                :title="isHost ? t('sync.dropped.host.title', droppedDevices) : t('sync.dropped.guest.title')"
-                :description="isHost ? t('sync.dropped.host.text', droppedDevices) : t('sync.dropped.guest.text')" />
+                <Transition enter-active-class="transition duration-300 ease-out" leave-active-class="transition duration-200 ease-in"
+                    enter-from-class="scale-95 opacity-0" leave-to-class="scale-95 opacity-0">
+                    <UAlert v-if="interrupted" color="warning" variant="subtle" icon="i-mdi-link-variant-off" role="status"
+                        :title="isHost ? t('sync.dropped.host.title', droppedDevices) : t('sync.dropped.guest.title')"
+                        :description="isHost ? t('sync.dropped.host.text', droppedDevices) : t('sync.dropped.guest.text')" />
+                </Transition>
 
-            <div v-for="db in progress" :key="db.name">
-                <div class="mb-2 flex items-center gap-2.5 text-sm">
-                    <span class="font-medium">{{ t(`sync.databases.${db.name}`) }}</span>
-                    <UBadge v-if="db.dropped" :label="t('sync.dropped.badge')" icon="i-mdi-link-variant-off"
-                        color="warning" variant="subtle" size="sm" class="ms-auto rounded-full" />
-                    <span class="text-muted tabular-nums" :class="{ 'ms-auto': !db.dropped }">
-                        {{ db.started ? `${db.done} / ${db.total}` : t('sync.waiting') }}
-                    </span>
+                <div v-for="db in progress" :key="db.name">
+                    <div class="mb-2 flex items-center gap-2.5 text-sm">
+                        <span class="font-medium">{{ t(`sync.databases.${db.name}`) }}</span>
+                        <UBadge v-if="db.dropped" :label="t('sync.dropped.badge')" icon="i-mdi-link-variant-off"
+                            color="warning" variant="subtle" size="sm" class="ms-auto rounded-full" />
+                        <span class="text-muted tabular-nums" :class="{ 'ms-auto': !db.dropped }">
+                            {{ db.started ? `${db.done} / ${db.total}` : t('sync.waiting') }}
+                        </span>
+                    </div>
+                    <UProgress :model-value="percent(db)"
+                        :color="db.dropped ? 'warning' : percent(db) >= 100 ? 'success' : 'primary'"
+                        :aria-label="t(`sync.databases.${db.name}`)" />
                 </div>
-                <UProgress :model-value="percent(db)"
-                    :color="db.dropped ? 'warning' : percent(db) >= 100 ? 'success' : 'primary'"
-                    :aria-label="t(`sync.databases.${db.name}`)" />
-            </div>
-        </UCard>
+            </UCard>
+        </Transition>
 
         <!-- Actions -->
         <div class="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:items-center">

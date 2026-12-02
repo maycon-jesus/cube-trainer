@@ -12,13 +12,13 @@
         <UTabs v-model="penalty" :items="penaltyItems" :content="false" size="sm" />
         <div v-if="editable" class="grid grid-cols-2 gap-4">
           <UFormField :label="t('timer.solves.add.date')">
-            <UInputDate v-model="date" icon="i-mdi-calendar" class="w-full" />
+            <CustomDatePicker v-model="date" :button-label="t('timer.solves.add.date')" class="w-full" />
           </UFormField>
           <UFormField :label="t('timer.solves.add.clock')">
-            <UInputTime v-model="time" :hour-cycle="24" icon="i-mdi-clock-outline" class="w-full" />
+            <CustomTimePicker v-model="time" :button-label="t('timer.solves.add.clock')" class="w-full" />
           </UFormField>
           <SessionSelector v-model="localSessionId" class="col-span-2" />
-          <SessionCubeSelector v-model="localPuzzle" class="col-span-2" />
+          <SessionPuzzleSelector v-model="localPuzzle" class="col-span-2" />
         </div>
       </form>
     </template>

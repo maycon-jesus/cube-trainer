@@ -1,9 +1,9 @@
 <template>
   <section v-if="patterns?.length" class="flex flex-col gap-4">
     <div class="flex flex-wrap items-center gap-3">
-      <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary ring ring-primary/20">
+      <CustomIconTile>
         <IconPuzzle :puzzle-id="puzzle.id" class="size-6" />
-      </span>
+      </CustomIconTile>
       <h2 class="text-2xl font-bold text-highlighted">{{ puzzle.name }}</h2>
       <span class="text-sm text-muted">{{ t('patterns.patternCount', patterns.length) }}</span>
       <UButton :label="t('patterns.viewAll')" trailing-icon="i-mdi-arrow-right" color="neutral" variant="link"

@@ -1,12 +1,12 @@
 <template>
     <UFormField :label="t('session.label')">
-        <USelect v-model="model" :items="items" icon="i-mdi-folder-outline" class="w-full">
+        <USelectMenu v-model="model" :items="items" value-key="value" icon="i-mdi-folder-outline" class="w-full">
             <template #content-bottom>
                 <USeparator />
                 <UButton :label="t('sessions.create')" icon="i-mdi-plus" color="neutral" variant="ghost" block
                     class="justify-start" @click="openCreateDialog = true" />
             </template>
-        </USelect>
+        </USelectMenu>
         <SessionCreateRenameDialog v-model="openCreateDialog" form-mode="create" />
     </UFormField>
 </template>

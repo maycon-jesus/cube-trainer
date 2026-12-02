@@ -1,12 +1,8 @@
 <template>
-  <UCard as="article" role="button" tabindex="0" :aria-label="pattern.name"
-    class="group cursor-pointer transition hover:-translate-y-0.5 hover:shadow-lg hover:ring-primary/50"
-    :ui="{ root: 'flex flex-col', header: 'relative flex justify-center bg-elevated/50 p-4 sm:p-4', body: 'flex flex-1 flex-col gap-2 p-4 sm:p-4' }"
-    @click="$emit('details', pattern)" @keydown.enter.self.prevent="$emit('details', pattern)"
-    @keydown.space.self.prevent="$emit('details', pattern)">
-    <template #header>
-      <NuxtImg :src="pattern.imageUrl" :alt="pattern.name" width="220" height="220" loading="lazy"
-        class="h-auto w-full max-w-[220px] rounded-lg" />
+  <CustomImageCard :src="pattern.imageUrl" :alt="pattern.name" as="article" role="button" tabindex="0"
+    :aria-label="pattern.name" class="cursor-pointer" @click="$emit('details', pattern)"
+    @keydown.enter.self.prevent="$emit('details', pattern)" @keydown.space.self.prevent="$emit('details', pattern)">
+    <template #image-overlay>
       <UBadge :label="t('patterns.moveCount', moveCount)" icon="i-mdi-rotate-3d-variant" color="neutral"
         variant="outline" size="sm" class="absolute top-2.5 right-2.5 rounded-full backdrop-blur" />
     </template>
@@ -24,7 +20,7 @@
       <UButton :icon="copied ? 'i-mdi-check' : 'i-mdi-content-copy'" :color="copied ? 'success' : 'neutral'"
         variant="ghost" size="sm" :aria-label="t('patterns.copy')" @click.stop="copy(pattern.algorithm)" />
     </div>
-  </UCard>
+  </CustomImageCard>
 </template>
 
 <script setup lang="ts">

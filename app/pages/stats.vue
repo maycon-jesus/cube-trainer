@@ -5,7 +5,7 @@
         <div class="grid gap-3 sm:grid-cols-3">
             <SolveTypeSelector v-model="type" show-all-option />
             <SessionSelector v-model="sessionId" show-all-option />
-            <CubeSelector v-model="puzzle" show-all-option />
+            <PuzzleSelector v-model="puzzle" show-all-option />
         </div>
 
         <StatsKpiRow :solves="solves" />
@@ -32,7 +32,7 @@
 <script setup lang="ts">
 import { useConfigStore } from '~/stores/db/config'
 import { useSolvesStore, type Solve, type SolvesFilter, type Type } from '~/stores/db/solves'
-import CubeSelector from '~/components/session/CubeSelector.vue'
+import PuzzleSelector from '~/components/session/PuzzleSelector.vue'
 import SessionSelector from '~/components/session/SessionSelector.vue'
 import SolveTypeSelector from '~/components/solve/TypeSelector.vue'
 

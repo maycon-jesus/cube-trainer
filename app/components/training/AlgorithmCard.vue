@@ -1,11 +1,5 @@
 <template>
-  <UCard class="transition hover:-translate-y-0.5 hover:shadow-lg"
-    :class="selected ? 'bg-primary/5 ring-primary' : 'hover:ring-primary/50'"
-    :ui="{ root: 'flex flex-col', header: 'flex justify-center bg-elevated/50 p-3 sm:p-3', body: 'flex flex-1 flex-col gap-4 p-4 sm:p-4' }">
-    <template #header>
-      <NuxtImg :src="algorithm.imageUrl" :alt="algorithm.name" width="200" height="200" class="aspect-square rounded-lg" />
-    </template>
-
+  <CustomImageCard :src="algorithm.imageUrl" :alt="algorithm.name" :selected="selected">
     <div class="flex flex-col gap-1">
       <h3 class="mb-1 font-bold text-highlighted">{{ algorithm.name }}</h3>
       <code v-for="(solve, i) in algorithm.solves" :key="i"
@@ -46,7 +40,7 @@
       </UTooltip>
       <UButton :label="t('training.train')" icon="i-mdi-play" class="rounded-full" @click="$emit('train', algorithm)" />
     </div>
-  </UCard>
+  </CustomImageCard>
 </template>
 
 <script setup lang="ts">
