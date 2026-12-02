@@ -12,12 +12,12 @@
 
         <Transition mode="out-in" enter-active-class="transition duration-300" leave-active-class="transition duration-150"
             enter-from-class="translate-y-4 opacity-0" leave-to-class="opacity-0">
-            <!-- Not connected: start a room or join one -->
-            <SettingsDataSyncConnectJoin v-if="!p2p.connected.value" key="connect" @create="run(() => p2p.createRoom())"
+            <!-- Disconnected: start a room or join one -->
+            <SettingsDataSyncConnectJoin v-if="p2p.status.value === 'disconnected'" key="connect" @create="run(() => p2p.createRoom())"
                 @join="run(() => p2p.joinRoom($event))" />
 
-            <!-- Connected: room info and devices -->
-            <LazySettingsDataSyncRoomCard v-else key="room" :is-host="p2p.isHost.value" :code="p2p.roomId.value"
+            <!-- Connecting or connected: room info and devices -->
+            <LazySettingsDataSyncRoomCard v-else key="room" :status="p2p.status.value" :is-host="p2p.isHost.value" :code="p2p.roomId.value"
                 :peers="peerList" :syncing="syncing" :progress="visibleProgress" :phase="phase"
                 :dropped-devices="droppedDevices"
                 @leave="p2p.disconnect()" @sync="startSync" />
@@ -249,13 +249,13 @@ const droppedDevices = computed(() => {
     return ids.size
 })
 
-watch(() => p2p.connected.value, (connected) => {
-    if (!connected) resetState()
+watch(() => p2p.status.value, (status) => {
+    if (status === 'disconnected') resetState()
 })
 
 // Mid-sync only: marks peers that left so the sync goes on without them
 watch(() => Object.keys(p2p.peers.value), (now, before = []) => {
-    if (!p2p.connected.value || phase.value === null) return
+    if (p2p.status.value !== 'connected' || phase.value === null) return
     const left = new Set(before.filter(id => !now.includes(id)))
     if (!left.size) return
 

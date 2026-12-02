@@ -14,6 +14,7 @@
             "peer-error": "The connection with another device failed.",
             "invalid-code": "The room code or link is invalid. Check it and try again.",
             "join-failed": "Could not join the room.",
+            "host-not-found": "Could not find the host. Make sure the other device still has the room open and try again.",
             "unknown": "An unexpected error occurred."
         },
         "close": "Close"
@@ -33,6 +34,7 @@
             "peer-error": "A conexão com outro dispositivo falhou.",
             "invalid-code": "O código ou link da sala é inválido. Confira e tente novamente.",
             "join-failed": "Não foi possível entrar na sala.",
+            "host-not-found": "Não foi possível encontrar o host. Verifique se o outro dispositivo ainda está com a sala aberta e tente novamente.",
             "unknown": "Ocorreu um erro inesperado."
         },
         "close": "Fechar"
@@ -52,6 +54,7 @@
             "peer-error": "Falló la conexión con otro dispositivo.",
             "invalid-code": "El código o enlace de la sala no es válido. Revísalo e inténtalo de nuevo.",
             "join-failed": "No se pudo unir a la sala.",
+            "host-not-found": "No se pudo encontrar el host. Comprueba que el otro dispositivo aún tenga la sala abierta e inténtalo de nuevo.",
             "unknown": "Ocurrió un error inesperado."
         },
         "close": "Cerrar"
@@ -71,6 +74,7 @@
             "peer-error": "与另一台设备的连接失败。",
             "invalid-code": "房间代码或链接无效，请检查后重试。",
             "join-failed": "无法加入房间。",
+            "host-not-found": "找不到主机。请确认另一台设备仍打开着房间，然后重试。",
             "unknown": "发生了意外错误。"
         },
         "close": "关闭"

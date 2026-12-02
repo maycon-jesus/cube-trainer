@@ -7,7 +7,7 @@
                     :icon="isHost ? 'i-mdi-crown-outline' : 'i-mdi-cellphone-link'" color="neutral" variant="outline"
                     size="lg" class="rounded-full" />
                 <span class="text-xs font-bold tracking-widest text-muted uppercase">{{ t('room.title') }}</span>
-                <UBadge :label="syncing ? t('sync.syncing') : t('room.connected')" :color="syncing ? 'primary' : 'success'"
+                <UBadge :label="badgeLabel" :color="badgeColor"
                     variant="subtle" size="lg" class="ms-auto rounded-full" role="status">
                     <template #leading>
                         <span class="size-2 animate-pulse rounded-full bg-current" />
@@ -126,10 +126,12 @@
 
 <script lang="ts" setup>
 import QRCode from 'qrcode'
+import type { P2PStatus } from '~/lib/p2p/p2p'
 
 type DbProgress = { name: string, done: number, total: number, started: boolean, dropped?: boolean }
 
 const props = withDefaults(defineProps<{
+    status: Exclude<P2PStatus, 'disconnected'>
     isHost: boolean
     code: string
     peers: { id: string, ping: number }[]
@@ -150,6 +152,16 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+
+const badgeLabel = computed(() => {
+    if (props.syncing) return t('sync.syncing')
+    return props.status === 'connecting' ? t('room.connecting') : t('room.connected')
+})
+
+const badgeColor = computed(() => {
+    if (props.syncing) return 'primary'
+    return props.status === 'connecting' ? 'warning' : 'success'
+})
 
 const copied = ref<'code' | 'link' | null>(null)
 const qrDataUrl = ref('')

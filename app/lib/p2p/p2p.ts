@@ -22,6 +22,8 @@ export type P2PErrorCode =
     | 'invalid-code'
     /** Joining or creating the room failed for another reason. */
     | 'join-failed'
+    /** Guest: no host showed up in time. */
+    | 'host-not-found'
 
 /** Error with a stable `code` the UI can translate. `message` only carries technical details. */
 export class P2PError extends Error {
@@ -44,6 +46,13 @@ export class P2PError extends Error {
     }
 }
 
+/**
+ * - `disconnected`: not in a room.
+ * - `connecting`: in the room, but the guest has not reached the host yet.
+ * - `connected`: the host is in its room, or the guest reached the host.
+ */
+export type P2PStatus = 'disconnected' | 'connecting' | 'connected'
+
 /** Without ambiguous chars (0/O, 1/I/L). */
 const ROOM_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
 const ROOM_CODE_LENGTH = 6
@@ -65,7 +74,7 @@ export class P2P {
     private room: RoomWithPlugins<readonly [RoomPlugin<"roles", RolesPluginApi>]> | undefined
     public peers: Ref<Record<string, Peer>> = ref({})
     private unsubscribers: Unsubscribe[] = []
-    public connected: Ref<boolean> = ref(false)
+    public status: Ref<P2PStatus> = ref('disconnected')
     public isHost: Ref<boolean> = ref(false)
     public roomId: Ref<string> = ref('')
     public error: Ref<P2PError | undefined> = ref(undefined)
@@ -74,6 +83,11 @@ export class P2P {
     private pingAction: RequestAction<null, null> | undefined
     private static PING_INTERVAL_MS = 3000
     private static PING_TIMEOUT_MS = 2000
+    /** Guest: how long to wait for the host before giving up. */
+    private static HOST_TIMEOUT_MS = 20_000
+    private hostTimer: ReturnType<typeof setTimeout> | undefined
+    /** Guest: last non-fatal error while waiting for the host, reported if the wait times out. */
+    private pendingError: P2PError | undefined
 
     refreshPeers() {
         if (!this.room) return
@@ -89,6 +103,29 @@ export class P2P {
             }
         }
         this.peers.value = next
+        this.updateStatus()
+    }
+
+    /** Guest: stays `connecting` (with a timeout) until the host is first reached. */
+    private updateStatus() {
+        if (!this.room) return
+        if (this.isHost.value || Object.keys(this.peers.value).length > 0) this.status.value = 'connected'
+        if (this.status.value === 'connected') {
+            this.clearHostTimer()
+            this.pendingError = undefined
+            return
+        }
+        if (this.hostTimer) return
+        this.hostTimer = setTimeout(() => {
+            this.hostTimer = undefined
+            const error = this.pendingError ?? new P2PError('host-not-found')
+            void this.disconnect().finally(() => { this.error.value = error })
+        }, P2P.HOST_TIMEOUT_MS)
+    }
+
+    private clearHostTimer() {
+        clearTimeout(this.hostTimer)
+        this.hostTimer = undefined
     }
 
     /** @throws {P2PError} */
@@ -109,6 +146,7 @@ export class P2P {
 
     private async enterRoom(roomId: string, host: boolean) {
         try {
+            this.status.value = 'connecting'
             this.room = joinRoom({
                 appId: 'cubetrainer.net',
                 use: [host ? roles({ selfAsAdmin: true }) : roles()],
@@ -131,7 +169,7 @@ export class P2P {
         this.setupEvents()
         this.setupPing()
         this.roomId.value = (await this.room.getSelf()).roomId
-        this.connected.value = true
+        this.updateStatus()
         this.onJoinCb()
     }
 
@@ -141,6 +179,8 @@ export class P2P {
             if (this.fatalCodes.has(err.code)) {
                 this.error.value = P2PError.from(err)
                 this.reset()
+            } else if (this.status.value === 'connecting') {
+                this.pendingError = P2PError.from(err)
             }
             console.error(err)
         })
@@ -201,6 +241,9 @@ export class P2P {
     }
 
     private reset() {
+        this.clearHostTimer()
+        this.pendingError = undefined
+        this.status.value = 'disconnected'
         if (!this.room) return;
         for (const un of this.unsubscribers) {
             un()
@@ -209,7 +252,6 @@ export class P2P {
         this.room = undefined
         this.peers.value = {}
         this.unsubscribers = []
-        this.connected.value = false
         this.isHost.value = false
         this.roomId.value = ""
     }
