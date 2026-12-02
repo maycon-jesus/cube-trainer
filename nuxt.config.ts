@@ -18,6 +18,13 @@ export default defineNuxtConfig({
     name: 'Cube Trainer',
   },
   runtimeConfig: {
+    // TURN relay for P2P sync, served by /api/turn. Set via NUXT_TURN_URLS (comma-separated),
+    // NUXT_TURN_USERNAME and NUXT_TURN_CREDENTIAL.
+    turn: {
+      urls: '',
+      username: '',
+      credential: '',
+    },
     public: {
       version: pkg.version,
       appUrl: process.env.APP_URL || 'https://cubetrainer.net',
