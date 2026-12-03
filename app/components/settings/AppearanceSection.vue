@@ -27,7 +27,7 @@
             </UFormField>
 
             <UFormField :label="t('language')">
-                <USelect v-model="currentLocale" :items="availableLocales" icon="i-mdi-translate" class="w-full" />
+                <ULocaleSelect v-model="currentLocale" :locales="availableLocales" class="w-full" />
             </UFormField>
         </div>
     </UPageCard>
@@ -36,6 +36,7 @@
 <script setup lang="ts">
 import { useConfigStore } from '~/stores/db/config'
 import { themeOptions as themeOptionDefs, themes } from '~~/config/themes'
+import * as uiLocales from '@nuxt/ui/locale'
 
 const { t, locale, locales, setLocale } = useI18n()
 
@@ -78,17 +79,31 @@ const visibleThemes = computed(() =>
     expanded.value ? themeOptions : themeOptions.slice(0, collapsedCount.value),
 )
 
+type I18nLocale = { code: string; language?: string }
+
+// Nuxt UI locales are keyed by their BCP 47 code (e.g. 'pt-BR'), while i18n uses
+// short codes ('pt'). Match them through the i18n `language` field.
+const uiLocaleList = Object.values(uiLocales)
+const i18nLocales = computed(() => locales.value as I18nLocale[])
+
+// Prefer the exact `language` match (pt-BR) over the short code (pt = Portugal).
+function toUiLocale(l?: I18nLocale) {
+    if (!l) return undefined
+    return uiLocaleList.find((ui) => ui.code === l.language)
+        ?? uiLocaleList.find((ui) => ui.code === l.code)
+}
+
 const availableLocales = computed(() =>
-    (locales.value as { code: string; name?: string }[]).map((l) => ({
-        value: l.code,
-        label: l.name ?? l.code,
-    })),
+    i18nLocales.value.map(toUiLocale).filter((ui) => ui !== undefined),
 )
 
 const currentLocale = computed({
-    get: () => locale.value,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    set: (code: string) => setLocale(code as any),
+    get: () => toUiLocale(i18nLocales.value.find((l) => l.code === locale.value))?.code ?? locale.value,
+    set: (uiCode: string) => {
+        const target = i18nLocales.value.find((l) => toUiLocale(l)?.code === uiCode)
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        if (target) setLocale(target.code as any)
+    },
 })
 
 const currentTheme = computed({
