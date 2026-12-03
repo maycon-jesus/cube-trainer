@@ -38,7 +38,7 @@
           :variant="selected ? 'solid' : 'soft'" :aria-label="selected ? t('training.removeFromList') : t('training.addToList')"
           @click="$emit('add-to-list', algorithm)" />
       </UTooltip>
-      <UButton :label="t('training.train')" icon="i-mdi-play" class="rounded-full" @click="$emit('train', algorithm)" />
+      <UButton :label="t('training.train')" icon="i-mdi-play" @click="$emit('train', algorithm)" />
     </div>
   </CustomImageCard>
 </template>

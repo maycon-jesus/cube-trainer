@@ -5,7 +5,7 @@
         <slot name="headline" />
       </template>
       <template #links>
-        <UButton :label="t('training.trainAll', { set: props.set.name })" icon="i-mdi-play" class="rounded-full"
+        <UButton :label="t('training.trainAll', { set: props.set.name })" icon="i-mdi-play"
           @click="$emit('train-set', set)" />
       </template>
     </UPageHeader>

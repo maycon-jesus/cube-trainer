@@ -12,8 +12,8 @@
         <span class="flex-1 font-medium">{{ t('training.selection.count', count) }}</span>
 
         <UButton :label="t('training.selection.createPlaylist')" icon="i-mdi-playlist-plus" variant="soft"
-          class="rounded-full" @click="emit('create-playlist')" />
-        <UButton :label="t('training.selection.trainSelected')" icon="i-mdi-play" class="rounded-full"
+          @click="emit('create-playlist')" />
+        <UButton :label="t('training.selection.trainSelected')" icon="i-mdi-play"
           @click="emit('train')" />
       </UCard>
     </div>

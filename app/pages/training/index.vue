@@ -85,7 +85,7 @@ function setItems(puzzleId: string) {
     <section class="flex flex-col gap-4">
       <div class="flex flex-wrap items-center gap-3">
         <h2 class="text-2xl font-bold text-highlighted">{{ t('training.playlists.title') }}</h2>
-        <UButton :label="t('training.playlists.create')" icon="i-mdi-playlist-plus" class="ms-auto rounded-full"
+        <UButton :label="t('training.playlists.create')" icon="i-mdi-playlist-plus" class="ms-auto"
           @click="openCreate" />
       </div>
 

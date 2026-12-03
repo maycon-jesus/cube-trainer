@@ -19,7 +19,7 @@
         @click="$emit('edit', playlist)" />
       <UButton icon="i-mdi-delete-outline" color="error" variant="ghost" :aria-label="t('training.playlists.delete')"
         @click="$emit('delete', playlist)" />
-      <UButton :label="t('training.train')" icon="i-mdi-play" class="rounded-full" @click="$emit('train', playlist)" />
+      <UButton :label="t('training.train')" icon="i-mdi-play" @click="$emit('train', playlist)" />
     </div>
   </UCard>
 </template>
