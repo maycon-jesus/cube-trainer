@@ -2,6 +2,7 @@ import { generateScramble as generateScrambleMegaminx } from "./megaminx"
 import { generateScramble as generateScramblePyraminx } from "./pyraminx"
 import { generateScramble as generateScrambleSkewb } from "./skewb"
 import { generateScramble as generateScrambleSq1 } from "./sq1"
+import { generateScramble as generateScrambleFto, invertScramble as invertScrambleFto } from "./fto"
 import type { CubeEngine } from "./cube"
 import { generateScramble as generateScramble333, invertScramble as invertScramble333 } from "./3x3x3/scramble"
 import { generateScramble as generateScramble222, invertScramble as invertScramble222 } from "./2x2x2/scramble"
@@ -80,9 +81,13 @@ export const puzzlesDefinition: Record<string, PuzzleDefinition> = {
     },
     "mirror-3x3x3": {
         id: "mirror-3x3x3",
+        generateScramble: generateScramble333,
+        invertScramble: invertScramble333,
     },
     "mirror-2x2x2": {
         id: "mirror-2x2x2",
+        generateScramble: generateScramble222,
+        invertScramble: invertScramble222,
     },
     "gear-2x2x2": {
         id: "gear-2x2x2",
@@ -92,6 +97,9 @@ export const puzzlesDefinition: Record<string, PuzzleDefinition> = {
     },
     "fto": {
         id: "fto",
+        generateScramble: generateScrambleFto,
+        invertScramble: invertScrambleFto,
+        createEngine: async () => new (await import("./fto/engine")).Engine(),
     },
     "other": {
         id: "other",
