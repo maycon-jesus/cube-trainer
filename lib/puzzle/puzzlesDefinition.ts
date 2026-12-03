@@ -36,17 +36,21 @@ export const puzzlesDefinition: Record<string, PuzzleDefinition> = {
         id: "4x4x4",
         generateScramble: generateScramble444,
         invertScramble: invertScramble444,
+        createEngine: async () => new (await import("./4x4x4/engine")).Engine(),
     },
     "5x5x5": {
         id: "5x5x5",
         generateScramble: generateScramble555,
         invertScramble: invertScramble555,
+        createEngine: async () => new (await import("./5x5x5/engine")).Engine(),
     },
     "6x6x6": {
         id: "6x6x6",
+        createEngine: async () => new (await import("./6x6x6/engine")).Engine(),
     },
     "7x7x7": {
         id: "7x7x7",
+        createEngine: async () => new (await import("./7x7x7/engine")).Engine(),
     },
     "pyraminx": {
         id: "pyraminx",
