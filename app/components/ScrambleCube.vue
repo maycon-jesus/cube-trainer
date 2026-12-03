@@ -8,14 +8,29 @@ const props = withDefaults(defineProps<{ scramble: string, cubeDefinition?: Puzz
 
 // Build the unfolded net for the given scramble as a data-URI SVG (classic
 // cross: U on top, L F R B middle, D bottom), used directly as an <img src>.
-// The engine always comes from the puzzle definition.
-const src = computed(() => {
-  const cube = props.cubeDefinition?.createEngine?.()
-  if (!cube) return ''
-  const moves = props.scramble.trim().split(/\s+/).filter(Boolean)
-  if (moves.length) cube.applyMoves(moves)
-  return cube.renderSvgDataUri?.() ?? ''
-})
+// The engine is loaded lazily from the puzzle definition.
+const src = ref('')
+
+watch(() => [props.cubeDefinition, props.scramble] as const, async ([definition, scramble], _, onCleanup) => {
+  let cancelled = false
+  onCleanup(() => { cancelled = true })
+
+  const cube = await definition?.createEngine?.()
+  if (cancelled) return
+  if (!cube) {
+    src.value = ''
+    return
+  }
+  const moves = scramble.trim().split(/\s+/).filter(Boolean)
+  try {
+    if (moves.length) cube.applyMoves(moves)
+  } catch {
+    // The scramble can briefly belong to the previous puzzle while switching.
+    src.value = ''
+    return
+  }
+  src.value = cube.renderSvgDataUri?.() ?? ''
+}, { immediate: true })
 </script>
 
 <template>

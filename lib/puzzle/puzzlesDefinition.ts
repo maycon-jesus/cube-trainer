@@ -3,7 +3,6 @@ import { generateScramble as generateScramblePyraminx } from "./pyraminx"
 import { generateScramble as generateScrambleSkewb } from "./skewb"
 import { generateScramble as generateScrambleSq1 } from "./sq1"
 import type { CubeEngine } from "./cube"
-import { Engine as Engine333 } from "./3x3x3/engine"
 import { generateScramble as generateScramble333, invertScramble as invertScramble333 } from "./3x3x3/scramble"
 import { generateScramble as generateScramble222, invertScramble as invertScramble222 } from "./2x2x2/scramble"
 import { generateScramble as generateScramble555, invertScramble as invertScramble555 } from "./5x5x5/scramble"
@@ -12,7 +11,7 @@ import { newAlgorithmSetup } from "./3x3x3/training/setup"
 
 export type PuzzleDefinition = {
     id: string,
-    createEngine?: () => CubeEngine
+    createEngine?: () => Promise<CubeEngine>
     generateScramble?: (movesCount?: number) => string,
     generateAlgorithmSetup?: (scramble: string) => Promise<string>
     invertScramble?: (scramble: string) => string
@@ -30,7 +29,7 @@ export const puzzlesDefinition: Record<string, PuzzleDefinition> = {
         generateScramble: generateScramble333,
         invertScramble: invertScramble333,
         generateAlgorithmSetup: newAlgorithmSetup,
-        createEngine: () => new Engine333()
+        createEngine: async () => new (await import("./3x3x3/engine")).Engine()
     },
     "4x4x4": {
         id: "4x4x4",
@@ -63,6 +62,7 @@ export const puzzlesDefinition: Record<string, PuzzleDefinition> = {
     "sq1": {
         id: "sq1",
         generateScramble: generateScrambleSq1,
+        createEngine: async () => new (await import("./sq1/engine")).Engine(),
     },
     "mirror-3x3x3": {
         id: "mirror-3x3x3",

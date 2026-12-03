@@ -186,10 +186,6 @@ export default defineNuxtConfig({
     zeroRuntime: true,
     xsl: false,
   },
-  prerender: {
-    crawlLinks: true,
-    routes: ['/', '/pt', '/es', '/zh']
-  },
   imports: {
     dirs: [
       '~/composables/**',
@@ -202,6 +198,10 @@ export default defineNuxtConfig({
       cloudflare: {
         baseURL: 'https://cubetrainer.net'
       }
+    },
+    prerender: {
+      crawlLinks: true,
+      routes: ['/', '/pt', '/es', '/zh']
     },
   })
 })

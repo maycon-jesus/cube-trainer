@@ -22,7 +22,7 @@
         :training-algorithm-id="currentAlgorithm?.id" @solve="resolved" @penalty="setLastPenalty"
         @delete="deleteLast" @start="started = true" @stop="started = false" />
     </template>
-    <template v-if="puzzle === '3x3x3'" #preview>
+    <template v-if="cubeDefinition?.createEngine" #preview>
       <CustomCard :title="$t('timer.scramble.preview')">
         <div class="flex justify-center py-2">
           <ClientOnly>

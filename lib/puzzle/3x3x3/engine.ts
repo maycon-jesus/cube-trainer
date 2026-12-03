@@ -1,8 +1,8 @@
-import type { CubeEngine} from "../cube";
+import type { CubeEngine } from "../cube";
 import { CubeFace, resolveMoveSet } from "../cube"
 import { FaceIndex, PieceColor, PieceColorHex } from "./faces";
 import { CubeMovesCollection, CubeRotations, CubeWideMoves } from "./movesCollection";
-import { generateScramble, invertScramble } from "./scramble";
+import { invertScramble } from "./scramble";
 
 export class Engine implements CubeEngine {
   readonly faces: CubeFace<PieceColor>[] = new Array(6)
@@ -143,9 +143,5 @@ export class Engine implements CubeEngine {
   renderSvgDataUri(): string {
     const svg = this.renderSvg()
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
-  }
-
-  generateScramble(movesCount: number): string {
-      return generateScramble(movesCount)
   }
 }
