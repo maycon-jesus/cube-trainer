@@ -7,6 +7,8 @@ import { generateScramble as generateScramble333, invertScramble as invertScramb
 import { generateScramble as generateScramble222, invertScramble as invertScramble222 } from "./2x2x2/scramble"
 import { generateScramble as generateScramble555, invertScramble as invertScramble555 } from "./5x5x5/scramble"
 import { generateScramble as generateScramble444, invertScramble as invertScramble444 } from "./4x4x4/scramble"
+import { generateScramble as generateScramble666, invertScramble as invertScramble666 } from "./6x6x6/scramble"
+import { generateScramble as generateScramble777, invertScramble as invertScramble777 } from "./7x7x7/scramble"
 import { newAlgorithmSetup } from "./3x3x3/training/setup"
 
 export type PuzzleDefinition = {
@@ -46,10 +48,14 @@ export const puzzlesDefinition: Record<string, PuzzleDefinition> = {
     },
     "6x6x6": {
         id: "6x6x6",
+        generateScramble: generateScramble666,
+        invertScramble: invertScramble666,
         createEngine: async () => new (await import("./6x6x6/engine")).Engine(),
     },
     "7x7x7": {
         id: "7x7x7",
+        generateScramble: generateScramble777,
+        invertScramble: invertScramble777,
         createEngine: async () => new (await import("./7x7x7/engine")).Engine(),
     },
     "pyraminx": {
