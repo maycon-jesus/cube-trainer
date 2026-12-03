@@ -22,7 +22,8 @@ export const puzzlesDefinition: Record<string, PuzzleDefinition> = {
         id: "2x2x2",
         generateScramble: generateScramble222,
         invertScramble: invertScramble222,
-        generateAlgorithmSetup: (s: string) => Promise.resolve(invertScramble222(s))
+        generateAlgorithmSetup: (s: string) => Promise.resolve(invertScramble222(s)),
+        createEngine: async () => new (await import("./2x2x2/engine")).Engine(),
     },
     "3x3x3": {
         id: "3x3x3",
