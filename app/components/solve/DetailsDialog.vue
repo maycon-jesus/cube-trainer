@@ -7,9 +7,9 @@
         </p>
 
         <div class="flex justify-center gap-2">
-          <UButton label="DNF" :color="isDNF(props.solve) ? 'primary' : 'neutral'"
+          <UButton label="DNF" :color="isDNF(props.solve) ? PENALTY_COLORS.dnf : 'neutral'"
             :variant="isDNF(props.solve) ? 'solid' : 'soft'" @click="emits('setPenalty', props.solve, 'dnf')" />
-          <UButton label="+2" :color="isPlus2(props.solve) ? 'primary' : 'neutral'"
+          <UButton label="+2" :color="isPlus2(props.solve) ? PENALTY_COLORS['+2'] : 'neutral'"
             :variant="isPlus2(props.solve) ? 'solid' : 'soft'" @click="emits('setPenalty', props.solve, '+2')" />
           <UButton :label="t('solve.details.delete')" color="error" variant="outline" icon="i-mdi-delete-outline"
             @click="emits('deleteSolve', props.solve)" />

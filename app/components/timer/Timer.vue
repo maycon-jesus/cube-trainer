@@ -13,11 +13,11 @@
       leave-active-class="transition-opacity duration-150" enter-from-class="opacity-0" leave-to-class="opacity-0">
       <div v-if="showActions" key="actions" class="flex flex-wrap items-center justify-center gap-2"
         @touchstart.stop @touchend.stop>
-        <UButton :label="t('timer.actions.ok')" color="success" size="sm"
+        <UButton :label="t('timer.actions.ok')" :color="PENALTY_COLORS.none" size="sm"
           :variant="lastSolve?.penalty === 'none' ? 'solid' : 'outline'" @click="setPenalty('none')" />
-        <UButton label="+2" color="warning" size="sm" :variant="lastSolve?.penalty === '+2' ? 'solid' : 'outline'"
+        <UButton label="+2" :color="PENALTY_COLORS['+2']" size="sm" :variant="lastSolve?.penalty === '+2' ? 'solid' : 'outline'"
           @click="setPenalty('+2')" />
-        <UButton label="DNF" color="error" size="sm" :variant="lastSolve?.penalty === 'dnf' ? 'solid' : 'outline'"
+        <UButton label="DNF" :color="PENALTY_COLORS.dnf" size="sm" :variant="lastSolve?.penalty === 'dnf' ? 'solid' : 'outline'"
           @click="setPenalty('dnf')" />
         <UButton icon="i-mdi-delete-outline" color="error" variant="ghost" size="sm" :aria-label="t('timer.solves.remove')"
           @click="deleteSolve()" />

@@ -9,7 +9,7 @@
         <UFormField :label="t('timer.solves.add.scramble')">
           <UInput v-model="scramble" :placeholder="t('timer.solves.add.scramblePlaceholder')" class="w-full" />
         </UFormField>
-        <UTabs v-model="penalty" :items="penaltyItems" :content="false" size="sm" />
+        <UTabs v-model="penalty" :items="penaltyItems" :color="PENALTY_COLORS[penalty]" :content="false" size="sm" />
         <div v-if="editable" class="grid grid-cols-2 gap-4">
           <UFormField :label="t('timer.solves.add.date')">
             <CustomDatePicker v-model="date" :button-label="t('timer.solves.add.date')" class="w-full" />

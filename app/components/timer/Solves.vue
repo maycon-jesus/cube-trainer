@@ -15,10 +15,10 @@
                     {{ formatSolve(solve) }}
                 </span>
                 <UButton icon="i-mdi-numeric-2-box-outline" size="xs" variant="ghost"
-                    :color="solve.penalty === '+2' ? 'primary' : 'neutral'" aria-label="+2"
+                    :color="solve.penalty === '+2' ? PENALTY_COLORS['+2'] : 'neutral'" aria-label="+2"
                     @click.stop="setPenalty(solve, '+2')" />
                 <UButton icon="i-mdi-cancel" size="xs" variant="ghost"
-                    :color="solve.penalty === 'dnf' ? 'primary' : 'neutral'" aria-label="DNF"
+                    :color="solve.penalty === 'dnf' ? PENALTY_COLORS.dnf : 'neutral'" aria-label="DNF"
                     @click.stop="setPenalty(solve, 'dnf')" />
                 <UButton icon="i-mdi-delete-outline" size="xs" variant="ghost" color="error"
                     :aria-label="t('timer.solves.remove')" @click.stop="removeSolve(solve)" />
