@@ -8,7 +8,7 @@
       </div>
     </template>
 
-    <div class="flex flex-col items-center gap-2 sm:gap-3 font-mono">
+    <div class="flex flex-col items-center gap-2 sm:gap-3 font-mono" @copy="onCopy">
       <div v-for="(line, i) in lines" :key="i" class="flex flex-wrap justify-center gap-1.5 sm:gap-2">
         <UBadge v-for="(move, j) in line" :key="j" :label="move" color="neutral" variant="soft" size="xl"
           class="font-mono font-semibold hover:text-primary justify-center"
@@ -32,4 +32,11 @@ const lines = computed(() =>
 )
 
 const moves = computed(() => lines.value.flat())
+
+function onCopy(event: ClipboardEvent) {
+  const text = window.getSelection()?.toString()
+  if (!text || !event.clipboardData) return
+  event.clipboardData.setData('text/plain', text.trim().split(/\s+/).join(' '))
+  event.preventDefault()
+}
 </script>
