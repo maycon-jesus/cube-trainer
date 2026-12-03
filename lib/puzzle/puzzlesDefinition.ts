@@ -66,6 +66,7 @@ export const puzzlesDefinition: Record<string, PuzzleDefinition> = {
     "megaminx": {
         id: "megaminx",
         generateScramble: generateScrambleMegaminx,
+        createEngine: async () => new (await import("./megaminx/engine")).Engine(),
     },
     "skewb": {
         id: "skewb",
