@@ -1,7 +1,4 @@
 {
-  "actions": {
-    "newScramble": "Novo embaralhamento"
-  },
   "common": {
     "underConstruction": "Em construção",
     "wakeLock": {
@@ -133,7 +130,6 @@
     "hint": "Segure {key} e solte para iniciar · pressione para parar",
     "hintKey": "espaço",
     "scramble": {
-      "title": "Embaralhamento",
       "preview": "Pré-visualização"
     },
     "stats": {

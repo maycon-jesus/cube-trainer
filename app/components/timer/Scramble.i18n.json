@@ -1,0 +1,22 @@
+{
+    "en": {
+        "title": "Scramble",
+        "newScramble": "New scramble",
+        "copyScramble": "Copy scramble"
+    },
+    "pt": {
+        "title": "Embaralhamento",
+        "newScramble": "Novo embaralhamento",
+        "copyScramble": "Copiar embaralhamento"
+    },
+    "es": {
+        "title": "Mezcla",
+        "newScramble": "Nueva mezcla",
+        "copyScramble": "Copiar mezcla"
+    },
+    "zh": {
+        "title": "打乱",
+        "newScramble": "新打乱",
+        "copyScramble": "复制打乱"
+    }
+}

@@ -1,10 +1,17 @@
 <template>
-  <CustomCard :title="$t('timer.scramble.title')">
+  <CustomCard :title="t('title')">
     <template #title-append>
       <div class="flex items-center gap-1">
         <UBadge v-if="moves.length" :label="String(moves.length)" color="neutral" variant="subtle" />
-        <UButton icon="i-mdi-refresh" color="neutral" variant="ghost" size="sm" :aria-label="$t('actions.newScramble')"
-          @click="emits('refresh')" />
+        <UTooltip :text="t('copyScramble')">
+          <UButton :icon="copied ? 'i-mdi-check' : 'i-mdi-content-copy'" :color="copied ? 'success' : 'neutral'"
+            variant="ghost" size="sm" :aria-label="t('copyScramble')" :disabled="!moves.length"
+            @click="copyAll" />
+        </UTooltip>
+        <UTooltip :text="t('newScramble')">
+          <UButton icon="i-mdi-refresh" color="neutral" variant="ghost" size="sm"
+            :aria-label="t('newScramble')" @click="emits('refresh')" />
+        </UTooltip>
       </div>
     </template>
 
@@ -23,6 +30,8 @@ const props = defineProps<{
   scramble: string
 }>()
 
+const { t } = useI18n()
+
 const emits = defineEmits<{
   (e: 'refresh'): void
 }>()
@@ -33,6 +42,22 @@ const lines = computed(() =>
 
 const moves = computed(() => lines.value.flat())
 
+const copied = ref(false)
+let copiedTimeout: ReturnType<typeof setTimeout> | undefined
+
+async function copyAll() {
+  try {
+    await navigator.clipboard.writeText(moves.value.join(' '))
+  } catch {
+    return
+  }
+  copied.value = true
+  clearTimeout(copiedTimeout)
+  copiedTimeout = setTimeout(() => (copied.value = false), 1500)
+}
+
+onBeforeUnmount(() => clearTimeout(copiedTimeout))
+
 function onCopy(event: ClipboardEvent) {
   const text = window.getSelection()?.toString()
   if (!text || !event.clipboardData) return
@@ -40,3 +65,4 @@ function onCopy(event: ClipboardEvent) {
   event.preventDefault()
 }
 </script>
+<i18n src="./Scramble.i18n.json"></i18n>
