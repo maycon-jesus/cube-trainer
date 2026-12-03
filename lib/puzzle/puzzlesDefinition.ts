@@ -58,6 +58,7 @@ export const puzzlesDefinition: Record<string, PuzzleDefinition> = {
     "skewb": {
         id: "skewb",
         generateScramble: generateScrambleSkewb,
+        createEngine: async () => new (await import("./skewb/engine")).Engine(),
     },
     "sq1": {
         id: "sq1",
