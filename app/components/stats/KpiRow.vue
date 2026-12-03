@@ -1,9 +1,8 @@
 <template>
-  <v-row density="comfortable">
-    <v-col v-for="tile in tiles" :key="tile.label" cols="6" lg="3">
-      <StatsKpiTile :icon="tile.icon" :value="tile.value" :label="tile.label" :color="tile.color" />
-    </v-col>
-  </v-row>
+  <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <StatsKpiTile v-for="tile in tiles" :key="tile.label" :icon="tile.icon" :value="tile.value" :label="tile.label"
+      :color="tile.color" />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -17,29 +16,9 @@ const props = defineProps<{
 const { t } = useI18n()
 
 const tiles = computed(() => [
-  {
-    icon: 'mdi-star-outline',
-    value: props.solves.length,
-    label: t('stats.kpi.totalSolves'),
-    color: '#7C6CF5',
-  },
-  {
-    icon: 'mdi-trophy-outline',
-    value: formatMs(personalBest(props.solves)),
-    label: t('stats.kpi.personalBest'),
-    color: '#E8A517',
-  },
-  {
-    icon: 'mdi-fire',
-    value: practiceDayStreak(props.solves),
-    label: t('stats.kpi.currentStreak'),
-    color: '#F1622C',
-  },
-  {
-    icon: 'mdi-calendar-check-outline',
-    value: daysPracticed(props.solves),
-    label: t('stats.kpi.daysPracticed'),
-    color: '#22A06B',
-  },
+  { icon: 'i-mdi-star-outline', value: props.solves.length, label: t('stats.kpi.totalSolves'), color: 'secondary' as const },
+  { icon: 'i-mdi-trophy-outline', value: formatMs(personalBest(props.solves)), label: t('stats.kpi.personalBest'), color: 'warning' as const },
+  { icon: 'i-mdi-fire', value: practiceDayStreak(props.solves), label: t('stats.kpi.currentStreak'), color: 'primary' as const },
+  { icon: 'i-mdi-calendar-check-outline', value: daysPracticed(props.solves), label: t('stats.kpi.daysPracticed'), color: 'success' as const },
 ])
 </script>

@@ -1,17 +1,14 @@
 <template>
-    <div>
-        <v-select v-model="model" :label="t('session.label')" :items="items" hide-details>
-            <template #append-item>
-                <v-list-item @click="openCreateDialog = true">
-                    <template #prepend>
-                        <v-icon>mdi-plus</v-icon>
-                    </template>
-                    <v-list-item-title>{{ t('sessions.create') }}</v-list-item-title>
-                </v-list-item>
+    <UFormField :label="t('session.label')">
+        <USelectMenu v-model="model" :items="items" value-key="value" icon="i-mdi-folder-outline" class="w-full">
+            <template #content-bottom>
+                <USeparator />
+                <UButton :label="t('sessions.create')" icon="i-mdi-plus" color="neutral" variant="ghost" block
+                    class="justify-start" @click="openCreateDialog = true" />
             </template>
-        </v-select>
-        <session-create-rename-dialog v-model="openCreateDialog" form-mode="create" />
-    </div>
+        </USelectMenu>
+        <SessionCreateRenameDialog v-model="openCreateDialog" form-mode="create" />
+    </UFormField>
 </template>
 
 <script setup lang="ts">
@@ -29,18 +26,12 @@ const sessionStore = useSessionsStore()
 
 const openCreateDialog = ref(false)
 const items = computed(() => {
-    const all = sessionStore.sessions.map(it => {
-        return {
-            title: it.name,
-            value: it.id
-        }
-    }).filter(it => it.value && !props.excludedIds?.includes(it.value))
+    const all = sessionStore.sessions
+        .filter(it => it.id && !props.excludedIds?.includes(it.id))
+        .map(it => ({ label: it.name, value: it.id }))
 
     if (props.showAllOption) {
-        all.unshift({
-            title: t('sessions.all'),
-            value: ALL_SESSIONS
-        })
+        all.unshift({ label: t('sessions.all'), value: ALL_SESSIONS })
     }
 
     return all

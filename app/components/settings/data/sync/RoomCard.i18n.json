@@ -15,6 +15,7 @@
             "scanSubtitle": "Point the other device's camera at the QR code, or share the code below",
             "copyLink": "Copy link",
             "qrAlt": "QR code to join the room",
+            "connecting": "Connecting…",
             "connected": "Connected"
         },
         "sync": {
@@ -72,6 +73,7 @@
             "scanSubtitle": "Aponte a câmera do outro dispositivo para o QR code, ou compartilhe o código abaixo",
             "copyLink": "Copiar link",
             "qrAlt": "QR code para entrar na sala",
+            "connecting": "Conectando…",
             "connected": "Conectado"
         },
         "sync": {
@@ -129,6 +131,7 @@
             "scanSubtitle": "Apunta la cámara del otro dispositivo al código QR, o comparte el código de abajo",
             "copyLink": "Copiar enlace",
             "qrAlt": "Código QR para unirse a la sala",
+            "connecting": "Conectando…",
             "connected": "Conectado"
         },
         "sync": {
@@ -186,6 +189,7 @@
             "scanSubtitle": "用另一台设备的相机扫描二维码，或分享下方代码",
             "copyLink": "复制链接",
             "qrAlt": "加入房间的二维码",
+            "connecting": "连接中…",
             "connected": "已连接"
         },
         "sync": {

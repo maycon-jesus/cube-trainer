@@ -1,7 +1,7 @@
 <template>
-    <div class="puzzle-grid">
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-3.5 sm:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] sm:gap-5">
         <template v-for="value in props.items" :key="value.value">
-            <NuxtLink v-if="!value.disabled && value.path" :to="value.path" class="text-decoration-none">
+            <NuxtLink v-if="!value.disabled && value.path" :to="value.path" class="block">
                 <TrainingPuzzleSelectorCard :title="value.title" :puzzle-id="value.puzzleId" :image-url="value.imageUrl"
                     :meta="value.meta" :badge="value.badge" :badge-icon="value.badgeIcon"
                     @click="$emit('select', value.value)" />
@@ -32,18 +32,3 @@ defineEmits<{
     (e: 'select', value: string): void
 }>()
 </script>
-
-<style lang="scss" scoped>
-.puzzle-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 20px;
-}
-
-@media (max-width: 599px) {
-    .puzzle-grid {
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-        gap: 14px;
-    }
-}
-</style>

@@ -1,5 +1,5 @@
 import { useSessionsStore } from "./sessions"
-import type { ThemeInstance } from "vuetify"
+import { defaultThemeName } from "~~/config/themes"
 import { puzzlesDefinition } from "~~/lib/puzzle/puzzlesDefinition"
 import { IndexedDatabase } from "~~/lib/db/indexedDatabase"
 
@@ -33,8 +33,6 @@ const configEntry = <T>(id: ConfigKeys, defValue: T) => {
 }
 
 export const useConfigStore = defineStore('config', () => {
-    const $theme = useTheme()
-
     const sessionId = configEntry(ConfigKeys.SessionId, '')
     const puzzle = configEntry(ConfigKeys.Puzzle, '')
     const theme = configEntry(ConfigKeys.Theme, '')
@@ -43,7 +41,7 @@ export const useConfigStore = defineStore('config', () => {
     async function load() {
         sessionId.value = await loadSelectedSessionId()
         puzzle.value = await loadSelectedCubeType()
-        theme.value = await loadSelectedTheme($theme)
+        theme.value = await loadSelectedTheme()
     }
 
     async function reset() {
@@ -103,14 +101,14 @@ async function loadSelectedCubeType() {
     }
 }
 
-async function loadSelectedTheme(themeInstance: ThemeInstance) {
+async function loadSelectedTheme(): Promise<string> {
     const selectedTheme = await db.get(ConfigKeys.Theme)
     if (!selectedTheme) {
         await db.add({
             id: ConfigKeys.Theme,
-            value: themeInstance.name.value
+            value: defaultThemeName
         })
-        return loadSelectedTheme(themeInstance)
+        return loadSelectedTheme()
     } else {
         return selectedTheme.value
     }

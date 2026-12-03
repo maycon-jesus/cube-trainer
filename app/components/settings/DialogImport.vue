@@ -1,33 +1,29 @@
 <template>
-    <v-dialog v-model="model" :max-width="440" :persistent="isImporting">
-        <CustomCard :title="t('title')" :subtitle="t('subtitle')" icon="mdi-database-import-outline">
-            <template #default>
-                <AnimationExpand :model-value="isSelectingFile">
-                    <v-file-input v-model="importFile" class="mt-1" :label="t('action')" accept=".txt,text/plain,application/json,.json" :multiple="false"/>
-                </AnimationExpand>
+    <UModal v-model:open="model" :title="t('title')" :description="t('subtitle')" :dismissible="!isImporting"
+        :close="!isImporting" :ui="{ footer: 'justify-end' }">
+        <template #body>
+            <UFileUpload v-if="isSelectingFile" v-model="importFile" :label="t('action')" icon="i-mdi-file-upload-outline"
+                accept=".txt,text/plain,application/json,.json" :multiple="false" class="min-h-36 w-full" />
 
-                <AnimationExpand :model-value="isImporting">
-                    <div class="text-center">
-                        <v-progress-circular indeterminate class="d-block mx-auto"/>
-                        <div class="text-caption text-medium-emphasis mt-2">
-                            {{ t('progress', { count: importedCount, total: totalCount }) }}
-                        </div>
-                    </div>
-                </AnimationExpand>
+            <div v-else-if="isImporting" class="flex flex-col gap-2 text-center">
+                <UProgress :model-value="totalCount ? importedCount : null" :max="totalCount || undefined" />
+                <span class="text-xs text-muted">{{ t('progress', { count: importedCount, total: totalCount }) }}</span>
+            </div>
 
-                <AnimationExpand :model-value="isFinished">
-                    <v-alert v-if="!importErrorMessage" type="success">{{ t('success', { count: importedCount }) }}</v-alert>
-                    <v-alert v-else-if="importErrorMessage" type="error">{{ importErrorMessage }}</v-alert>
-                </AnimationExpand>
-
+            <template v-else-if="isFinished">
+                <UAlert v-if="!importErrorMessage" color="success" variant="subtle" icon="i-mdi-check-circle-outline"
+                    :title="t('success', { count: importedCount })" />
+                <UAlert v-else color="error" variant="subtle" icon="i-mdi-alert-outline" :title="importErrorMessage" />
             </template>
+        </template>
 
-            <template #actions>
-                <v-btn color="btn" :disabled="isImporting" @click="model = false">{{ isFinished? t('close') : t('cancel') }}</v-btn>
-                <v-btn v-if="!isFinished" :loading="isImporting" @click="nextStep">{{ t('action') }}</v-btn>
-            </template>
-        </CustomCard>
-    </v-dialog>
+        <template #footer>
+            <UButton :label="isFinished ? t('close') : t('cancel')" color="neutral" variant="ghost"
+                :disabled="isImporting" @click="model = false" />
+            <UButton v-if="!isFinished" :label="t('action')" icon="i-mdi-database-import-outline" :loading="isImporting"
+                :disabled="!importFile" @click="nextStep" />
+        </template>
+    </UModal>
 </template>
 
 <script setup lang="ts">

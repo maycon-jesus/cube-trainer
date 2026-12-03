@@ -1,39 +1,25 @@
 <template>
-  <v-dialog v-model="model" :max-width="440" :persistent="isResetting">
-    <CustomCard :title="t('confirmTitle')" icon="mdi-alert-outline" icon-color="error">
-      <template #default>
-        <AnimationExpand :model-value="isConfirming">
-          <span class="text-body-2 text-medium-emphasis">
-            {{ t('confirmText') }}
-          </span>
-        </AnimationExpand>
+  <UModal v-model:open="model" :title="t('confirmTitle')" :dismissible="!isResetting" :close="!isResetting"
+    :ui="{ footer: 'justify-end' }">
+    <template #body>
+      <p v-if="isConfirming" class="text-sm text-muted">{{ t('confirmText') }}</p>
 
-        <AnimationExpand :model-value="isResetting">
-          <v-progress-circular indeterminate class="d-block mx-auto" />
-        </AnimationExpand>
+      <UProgress v-else-if="isResetting" />
 
-        <AnimationExpand :model-value="isFinished">
-          <v-alert v-if="!resetErrorMessage" type="success">{{ t('success') }}</v-alert>
-          <v-alert v-else type="error">{{ resetErrorMessage }}</v-alert>
-        </AnimationExpand>
+      <template v-else-if="isFinished">
+        <UAlert v-if="!resetErrorMessage" color="success" variant="subtle" icon="i-mdi-check-circle-outline"
+          :title="t('success')" />
+        <UAlert v-else color="error" variant="subtle" icon="i-mdi-alert-outline" :title="resetErrorMessage" />
       </template>
+    </template>
 
-      <template #actions>
-        <v-btn color="btn" :disabled="isResetting" @click="model = false">
-          {{ isFinished ? t('close') : t('cancel') }}
-        </v-btn>
-        <v-btn
-          v-if="!isFinished"
-          color="error"
-          variant="flat"
-          :loading="isResetting"
-          @click="confirmReset"
-        >
-          {{ t('confirm') }}
-        </v-btn>
-      </template>
-    </CustomCard>
-  </v-dialog>
+    <template #footer>
+      <UButton :label="isFinished ? t('close') : t('cancel')" color="neutral" variant="ghost" :disabled="isResetting"
+        @click="model = false" />
+      <UButton v-if="!isFinished" :label="t('confirm')" color="error" icon="i-mdi-delete-outline" :loading="isResetting"
+        @click="confirmReset" />
+    </template>
+  </UModal>
 </template>
 
 <script setup lang="ts">

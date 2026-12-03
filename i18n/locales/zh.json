@@ -2,9 +2,6 @@
   "app": {
     "title": "Cube Trainer"
   },
-  "actions": {
-    "newScramble": "新打乱"
-  },
   "common": {
     "underConstruction": "建设中",
     "wakeLock": {
@@ -136,7 +133,6 @@
     "hint": "按住{key}并松开以开始 · 按下以停止",
     "hintKey": "空格键",
     "scramble": {
-      "title": "打乱",
       "preview": "预览"
     },
     "stats": {

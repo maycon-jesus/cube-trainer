@@ -1,49 +1,23 @@
 <template>
-  <v-slide-y-reverse-transition>
-    <div v-if="count > 0" class="selection-toolbar d-flex justify-center px-4">
-      <v-card
-        class="selection-toolbar__card d-flex flex-wrap align-center ga-3 px-4 py-3"
-        rounded="xl"
-        elevation="8"
-      >
-        <v-btn
-          icon
-          variant="text"
-          size="small"
-          :aria-label="t('training.selection.clear')"
-          @click="emit('clear')"
-        >
-          <v-icon icon="mdi-close" />
-          <v-tooltip activator="parent" location="top">{{ t('training.selection.clear') }}</v-tooltip>
-        </v-btn>
+  <Transition enter-active-class="transition duration-200" leave-active-class="transition duration-150"
+    enter-from-class="translate-y-4 opacity-0" leave-to-class="translate-y-4 opacity-0">
+    <div v-if="count > 0" class="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-4">
+      <UCard class="pointer-events-auto w-full max-w-2xl shadow-xl"
+        :ui="{ body: 'flex flex-wrap items-center gap-3 px-4 py-3 sm:px-4 sm:py-3' }">
+        <UTooltip :text="t('training.selection.clear')">
+          <UButton icon="i-mdi-close" color="neutral" variant="ghost" :aria-label="t('training.selection.clear')"
+            @click="emit('clear')" />
+        </UTooltip>
 
-        <span class="text-body-1 font-weight-medium">
-          {{ t('training.selection.count', count) }}
-        </span>
+        <span class="flex-1 font-medium">{{ t('training.selection.count', count) }}</span>
 
-        <v-spacer />
-
-        <v-btn
-          variant="tonal"
-          rounded="pill"
-          prepend-icon="mdi-playlist-plus"
-          @click="emit('create-playlist')"
-        >
-          {{ t('training.selection.createPlaylist') }}
-        </v-btn>
-
-        <v-btn
-          color="primary"
-          variant="flat"
-          rounded="pill"
-          prepend-icon="mdi-play"
-          @click="emit('train')"
-        >
-          {{ t('training.selection.trainSelected') }}
-        </v-btn>
-      </v-card>
+        <UButton :label="t('training.selection.createPlaylist')" icon="i-mdi-playlist-plus" variant="soft"
+          @click="emit('create-playlist')" />
+        <UButton :label="t('training.selection.trainSelected')" icon="i-mdi-play"
+          @click="emit('train')" />
+      </UCard>
     </div>
-  </v-slide-y-reverse-transition>
+  </Transition>
 </template>
 
 <script setup lang="ts">
@@ -57,20 +31,3 @@ const emit = defineEmits<{
   (e: 'train' | 'clear' | 'create-playlist'): void
 }>()
 </script>
-
-<style scoped>
-.selection-toolbar {
-  position: fixed;
-  bottom: 16px;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  pointer-events: none;
-}
-
-.selection-toolbar__card {
-  width: 100%;
-  max-width: 720px;
-  pointer-events: auto;
-}
-</style>

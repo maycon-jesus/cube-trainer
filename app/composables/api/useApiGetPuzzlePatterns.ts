@@ -1,10 +1,10 @@
 type ResponseData = Pattern[]
 
 export function useApiGetPuzzlePatterns() {
-    const l = useLocale()
+    const { locale } = useI18n()
     return {
         $fetch: (puzzleId: string) => {
-            return $fetch<ResponseData>(`/api/${l.current.value}/puzzle/${puzzleId}/patterns`, {
+            return $fetch<ResponseData>(`/api/${locale.value}/puzzle/${puzzleId}/patterns`, {
                 retry: 3,
                 retryDelay: 3000,
             })
@@ -13,7 +13,7 @@ export function useApiGetPuzzlePatterns() {
             return useAsyncData(this.getId(puzzleId), () => this.$fetch(puzzleId))
         },
         getId: (puzzleId: string) => {
-            return computed(() => `api-${l.current.value}-puzzle-${puzzleId}-patterns`)
+            return computed(() => `api-${locale.value}-puzzle-${puzzleId}-patterns`)
         }
     }
 }

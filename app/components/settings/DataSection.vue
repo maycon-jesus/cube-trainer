@@ -1,48 +1,43 @@
 <template>
-    <section>
+    <section class="flex flex-col gap-4">
         <SettingsDialogImport v-model="importDialog" />
         <SettingsDialogExport v-model="exportDialog" />
         <SettingsDialogResetData v-model="resetDialog" />
 
-        <ExpressiveUiSectionHeader :title="t('title')" :subtitle="t('subtitle')" icon="mdi-database-outline"
-            shape="cookie6" color="secondary" />
+        <UPageCard :title="t('title')" :description="t('subtitle')" icon="i-mdi-database-outline" variant="subtle"
+            :ui="{ leadingIcon: 'text-secondary' }">
+            <div class="flex flex-col gap-3">
+                <!-- Featured: device sync -->
+                <UPageCard :to="localePath('/settings/data/sync')" :title="t('sync.title')" :description="t('sync.subtitle')"
+                    icon="i-mdi-sync" orientation="horizontal" variant="soft" highlight spotlight
+                    :ui="{ leadingIcon: 'size-8 text-primary', title: 'text-lg' }">
+                    <UIcon name="i-mdi-arrow-right" class="hidden size-6 justify-self-end text-primary sm:block" />
+                </UPageCard>
 
-        <ExpressiveUiList :radius="40">
-            <!-- Featured: device sync -->
-            <ExpressiveUiListItem to="/settings/data/sync" variant="primary" featured icon="mdi-sync"
-                shape="cookie12" :title="t('sync.title')" :subtitle="t('sync.subtitle')" />
-
-            <ExpressiveUiListItem v-for="action in transferActions" :key="action.key" :icon="action.icon"
-                :shape="action.shape" :title="t(action.title)" :subtitle="t(action.subtitle)">
-                <template #append>
-                    <v-btn class="m3-btn" color="primary" variant="tonal" :prepend-icon="action.icon"
-                        @click="action.open">
-                        {{ t(action.label) }}
-                    </v-btn>
-                </template>
-            </ExpressiveUiListItem>
-        </ExpressiveUiList>
+                <UPageCard v-for="action in transferActions" :key="action.key" :title="t(action.title)"
+                    :description="t(action.subtitle)" :icon="action.icon" orientation="horizontal" variant="outline">
+                    <UButton :label="t(action.label)" :icon="action.icon" variant="soft" class="justify-self-end"
+                        @click="action.open" />
+                </UPageCard>
+            </div>
+        </UPageCard>
 
         <!-- Danger zone -->
-        <div class="danger-label">{{ t('dangerZone') }}</div>
-        <ExpressiveUiList>
-            <ExpressiveUiListItem variant="error" icon="mdi-alert-outline" shape="flower" :title="t('reset.action')"
-                :subtitle="t('reset.description')">
-                <template #append>
-                    <v-btn class="m3-btn" color="error" variant="flat" prepend-icon="mdi-delete-outline"
-                        @click="resetDialog = true">
-                        {{ t('reset.action') }}
-                    </v-btn>
-                </template>
-            </ExpressiveUiListItem>
-        </ExpressiveUiList>
+        <UPageCard :title="t('reset.action')" :description="t('reset.description')" icon="i-mdi-alert-outline"
+            orientation="horizontal" variant="subtle" highlight highlight-color="error"
+            :ui="{ leadingIcon: 'text-error', title: 'text-error' }">
+            <template #header>
+                <span class="text-xs font-extrabold tracking-wider text-error uppercase">{{ t('dangerZone') }}</span>
+            </template>
+            <UButton :label="t('reset.action')" icon="i-mdi-delete-outline" color="error" class="justify-self-end"
+                @click="resetDialog = true" />
+        </UPageCard>
     </section>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-
 const { t } = useI18n()
+const localePath = useLocalePath()
 const importDialog = ref(false)
 const exportDialog = ref(false)
 const resetDialog = ref(false)
@@ -50,8 +45,7 @@ const resetDialog = ref(false)
 const transferActions = [
     {
         key: 'import',
-        icon: 'mdi-database-import-outline',
-        shape: 'cookie4',
+        icon: 'i-mdi-database-import-outline',
         title: 'import.title',
         subtitle: 'import.subtitle',
         label: 'import.action',
@@ -59,8 +53,7 @@ const transferActions = [
     },
     {
         key: 'export',
-        icon: 'mdi-database-export-outline',
-        shape: 'cookie9',
+        icon: 'i-mdi-database-export-outline',
         title: 'export.title',
         subtitle: 'export.subtitle',
         label: 'export.action',
@@ -68,17 +61,5 @@ const transferActions = [
     },
 ] as const
 </script>
-
-<style scoped>
-.danger-label {
-    margin: 28px 0 8px;
-    padding-inline: 20px;
-    font-size: 0.75rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: rgb(var(--v-theme-error));
-}
-</style>
 
 <i18n src="./DataSection.i18n.json"></i18n>

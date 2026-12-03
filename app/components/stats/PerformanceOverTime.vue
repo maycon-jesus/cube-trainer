@@ -1,30 +1,12 @@
 <template>
   <StatsSection :title="t('stats.performance.title')">
     <template #actions>
-      <v-btn-toggle
-        v-model="period"
-        mandatory
-        density="compact"
-        variant="outlined"
-        divided
-        class="perf-toggle"
-      >
-        <v-btn value="week" size="small">{{ t('stats.performance.week') }}</v-btn>
-        <v-btn value="month" size="small">{{ t('stats.performance.month') }}</v-btn>
-        <v-btn value="year" size="small">{{ t('stats.performance.year') }}</v-btn>
-        <v-btn value="all" size="small">{{ t('stats.performance.all') }}</v-btn>
-      </v-btn-toggle>
+      <UTabs v-model="period" :items="periods" :content="false" size="xs" />
     </template>
 
-    <StatsLineChart
-      :series="series"
-      :height="280"
-      :area="false"
-      :y-format="formatMs"
-      :x-format="formatDate"
-      :x-tick-values="xTicks"
-      :empty-text="t('stats.common.notEnoughData')"
-    />
+    <UChart v-if="data.length > 1" :data="data" index="date" :categories="[{ key: 'ms', label: t('stats.performance.title') }]"
+      :height="280" :format="formatMs" points />
+    <UEmpty v-else :title="t('stats.common.notEnoughData')" icon="i-mdi-chart-line" variant="naked" class="min-h-40" />
   </StatsSection>
 </template>
 
@@ -40,25 +22,17 @@ const { t, locale } = useI18n()
 
 const period = ref<Period>('week')
 
-const points = computed(() => performanceOverTime(props.solves, period.value))
-const series = computed(() => points.value.map((p) => ({ x: p.createdAt, y: p.ms })))
-
-const xTicks = computed(() => {
-  if (points.value.length < 2) return undefined
-  return [points.value[0]!.createdAt, points.value[points.value.length - 1]!.createdAt]
-})
+const periods = computed(() => [
+  { label: t('stats.performance.week'), value: 'week' },
+  { label: t('stats.performance.month'), value: 'month' },
+  { label: t('stats.performance.year'), value: 'year' },
+  { label: t('stats.performance.all'), value: 'all' },
+])
 
 const dateFormatter = computed(
-  () => new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'short' }),
+  () => new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }),
 )
 
-function formatDate(ts: number): string {
-  return dateFormatter.value.format(ts)
-}
+const data = computed(() => performanceOverTime(props.solves, period.value)
+  .map((p) => ({ date: dateFormatter.value.format(p.createdAt), ms: p.ms })))
 </script>
-
-<style scoped>
-.perf-toggle {
-  border-radius: 10px;
-}
-</style>

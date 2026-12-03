@@ -28,22 +28,16 @@ function openDetails(pattern: Pattern, puzzleId: string) {
 </script>
 
 <template>
-  <v-container class="py-6" style="max-width: 1200px;">
+  <div class="mx-auto flex w-full max-w-7xl flex-col gap-6">
     <JsonldPatterns :items="sectionsJsonld" />
-    <LayoutsPageHeader :title="t('patterns.title')" :subtitle="t('patterns.subtitle')" />
+    <UPageHeader :title="t('patterns.title')" :description="t('patterns.subtitle')" class="py-0 border-none" />
 
-    <v-alert type="info" variant="tonal" rounded="lg" density="comfortable" class="mb-6 text-body-medium"
-      icon="mdi-lightbulb-on-outline">
-      {{ t('patterns.tip') }}
-    </v-alert>
+    <UAlert :description="t('patterns.tip')" icon="i-mdi-lightbulb-on-outline" color="info" variant="subtle" />
 
     <PatternSection v-for="puzzle in sections" :key="puzzle.id" :puzzle="puzzle" @details="openDetails" />
 
-    <v-card v-if="!sections.length" variant="tonal" rounded="lg" class="pa-6 text-center text-medium-emphasis">
-      <v-icon icon="mdi-cube-outline" size="40" class="mb-2 d-block mx-auto" />
-      {{ t('patterns.empty') }}
-    </v-card>
+    <UEmpty v-if="!sections.length" :title="t('patterns.empty')" icon="i-mdi-cube-outline" />
 
     <PatternDetailsDialog v-model="detailsOpen" :pattern="selectedPattern" />
-  </v-container>
+  </div>
 </template>

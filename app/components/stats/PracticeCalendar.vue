@@ -1,30 +1,24 @@
 <template>
   <StatsSection :title="t('stats.calendar.title')">
     <template #actions>
-      <div class="d-flex align-center ga-2 text-medium-emphasis">
-        <span class="text-caption">{{ t('stats.calendar.less') }}</span>
-        <span v-for="l in 5" :key="l" class="cal__legend" :style="{ background: levelColor(l - 1) }" />
-        <span class="text-caption">{{ t('stats.calendar.more') }}</span>
+      <div class="flex items-center gap-1.5 text-xs text-muted">
+        <span>{{ t('stats.calendar.less') }}</span>
+        <span v-for="l in 5" :key="l" class="size-3 rounded-sm" :style="{ background: levelColor(l - 1) }" />
+        <span>{{ t('stats.calendar.more') }}</span>
       </div>
     </template>
 
-    <div class="cal__scroll">
-      <div class="cal">
-        <div class="cal__months">
-          <span
-            v-for="m in monthLabels" :key="m.index"
-            class="cal__month" :style="{ gridColumnStart: m.index + 1 }"
-          >{{ m.label }}</span>
+    <div class="overflow-x-auto pb-1">
+      <div class="min-w-max">
+        <div class="mb-1.5 grid h-4 auto-cols-[15px] grid-flow-col">
+          <span v-for="m in monthLabels" :key="m.index" class="row-start-1 text-[0.7rem] whitespace-nowrap text-muted"
+            :style="{ gridColumnStart: m.index + 1 }">{{ m.label }}</span>
         </div>
-        <div class="cal__grid">
-          <div v-for="(week, wi) in grid" :key="wi" class="cal__week">
-            <span
-              v-for="(day, di) in week" :key="di"
-              class="cal__day"
-              :class="{ 'cal__day--empty': day.count < 0 }"
+        <div class="flex gap-[3px]">
+          <div v-for="(week, wi) in grid" :key="wi" class="flex flex-col gap-[3px]">
+            <span v-for="(day, di) in week" :key="di" class="size-3 rounded-sm"
               :style="day.count >= 0 ? { background: levelColor(level(day.count)) } : {}"
-              :title="day.count >= 0 ? `${formatDay(day.date)}: ${day.count}` : ''"
-            />
+              :title="day.count >= 0 ? `${formatDay(day.date)}: ${day.count}` : ''" />
           </div>
         </div>
       </div>
@@ -60,9 +54,9 @@ function level(count: number): number {
 }
 
 function levelColor(lvl: number): string {
-  const alphas = [0.06, 0.3, 0.5, 0.72, 1]
-  if (lvl === 0) return 'rgba(var(--v-theme-on-surface), 0.06)'
-  return `rgba(var(--v-theme-primary), ${alphas[lvl]})`
+  if (lvl === 0) return 'var(--ui-bg-accented)'
+  const share = [0, 30, 50, 72, 100][lvl]
+  return `color-mix(in srgb, var(--ui-primary) ${share}%, transparent)`
 }
 
 const monthFormatter = computed(() => new Intl.DateTimeFormat(locale.value, { month: 'short' }))
@@ -72,7 +66,7 @@ function formatDay(ts: number): string {
   return dayFormatter.value.format(ts)
 }
 
-// One label per week-column where the month changes (skip the very first, matches GitHub).
+// One label per week-column where the month changes (matches GitHub).
 const monthLabels = computed(() => {
   const labels: { index: number, label: string }[] = []
   let lastMonth = -1
@@ -87,50 +81,3 @@ const monthLabels = computed(() => {
   return labels
 })
 </script>
-
-<style scoped>
-.cal__scroll {
-  overflow-x: auto;
-  padding-bottom: 4px;
-}
-.cal {
-  min-width: max-content;
-}
-.cal__months {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 15px;
-  margin-bottom: 6px;
-  height: 16px;
-}
-.cal__month {
-  grid-row: 1;
-  font-size: 0.7rem;
-  color: rgba(var(--v-theme-on-surface), 0.6);
-  white-space: nowrap;
-}
-.cal__grid {
-  display: flex;
-  gap: 3px;
-}
-.cal__week {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.cal__day {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  
-}
-.cal__day--empty {
-  background: transparent !important;
-}
-.cal__legend {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  display: inline-block;
-}
-</style>

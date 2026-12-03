@@ -1,72 +1,64 @@
 <template>
-    <v-container class="py-6">
-        <LayoutsPageHeader :title="t('page.title')" :subtitle="t('page.subtitle')">
-            <template #append>
-                <div class="filters d-flex flex-wrap ga-3">
-                    <SolveTypeSelector v-model="type" show-all-option />
-                    <SessionSelector v-model="sessionId" show-all-option />
-                    <CubeSelector v-model="puzzle" show-all-option />
-                </div>
-            </template>
-        </LayoutsPageHeader>
+    <div class="flex flex-col gap-6">
+        <UPageHeader :title="t('page.title')" :description="t('page.subtitle')" class="py-0 border-none" />
+
+        <div class="grid gap-3 sm:grid-cols-3">
+            <SolveTypeSelector v-model="type" show-all-option />
+            <SessionSelector v-model="sessionId" show-all-option />
+            <PuzzleSelector v-model="puzzle" show-all-option />
+        </div>
 
         <CustomCard :title="t('page.solves')" :subtitle="t('page.count', { count: total }, total)">
             <template #title-append>
-                <v-btn icon="mdi-plus" size="small" variant="text" color="primary" :title="t('timer.solves.add.action')"
+                <UButton icon="i-mdi-plus" variant="ghost" size="sm" :aria-label="t('timer.solves.add.action')"
                     @click="openAddModal = true" />
             </template>
-            <v-list v-if="rows.length" density="compact" bg-color="transparent">
-                <v-list-item v-for="{ solve, training, timestamp, puzzle } in rows" :key="solve.id" class="px-2"
-                    @click="openSolveDetails(solve, training)">
-                    <template #prepend>
-                        <v-avatar v-if="training?.imageUrl" rounded="lg" size="32" class="mr-2">
-                            <nuxt-img :src="training.imageUrl" :alt="training.name" width="32" height="32" />
-                        </v-avatar>
-                        <v-icon v-else class="mr-1" size="32">
-                            <IconPuzzle :puzzle-id="solve.puzzleId" />
-                        </v-icon>
-                    </template>
-                    <v-list-item-title class="font-weight-medium"
-                        :class="{ 'text-decoration-line-through text-medium-emphasis': solve.penalty === 'dnf' }">
-                        {{ formatSolve(solve) }}
-                    </v-list-item-title>
-                    <v-list-item-subtitle class="d-flex align-center flex-wrap ga-2">
-                        <span>{{ puzzle?.name ?? solve.puzzleId }}</span>
-                        <span>·</span>
-                        <span>{{ sessionName(solve.sessionId) }}</span>
-                        <v-chip v-if="training" size="x-small" color="primary" variant="tonal" label
-                            prepend-icon="mdi-school-outline">
-                            {{ [training.set.name, training.name].filter(Boolean).join(' · ') }}
-                        </v-chip>
-                    </v-list-item-subtitle>
-                    <template #append>
-                        <div class="d-flex flex-column text-end text-caption text-medium-emphasis"
-                            style="line-height: 1.2">
-                            <span>{{ timestamp.date }}</span>
-                            <span>{{ timestamp.time }}</span>
-                        </div>
-                    </template>
-                </v-list-item>
-            </v-list>
-            <div v-else class="text-medium-emphasis text-center py-6">
-                {{ t('page.empty') }}
-            </div>
 
-            <v-pagination v-if="pageCount > 1" v-model="page" :length="pageCount" :total-visible="7" :disabled="loading"
-                density="comfortable" class="mt-4" />
+            <ul v-if="rows.length" class="-mx-2 flex flex-col">
+                <li v-for="{ solve, training, timestamp, puzzle: p } in rows" :key="solve.id"
+                    class="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 hover:bg-elevated"
+                    @click="openSolveDetails(solve)">
+                    <UAvatar v-if="training?.imageUrl" :src="training.imageUrl" :alt="training.name" size="md"
+                        class="rounded-md" />
+                    <IconPuzzle v-else :puzzle-id="solve.puzzleId" class="size-8 shrink-0" />
+                    <div class="min-w-0 flex-1">
+                        <div class="font-medium tabular-nums"
+                            :class="{ 'line-through text-muted': solve.penalty === 'dnf' }">
+                            {{ formatSolve(solve) }}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-sm text-muted">
+                            <span>{{ p?.name ?? solve.puzzleId }}</span>
+                            <span>·</span>
+                            <span>{{ sessionName(solve.sessionId) }}</span>
+                            <UBadge v-if="training" icon="i-mdi-school-outline" variant="subtle" size="sm"
+                                :label="[training.set.name, training.name].filter(Boolean).join(' · ')" />
+                        </div>
+                    </div>
+                    <div class="flex flex-col text-end text-xs leading-tight text-muted">
+                        <span>{{ timestamp.date }}</span>
+                        <span>{{ timestamp.time }}</span>
+                    </div>
+                </li>
+            </ul>
+            <UEmpty v-else :title="t('page.empty')" icon="i-mdi-history" variant="naked" />
+
+            <div v-if="pageCount > 1" class="mt-4 flex justify-center">
+                <UPagination v-model:page="page" :total="total" :items-per-page="PAGE_SIZE" :disabled="loading" />
+            </div>
         </CustomCard>
 
         <LazySolveAddDialog v-model="openAddModal" editable :session-id="initialSessionId" :puzzle="initialPuzzle"
             type="normal" @added="onSolveAdded" />
 
-        <LazySolveDetailsDialog v-if="modalSolve" v-model="openModalSolve" :solve="modalSolve" @set-penalty="setPenalty" @delete-solve="removeSolve" />
-    </v-container>
+        <LazySolveDetailsDialog v-if="modalSolve" v-model="openModalSolve" :solve="modalSolve" @set-penalty="setPenalty"
+            @delete-solve="removeSolve" />
+    </div>
 </template>
 
 <script setup lang="ts">
 import { useSolvesStore, type Penalty, type Solve, type SolvesFilter, type Type } from '~/stores/db/solves'
 import { useSessionsStore } from '~/stores/db/sessions'
-import CubeSelector from '~/components/session/CubeSelector.vue'
+import PuzzleSelector from '~/components/session/PuzzleSelector.vue'
 import SessionSelector from '~/components/session/SessionSelector.vue'
 import SolveTypeSelector from '~/components/solve/TypeSelector.vue'
 import { useConfigStore } from '~/stores/db/config'
@@ -197,7 +189,7 @@ async function onSolveAdded() {
 const modalSolve = ref<Solve | null>(null)
 const openModalSolve = ref(false)
 
-function openSolveDetails(solve: Solve, algorithm: TrainingSetAlgorithm & { set: TrainingSet } | null) {
+function openSolveDetails(solve: Solve) {
     modalSolve.value = solve
     openModalSolve.value = true
 }
@@ -216,14 +208,5 @@ async function removeSolve(solve: Solve) {
 }
 </script>
 
-<style scoped>
-.filters {
-    min-width: 260px;
-}
-
-.filters :deep(.v-select) {
-    min-width: 180px;
-}
-</style>
 
 <i18n src="./history.i18n.json"></i18n>

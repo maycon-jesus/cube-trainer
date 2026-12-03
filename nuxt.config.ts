@@ -1,6 +1,4 @@
-import { md3 } from "vuetify/blueprints";
 import pkg from "./package.json";
-import { themes, defaultThemeName } from "./config/themes";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -78,10 +76,9 @@ export default defineNuxtConfig({
   modules: [
     '@nuxtjs/sitemap',
     '@nuxt/eslint',
-    '@nuxt/fonts',
+    '@nuxt/ui',
     '@nuxt/image',
     '@pinia/nuxt',
-    'vuetify-nuxt-module',
     '@nuxtjs/i18n',
     '@posthog/nuxt',
     // '@vite-pwa/nuxt',
@@ -124,17 +121,20 @@ export default defineNuxtConfig({
       redirectOn: 'root',
     },
   },
-  vuetify: {
-    moduleOptions: {
-      styles: { configFile: 'assets/vuetify-settings.scss' },
-      enableRules: false,
+  css: ['~/assets/css/main.css'],
+  ui: {
+    theme: {
+      colors: ['primary', 'secondary', 'success', 'info', 'warning', 'error', 'neutral'],
     },
-    vuetifyOptions: {
-      theme: {
-        defaultTheme: defaultThemeName,
-        themes,
-      },
-      blueprint: md3
+  },
+  colorMode: {
+    preference: 'dark',
+    fallback: 'dark',
+    storageKey: 'cube-trainer-color-mode',
+  },
+  icon: {
+    clientBundle: {
+      scan: true,
     },
   },
   // pwa: {
@@ -186,10 +186,6 @@ export default defineNuxtConfig({
     zeroRuntime: true,
     xsl: false,
   },
-  prerender: {
-    crawlLinks: true,
-    routes: ['/', '/pt', '/es', '/zh']
-  },
   imports: {
     dirs: [
       '~/composables/**',
@@ -202,6 +198,10 @@ export default defineNuxtConfig({
       cloudflare: {
         baseURL: 'https://cubetrainer.net'
       }
+    },
+    prerender: {
+      crawlLinks: true,
+      routes: ['/', '/pt', '/es', '/zh']
     },
   })
 })

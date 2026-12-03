@@ -1,17 +1,15 @@
 <template>
   <StatsSection :title="t('stats.bestAverages.title')">
-    <v-row density="comfortable">
-      <v-col v-for="stat in stats" :key="stat.n" cols="6" sm="3">
-        <div class="avg-cell">
-          <div class="avg-cell__name">{{ t(`statLabels.ao${stat.n}`) }}</div>
-          <div class="avg-cell__current">{{ formatMs(stat.current) }}</div>
-          <div class="avg-cell__best">
-            <span class="text-medium-emphasis">{{ t('statLabels.best') }}</span>
-            <span class="avg-cell__best-value">{{ formatMs(stat.best) }}</span>
-          </div>
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div v-for="stat in stats" :key="stat.n" class="rounded-lg bg-elevated/50 p-3 text-center ring ring-default">
+        <div class="mb-1.5 text-sm font-bold text-primary">{{ t(`statLabels.ao${stat.n}`) }}</div>
+        <div class="text-lg font-semibold tabular-nums">{{ formatMs(stat.current) }}</div>
+        <div class="mt-2 flex items-center justify-center gap-1.5 border-t border-default pt-1.5 text-xs">
+          <span class="text-muted">{{ t('statLabels.best') }}</span>
+          <span class="font-semibold text-success tabular-nums">{{ formatMs(stat.best) }}</span>
         </div>
-      </v-col>
-    </v-row>
+      </div>
+    </div>
   </StatsSection>
 </template>
 
@@ -27,39 +25,3 @@ const { t } = useI18n()
 
 const stats = computed(() => [5, 12, 50, 100].map((n) => averageStat(props.solves, n)))
 </script>
-
-<style scoped>
-.avg-cell {
-  border-radius: 12px;
-  background: rgba(var(--v-theme-on-surface), 0.03);
-  border: 1px solid rgba(var(--v-border-color), 0.08);
-  padding: 12px;
-  text-align: center;
-}
-.avg-cell__name {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: rgb(var(--v-theme-primary));
-  margin-bottom: 6px;
-}
-.avg-cell__current {
-  font-size: 1.15rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.avg-cell__best {
-  margin-top: 8px;
-  padding-top: 6px;
-  border-top: 1px solid rgba(var(--v-border-color), 0.08);
-  font-size: 0.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-.avg-cell__best-value {
-  color: #22a06b;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-</style>

@@ -1,22 +1,19 @@
 <template>
-  <v-container class="py-6" style="max-width: 1200px;">
-    <v-btn variant="text" class="mb-2 px-2 text-none" prepend-icon="mdi-arrow-left" :to="localePath('/training')">
-      {{ t('training.title') }}
-    </v-btn>
-
-    <LayoutsPageHeader :title="t(`training.${puzzleId}.header.title`)"
-      :subtitle="t(`training.${puzzleId}.header.subtitle`)">
-      <template #append>
-        <span v-if="setItems.length"
-          class="training-set-count d-inline-flex align-center ga-2 text-body-medium font-weight-medium">
-          <v-icon icon="mdi-layers-triple-outline" size="18" />
-          {{ t('training.sets', setItems.length) }}
-        </span>
+  <div class="mx-auto flex w-full max-w-7xl flex-col gap-6">
+    <UPageHeader :title="t(`training.${puzzleId}.header.title`)" :description="t(`training.${puzzleId}.header.subtitle`)"
+      class="py-0 border-none">
+      <template #headline>
+        <UButton :label="t('training.title')" icon="i-mdi-arrow-left" color="neutral" variant="link" class="px-0"
+          :to="localePath('/training')" />
       </template>
-    </LayoutsPageHeader>
+      <template v-if="setItems.length" #links>
+        <UBadge :label="t('training.sets', setItems.length)" icon="i-mdi-layers-triple-outline" color="neutral"
+          variant="subtle" size="lg" />
+      </template>
+    </UPageHeader>
 
     <TrainingPuzzleSelector :items="setItems" />
-  </v-container>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -55,17 +52,7 @@ const setItems = computed(() =>
     path: localePath(`/training/${puzzleId}/${set.id}`),
     meta: set.description || undefined,
     badge: t('training.caseCount', set.algorithmCount),
-    badgeIcon: 'mdi-view-grid-outline',
+    badgeIcon: 'i-mdi-view-grid-outline',
   })),
 )
 </script>
-
-<style scoped lang="scss">
-.training-set-count {
-  padding: 6px 12px;
-  border-radius: 999px;
-  color: rgba(var(--v-theme-on-surface), 0.75);
-  background: rgba(var(--v-theme-on-surface), 0.05);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-}
-</style>

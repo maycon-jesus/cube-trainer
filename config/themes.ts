@@ -1,42 +1,10 @@
-import type { ThemeDefinition } from 'vuetify'
+import { ensureContrast, mix, scale, SHADES } from './color'
 
-/** Mix a hex color towards white (`amount > 0`) or black (`amount < 0`). */
-function shade(hex: string, amount: number): string {
-    const n = parseInt(hex.slice(1), 16)
-    const target = amount < 0 ? 0 : 255
-    const p = Math.abs(amount)
-    const mix = (channel: number) => Math.round((target - channel) * p) + channel
-    const r = mix((n >> 16) & 0xff)
-    const g = mix((n >> 8) & 0xff)
-    const b = mix(n & 0xff)
-    return '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1).toUpperCase()
-}
-
-/** Relative luminance of a hex color, per WCAG 2.x. */
-function luminance(hex: string): number {
-    const n = parseInt(hex.slice(1), 16)
-    const channel = (c: number) => {
-        const s = c / 255
-        return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
-    }
-    return 0.2126 * channel((n >> 16) & 0xff) + 0.7152 * channel((n >> 8) & 0xff) + 0.0722 * channel(n & 0xff)
-}
-
-/** Black or white, whichever has the higher WCAG contrast ratio against `hex`. */
-function onColor(hex: string): string {
-    // Contrast vs black beats contrast vs white when (L + 0.05)^2 > 1.05 * 0.05.
-    return (luminance(hex) + 0.05) ** 2 > 0.0525 ? '#000000' : '#FFFFFF'
-}
-
-interface ThemeSpec {
+export interface ThemePalette {
     dark: boolean
-    /** App/window background. */
     background: string
-    /** Cards, sheets, elevated surfaces. */
     surface: string
-    /** High-contrast foreground for text, icons and solid buttons. */
     foreground: string
-    /** Muted foreground for secondary text and borders. */
     muted: string
     primary: string
     secondary: string
@@ -46,41 +14,112 @@ interface ThemeSpec {
     warning: string
 }
 
-function buildTheme(spec: ThemeSpec): ThemeDefinition {
-    const { dark, background, surface, foreground, muted } = spec
-    // Dark themes get lighter tints for raised surfaces; light themes get darker.
-    const step = dark ? 1 : -1
+interface ThemeSpec extends ThemePalette {
+    radius?: string
+    components?: ComponentDefaults
+}
+
+const formFields = [
+    'input', 'select', 'textarea', 'selectMenu', 'inputMenu', 'inputNumber',
+    'inputTags', 'inputDate', 'inputTime', 'pinInput',
+] as const
+
+/** Reset on every theme switch. */
+export const themedComponents = ['button', 'badge', 'card', 'alert', 'tabs', 'chip', 'kbd', ...formFields] as const
+
+export type ThemedComponent = (typeof themedComponents)[number]
+
+export type ComponentDefaults = Partial<Record<ThemedComponent, { defaultVariants: Record<string, string> }>>
+
+function variantPreset(actions: string, fields: string): ComponentDefaults {
+    const preset: ComponentDefaults = {
+        button: { defaultVariants: { variant: actions } },
+        badge: { defaultVariants: { variant: actions } },
+    }
+    for (const field of formFields) preset[field] = { defaultVariants: { variant: fields } }
+    return preset
+}
+
+/** Themes without `components` keep Nuxt UI defaults. */
+const presets = {
+    outlineSoft: variantPreset('outline', 'soft'),
+    soft: variantPreset('soft', 'soft'),
+    subtle: variantPreset('subtle', 'subtle'),
+} satisfies Record<string, ComponentDefaults>
+
+export interface ThemeDefinition {
+    dark: boolean
+    /** Raw palette, for previews. */
+    colors: ThemePalette
+    vars: Record<string, string>
+    components: ComponentDefaults
+}
+
+const DEFAULT_RADIUS = '0.375rem'
+
+/** Minimum WCAG contrast; colors below it are nudged towards white/black. */
+const MIN_CONTRAST = {
+    highlighted: 7.5,
+    text: 6.5,
+    muted: 4.5,
+    dimmed: 3,
+    accent: 3,
+    border: 1.25,
+} as const
+
+const accentKeys = ['primary', 'secondary', 'success', 'info', 'warning', 'error'] as const
+
+function buildTheme({ radius = DEFAULT_RADIUS, components = {}, ...raw }: ThemeSpec): ThemeDefinition {
+    const { dark, background, surface } = raw
+    const surfaces = [background, surface]
+
+    // Fixed in the palette so previews match.
+    const palette: ThemePalette = { ...raw }
+    for (const key of accentKeys) palette[key] = ensureContrast(raw[key], [background], MIN_CONTRAST.accent)
+
+    const foreground = ensureContrast(raw.foreground, surfaces, MIN_CONTRAST.highlighted)
+    const muted = ensureContrast(raw.muted, surfaces, MIN_CONTRAST.muted)
+    const text = ensureContrast(mix(foreground, muted, 0.15), surfaces, MIN_CONTRAST.text)
+
+    const neutral = dark ? scale(foreground, muted, background) : scale(background, muted, foreground)
+    const neutralVars = Object.fromEntries(SHADES.map(shade => [`--ui-color-neutral-${shade}`, neutral[shade]]))
+
     return {
         dark,
-        colors: {
-            background,
-            surface,
-            'surface-bright': shade(surface, step * 0.1),
-            'surface-light': shade(surface, step * 0.06),
-            'surface-variant': shade(surface, step * 0.16),
-            'on-surface-variant': muted,
-            primary: spec.primary,
-            'on-primary': onColor(spec.primary),
-            'primary-darken-1': shade(spec.primary, -0.18),
-            'on-primary-darken-1': onColor(shade(spec.primary, -0.18)),
-            secondary: spec.secondary,
-            'on-secondary': onColor(spec.secondary),
-            'secondary-darken-1': shade(spec.secondary, -0.18),
-            'on-secondary-darken-1': onColor(shade(spec.secondary, -0.18)),
-            error: spec.error,
-            info: spec.info,
-            success: spec.success,
-            warning: spec.warning,
-            foreground,
-        },
-        variables: {
-            'border-color': foreground,
-            'high-emphasis-opacity': 0.92,
-            'medium-emphasis-opacity': 0.68,
-            'theme-kbd': shade(surface, step * 0.16),
-            'theme-on-kbd': foreground,
-            'theme-code': shade(surface, step * 0.06),
-            'theme-on-code': muted,
+        colors: palette,
+        components,
+        vars: {
+            '--ui-radius': radius,
+
+            ...neutralVars,
+            ...Object.fromEntries(accentKeys.map(key => [`--ui-${key}`, palette[key]])),
+            '--ui-neutral': mix(foreground, muted, 0.2),
+
+            '--ui-text-dimmed': ensureContrast(mix(muted, background, 0.35), [background], MIN_CONTRAST.dimmed),
+            '--ui-text-muted': muted,
+            '--ui-text-toned': mix(foreground, muted, 0.5),
+            '--ui-text': text,
+            '--ui-text-highlighted': foreground,
+            // Readable on solid accents and on bg-inverted.
+            '--ui-text-inverted': background,
+
+            '--ui-bg': background,
+            '--ui-bg-muted': mix(background, surface, 0.6),
+            '--ui-bg-elevated': surface,
+            '--ui-bg-accented': mix(surface, foreground, 0.08),
+            '--ui-bg-inverted': foreground,
+
+            '--ui-border': ensureContrast(mix(surface, foreground, 0.1), [background], MIN_CONTRAST.border),
+            '--ui-border-muted': mix(surface, foreground, 0.06),
+            '--ui-border-accented': mix(surface, foreground, 0.2),
+            '--ui-border-inverted': foreground,
+
+            '--ui-chart-1': palette.primary,
+            '--ui-chart-2': palette.secondary,
+            '--ui-chart-3': palette.success,
+            '--ui-chart-4': palette.warning,
+            '--ui-chart-5': palette.error,
+            '--ui-chart-6': palette.info,
         },
     }
 }
@@ -98,6 +137,7 @@ export const themes = {
         info: '#82AAFF',
         success: '#4CD98A',
         warning: '#FFB454',
+        radius: '0.375rem',
     }),
     light: buildTheme({
         dark: false,
@@ -111,6 +151,7 @@ export const themes = {
         info: '#2196F3',
         success: '#2E7D32',
         warning: '#ED6C02',
+        radius: '0.375rem',
     }),
     oled: buildTheme({
         dark: true,
@@ -124,6 +165,7 @@ export const themes = {
         info: '#82AAFF',
         success: '#4CD98A',
         warning: '#FFB454',
+        radius: '0.375rem',
     }),
     dracula: buildTheme({
         dark: true,
@@ -137,6 +179,8 @@ export const themes = {
         info: '#8BE9FD',
         success: '#50FA7B',
         warning: '#F1FA8C',
+        radius: '0.5rem',
+        components: presets.soft,
     }),
     nord: buildTheme({
         dark: true,
@@ -150,6 +194,8 @@ export const themes = {
         info: '#5E81AC',
         success: '#A3BE8C',
         warning: '#EBCB8B',
+        radius: '0.5rem',
+        components: presets.subtle,
     }),
     solarized: buildTheme({
         dark: true,
@@ -163,6 +209,7 @@ export const themes = {
         info: '#6C71C4',
         success: '#859900',
         warning: '#B58900',
+        radius: '0.25rem',
     }),
     gruvbox: buildTheme({
         dark: true,
@@ -176,6 +223,8 @@ export const themes = {
         info: '#83A598',
         success: '#B8BB26',
         warning: '#FE8019',
+        radius: '0.125rem',
+        components: presets.outlineSoft,
     }),
     monokai: buildTheme({
         dark: true,
@@ -189,6 +238,8 @@ export const themes = {
         info: '#66D9EF',
         success: '#A6E22E',
         warning: '#FD971F',
+        radius: '0.25rem',
+        components: presets.outlineSoft,
     }),
     onedark: buildTheme({
         dark: true,
@@ -202,6 +253,7 @@ export const themes = {
         info: '#56B6C2',
         success: '#98C379',
         warning: '#E5C07B',
+        radius: '0.375rem',
     }),
     tokyonight: buildTheme({
         dark: true,
@@ -215,6 +267,8 @@ export const themes = {
         info: '#7DCFFF',
         success: '#9ECE6A',
         warning: '#E0AF68',
+        radius: '0.5rem',
+        components: presets.soft,
     }),
     catppuccin: buildTheme({
         dark: true,
@@ -228,6 +282,8 @@ export const themes = {
         info: '#89DCEB',
         success: '#A6E3A1',
         warning: '#F9E2AF',
+        radius: '0.75rem',
+        components: presets.soft,
     }),
     nightowl: buildTheme({
         dark: true,
@@ -241,6 +297,8 @@ export const themes = {
         info: '#7FDBCA',
         success: '#ADDB67',
         warning: '#F78C6C',
+        radius: '0.5rem',
+        components: presets.subtle,
     }),
     synthwave: buildTheme({
         dark: true,
@@ -254,6 +312,8 @@ export const themes = {
         info: '#36F9F6',
         success: '#72F1B8',
         warning: '#FEDE5D',
+        radius: '0rem',
+        components: presets.outlineSoft,
     }),
     rosepine: buildTheme({
         dark: true,
@@ -267,6 +327,8 @@ export const themes = {
         info: '#9CCFD8',
         success: '#31748F',
         warning: '#F6C177',
+        radius: '0.75rem',
+        components: presets.soft,
     }),
     ayu: buildTheme({
         dark: true,
@@ -280,6 +342,7 @@ export const themes = {
         info: '#39BAE6',
         success: '#C2D94C',
         warning: '#FF8F40',
+        radius: '0.25rem',
     }),
     github: buildTheme({
         dark: true,
@@ -293,6 +356,7 @@ export const themes = {
         info: '#79C0FF',
         success: '#3FB950',
         warning: '#D29922',
+        radius: '0.375rem',
     }),
     // Accents taken from the official Rubik's cube sticker colors.
     rubiks: buildTheme({
@@ -307,6 +371,8 @@ export const themes = {
         info: '#4A9EFF',
         success: '#00B85C',
         warning: '#FF5800',
+        radius: '0.125rem',
+        components: presets.outlineSoft,
     }),
     everforest: buildTheme({
         dark: true,
@@ -320,6 +386,8 @@ export const themes = {
         info: '#83C092',
         success: '#A7C080',
         warning: '#DBBC7F',
+        radius: '0.625rem',
+        components: presets.soft,
     }),
     kanagawa: buildTheme({
         dark: true,
@@ -333,6 +401,8 @@ export const themes = {
         info: '#7FB4CA',
         success: '#98BB6C',
         warning: '#FF9E3B',
+        radius: '0.25rem',
+        components: presets.subtle,
     }),
     palenight: buildTheme({
         dark: true,
@@ -346,6 +416,8 @@ export const themes = {
         info: '#89DDFF',
         success: '#C3E88D',
         warning: '#FFCB6B',
+        radius: '0.5rem',
+        components: presets.soft,
     }),
     horizon: buildTheme({
         dark: true,
@@ -359,6 +431,8 @@ export const themes = {
         info: '#26BBD9',
         success: '#29D398',
         warning: '#FAB795',
+        radius: '0.5rem',
+        components: presets.outlineSoft,
     }),
     cobalt: buildTheme({
         dark: true,
@@ -372,6 +446,8 @@ export const themes = {
         info: '#80FCFF',
         success: '#3AD900',
         warning: '#FF9D00',
+        radius: '0rem',
+        components: presets.outlineSoft,
     }),
     // https://github.com/daltonmenezes/aura-theme (Main > Dark palette)
     aura: buildTheme({
@@ -386,6 +462,8 @@ export const themes = {
         info: '#82E2FF',
         success: '#61FFCA',
         warning: '#FFCA85',
+        radius: '0.625rem',
+        components: presets.outlineSoft,
     }),
     solarizedLight: buildTheme({
         dark: false,
@@ -399,6 +477,7 @@ export const themes = {
         info: '#6C71C4',
         success: '#859900',
         warning: '#B58900',
+        radius: '0.25rem',
     }),
     catppuccinLatte: buildTheme({
         dark: false,
@@ -412,6 +491,8 @@ export const themes = {
         info: '#04A5E5',
         success: '#40A02B',
         warning: '#DF8E1D',
+        radius: '0.75rem',
+        components: presets.soft,
     }),
     githubLight: buildTheme({
         dark: false,
@@ -425,6 +506,7 @@ export const themes = {
         info: '#218BFF',
         success: '#1A7F37',
         warning: '#9A6700',
+        radius: '0.375rem',
     }),
     poimandres: buildTheme({
         dark: true,
@@ -438,6 +520,8 @@ export const themes = {
         info: '#ADD7FF',
         success: '#5DE4C7',
         warning: '#FFFAC2',
+        radius: '0.5rem',
+        components: presets.subtle,
     }),
     gruvboxLight: buildTheme({
         dark: false,
@@ -451,6 +535,8 @@ export const themes = {
         info: '#076678',
         success: '#79740E',
         warning: '#AF3A03',
+        radius: '0.125rem',
+        components: presets.outlineSoft,
     }),
     rosepineDawn: buildTheme({
         dark: false,
@@ -464,6 +550,8 @@ export const themes = {
         info: '#56949F',
         success: '#286983',
         warning: '#EA9D34',
+        radius: '0.75rem',
+        components: presets.soft,
     }),
     tokyonightDay: buildTheme({
         dark: false,
@@ -477,6 +565,8 @@ export const themes = {
         info: '#007197',
         success: '#587539',
         warning: '#8C6C3E',
+        radius: '0.5rem',
+        components: presets.soft,
     }),
 } satisfies Record<string, ThemeDefinition>
 
@@ -486,41 +576,62 @@ export const defaultThemeName: ThemeName = 'dark'
 
 export interface ThemeOption {
     value: ThemeName
-    /** i18n key for the theme's display name. */
+    /** i18n key. */
     label: string
     icon: string
 }
 
-/** Selectable themes shown in the appearance settings, in display order. */
 export const themeOptions: ThemeOption[] = [
-    { value: 'dark', label: 'themeDark', icon: 'mdi-weather-night' },
-    { value: 'light', label: 'themeLight', icon: 'mdi-white-balance-sunny' },
-    { value: 'oled', label: 'themeOled', icon: 'mdi-brightness-2' },
-    { value: 'rubiks', label: 'themeRubiks', icon: 'mdi-cube' },
-    { value: 'dracula', label: 'themeDracula', icon: 'mdi-bat' },
-    { value: 'nord', label: 'themeNord', icon: 'mdi-snowflake' },
-    { value: 'solarized', label: 'themeSolarized', icon: 'mdi-weather-sunny' },
-    { value: 'solarizedLight', label: 'themeSolarizedLight', icon: 'mdi-brightness-5' },
-    { value: 'gruvbox', label: 'themeGruvbox', icon: 'mdi-pine-tree' },
-    { value: 'gruvboxLight', label: 'themeGruvboxLight', icon: 'mdi-pine-tree-variant' },
-    { value: 'monokai', label: 'themeMonokai', icon: 'mdi-palette-swatch' },
-    { value: 'onedark', label: 'themeOnedark', icon: 'mdi-atom' },
-    { value: 'tokyonight', label: 'themeTokyonight', icon: 'mdi-city' },
-    { value: 'tokyonightDay', label: 'themeTokyonightDay', icon: 'mdi-city-variant' },
-    { value: 'catppuccin', label: 'themeCatppuccin', icon: 'mdi-cat' },
-    { value: 'catppuccinLatte', label: 'themeCatppuccinLatte', icon: 'mdi-coffee' },
-    { value: 'nightowl', label: 'themeNightowl', icon: 'mdi-owl' },
-    { value: 'synthwave', label: 'themeSynthwave', icon: 'mdi-sine-wave' },
-    { value: 'rosepine', label: 'themeRosepine', icon: 'mdi-flower' },
-    { value: 'rosepineDawn', label: 'themeRosepineDawn', icon: 'mdi-flower-tulip' },
-    { value: 'ayu', label: 'themeAyu', icon: 'mdi-moon-waning-crescent' },
-    { value: 'everforest', label: 'themeEverforest', icon: 'mdi-tree' },
-    { value: 'kanagawa', label: 'themeKanagawa', icon: 'mdi-waves' },
-    { value: 'palenight', label: 'themePalenight', icon: 'mdi-weather-night-partly-cloudy' },
-    { value: 'horizon', label: 'themeHorizon', icon: 'mdi-weather-sunset' },
-    { value: 'cobalt', label: 'themeCobalt', icon: 'mdi-lightning-bolt' },
-    { value: 'aura', label: 'themeAura', icon: 'mdi-flare' },
-    { value: 'poimandres', label: 'themePoimandres', icon: 'mdi-hexagon-multiple' },
-    { value: 'github', label: 'themeGithub', icon: 'mdi-github' },
-    { value: 'githubLight', label: 'themeGithubLight', icon: 'mdi-github' },
+    { value: 'dark', label: 'themeDark', icon: 'i-mdi-weather-night' },
+    { value: 'light', label: 'themeLight', icon: 'i-mdi-white-balance-sunny' },
+    { value: 'oled', label: 'themeOled', icon: 'i-mdi-brightness-2' },
+    { value: 'rubiks', label: 'themeRubiks', icon: 'i-mdi-cube' },
+    { value: 'dracula', label: 'themeDracula', icon: 'i-mdi-bat' },
+    { value: 'nord', label: 'themeNord', icon: 'i-mdi-snowflake' },
+    { value: 'solarized', label: 'themeSolarized', icon: 'i-mdi-weather-sunny' },
+    { value: 'solarizedLight', label: 'themeSolarizedLight', icon: 'i-mdi-brightness-5' },
+    { value: 'gruvbox', label: 'themeGruvbox', icon: 'i-mdi-pine-tree' },
+    { value: 'gruvboxLight', label: 'themeGruvboxLight', icon: 'i-mdi-pine-tree-variant' },
+    { value: 'monokai', label: 'themeMonokai', icon: 'i-mdi-palette-swatch' },
+    { value: 'onedark', label: 'themeOnedark', icon: 'i-mdi-atom' },
+    { value: 'tokyonight', label: 'themeTokyonight', icon: 'i-mdi-city' },
+    { value: 'tokyonightDay', label: 'themeTokyonightDay', icon: 'i-mdi-city-variant' },
+    { value: 'catppuccin', label: 'themeCatppuccin', icon: 'i-mdi-cat' },
+    { value: 'catppuccinLatte', label: 'themeCatppuccinLatte', icon: 'i-mdi-coffee' },
+    { value: 'nightowl', label: 'themeNightowl', icon: 'i-mdi-owl' },
+    { value: 'synthwave', label: 'themeSynthwave', icon: 'i-mdi-sine-wave' },
+    { value: 'rosepine', label: 'themeRosepine', icon: 'i-mdi-flower' },
+    { value: 'rosepineDawn', label: 'themeRosepineDawn', icon: 'i-mdi-flower-tulip' },
+    { value: 'ayu', label: 'themeAyu', icon: 'i-mdi-moon-waning-crescent' },
+    { value: 'everforest', label: 'themeEverforest', icon: 'i-mdi-tree' },
+    { value: 'kanagawa', label: 'themeKanagawa', icon: 'i-mdi-waves' },
+    { value: 'palenight', label: 'themePalenight', icon: 'i-mdi-weather-night-partly-cloudy' },
+    { value: 'horizon', label: 'themeHorizon', icon: 'i-mdi-weather-sunset' },
+    { value: 'cobalt', label: 'themeCobalt', icon: 'i-mdi-lightning-bolt' },
+    { value: 'aura', label: 'themeAura', icon: 'i-mdi-flare' },
+    { value: 'poimandres', label: 'themePoimandres', icon: 'i-mdi-hexagon-multiple' },
+    { value: 'github', label: 'themeGithub', icon: 'i-mdi-github' },
+    { value: 'githubLight', label: 'themeGithubLight', icon: 'i-mdi-github' },
 ]
+
+export function isThemeName(name: unknown): name is ThemeName {
+    return typeof name === 'string' && Object.hasOwn(themes, name)
+}
+
+export const THEME_STORAGE_KEY = 'cube-trainer-theme'
+
+/** Unlayered to beat Nuxt UI's `@layer theme`; the default theme also targets `:root`. */
+export function themesCss(): string {
+    return Object.entries(themes)
+        .map(([name, theme]) => {
+            const selector = name === defaultThemeName ? `:root,html[data-theme="${name}"]` : `html[data-theme="${name}"]`
+            const vars = Object.entries(theme.vars).map(([k, v]) => `${k}:${v}`).join(';')
+            return `${selector}{color-scheme:${theme.dark ? 'dark' : 'light'};${vars}}`
+        })
+        .join('\n')
+}
+
+export function themeInitScript(): string {
+    const names = JSON.stringify(Object.keys(themes))
+    return `try{var t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});if(${names}.indexOf(t)>-1)document.documentElement.setAttribute('data-theme',t)}catch(e){}`
+}

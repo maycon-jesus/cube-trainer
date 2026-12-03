@@ -1,74 +1,57 @@
 <template>
-  <v-dialog v-model="model" max-width="760" scrollable>
-    <CustomCard :title="isEdit ? t('training.playlists.edit') : t('training.playlists.create')"
-      :icon="isEdit ? 'mdi-playlist-edit' : 'mdi-playlist-plus'" icon-color="primary">
-      <v-row dense class="pt-2">
-        <v-col cols="12" sm="7">
-          <v-text-field v-model="name" :label="t('training.playlists.nameLabel')" variant="outlined" autofocus
-            hide-details />
-        </v-col>
-        <v-col cols="12" sm="5">
-          <v-select :model-value="puzzleId" @update:model-value="onPuzzleIdChange" :items="puzzleItems"
-            item-title="title" item-value="value" :label="t('training.playlists.puzzleLabel')" variant="outlined"
-            hide-details :disabled="puzzleItems.length <= 1" />
-        </v-col>
-      </v-row>
+  <UModal v-model:open="model" :title="isEdit ? t('training.playlists.edit') : t('training.playlists.create')"
+    :ui="{ content: 'sm:max-w-3xl', footer: 'justify-end' }" scrollable>
+    <template #body>
+      <div class="flex flex-col gap-4">
+        <div class="grid gap-4 sm:grid-cols-12">
+          <UFormField :label="t('training.playlists.nameLabel')" class="sm:col-span-7">
+            <UInput v-model="name" autofocus class="w-full" />
+          </UFormField>
+          <UFormField :label="t('training.playlists.puzzleLabel')" class="sm:col-span-5">
+            <USelect :model-value="puzzleId" :items="puzzleItems" :disabled="puzzleItems.length <= 1" class="w-full"
+              @update:model-value="onPuzzleIdChange" />
+          </UFormField>
+        </div>
 
-      <template v-if="trainingSets?.length">
-        <v-row dense align="center" class="mt-4 mb-2">
-          <v-col cols="auto">
-            <span class="text-body-medium font-weight-medium">{{ t('training.playlists.selectAlgorithms') }}</span>
-          </v-col>
-          <v-spacer />
-          <v-col cols="auto">
-            <span class="text-body-medium text-medium-emphasis">
-              {{ t('training.playlists.selectedCount', selectedCount) }}
-            </span>
-          </v-col>
-        </v-row>
+        <template v-if="trainingSets?.length">
+          <div class="flex items-center justify-between text-sm">
+            <span class="font-medium">{{ t('training.playlists.selectAlgorithms') }}</span>
+            <span class="text-muted">{{ t('training.playlists.selectedCount', selectedCount) }}</span>
+          </div>
 
-        <v-expansion-panels multiple>
-          <v-expansion-panel v-for="set in trainingSets" :key="set.id">
-            <v-expansion-panel-title>
-              <div class="d-flex align-center ga-2 flex-fill">
-                <v-checkbox-btn :model-value="setAllSelected(set)" :indeterminate="setPartiallySelected(set)"
-                  density="compact" hide-details @click.stop="toggleSet(set)" />
-                <span class="font-weight-medium">{{ set.name }}</span>
-                <v-spacer />
-                <span class="text-body-small text-medium-emphasis me-2">
-                  {{ countInSet(set) }}/{{ set.algorithmCount }}
-                </span>
+          <UAccordion type="multiple" :items="accordionItems">
+            <template #default="{ item }">
+              <div class="flex flex-1 items-center gap-2">
+                <UCheckbox :model-value="checkboxState(item.set)" @click.stop @update:model-value="toggleSet(item.set)" />
+                <span class="font-medium">{{ item.set.name }}</span>
+                <span class="ms-auto me-2 text-xs text-muted">{{ countInSet(item.set) }}/{{ item.set.algorithmCount }}</span>
               </div>
-            </v-expansion-panel-title>
-            <v-expansion-panel-text>
-              <v-row dense>
-                <v-col v-for="alg in getSetAlgorithms(set)" :key="alg.id" cols="4" sm="3" md="2">
-                  <button type="button" class="playlist-alg d-flex flex-column align-center ga-1 pa-2 rounded"
-                    :class="{ 'playlist-alg--selected': isSelected(set.id, alg.id) }"
-                    @click="toggleAlgorithm(set.id, alg.id)">
-                    <nuxt-img :src="alg.imageUrl" :alt="alg.name" width="64" height="64" class="rounded" />
-                    <span class="playlist-alg__name text-body-small text-center">{{ alg.name }}</span>
-                    <v-icon v-if="isSelected(set.id, alg.id)" icon="mdi-check-circle" color="primary" size="18"
-                      class="playlist-alg__check" />
-                  </button>
-                </v-col>
-              </v-row>
-            </v-expansion-panel-text>
-          </v-expansion-panel>
-        </v-expansion-panels>
-      </template>
+            </template>
+            <template #content="{ item }">
+              <div class="grid grid-cols-3 gap-2 pb-3 sm:grid-cols-4 md:grid-cols-6">
+                <button v-for="alg in getSetAlgorithms(item.set)" :key="alg.id" type="button"
+                  class="relative flex w-full cursor-pointer flex-col items-center gap-1 rounded-md p-2 ring transition"
+                  :class="isSelected(item.set.id, alg.id) ? 'bg-primary/10 ring-primary' : 'bg-elevated/30 ring-default hover:ring-primary/50'"
+                  @click="toggleAlgorithm(item.set.id, alg.id)">
+                  <NuxtImg :src="alg.imageUrl" :alt="alg.name" width="64" height="64" class="rounded" />
+                  <span class="text-center text-xs leading-tight break-words">{{ alg.name }}</span>
+                  <UIcon v-if="isSelected(item.set.id, alg.id)" name="i-mdi-check-circle"
+                    class="absolute top-1 right-1 size-4.5 text-primary" />
+                </button>
+              </div>
+            </template>
+          </UAccordion>
+        </template>
+      </div>
+    </template>
 
-      <template #actions>
-        <v-spacer />
-        <v-btn :disabled="saving" @click="model = false">
-          {{ t('training.playlists.cancel') }}
-        </v-btn>
-        <v-btn color="primary" variant="flat" :loading="saving" :disabled="!canSave" @click="save">
-          {{ isEdit ? t('training.playlists.saveChanges') : t('training.playlists.save') }}
-        </v-btn>
-      </template>
-    </CustomCard>
-  </v-dialog>
+    <template #footer>
+      <UButton :label="t('training.playlists.cancel')" color="neutral" variant="ghost" :disabled="saving"
+        @click="model = false" />
+      <UButton :label="isEdit ? t('training.playlists.saveChanges') : t('training.playlists.save')" :loading="saving"
+        :disabled="!canSave" @click="save" />
+    </template>
+  </UModal>
 </template>
 
 <script setup lang="ts">
@@ -89,7 +72,7 @@ const { data: puzzles } = await useApiGetPuzzles().useAsyncData()
 const puzzleItems = computed(() => {
   return puzzles.value?.filter(p => p.hasTrainingSets).map(p => {
     return {
-      title: p.name,
+      label: p.name,
       value: p.id
     }
   }) ?? []
@@ -146,6 +129,13 @@ function setPartiallySelected(set: TrainingSet) {
   const count = countInSet(set)
   return count > 0 && count < set.algorithmCount
 }
+
+function checkboxState(set: TrainingSet): boolean | 'indeterminate' {
+  if (setAllSelected(set)) return true
+  return setPartiallySelected(set) ? 'indeterminate' : false
+}
+
+const accordionItems = computed(() => (trainingSets.value ?? []).map((set) => ({ value: set.id, set })))
 
 function toggleAlgorithm(setId: string, algorithmId: string) {
   const next = new Set(selectedKeys.value)
@@ -213,34 +203,3 @@ watch(model, (open) => {
   if (open) hydrate()
 })
 </script>
-
-<style scoped lang="scss">
-.playlist-alg {
-  position: relative;
-  width: 100%;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.12);
-  background: rgba(var(--v-theme-on-surface), 0.02);
-  cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
-
-  &:hover {
-    border-color: rgba(var(--v-theme-primary), 0.5);
-  }
-}
-
-.playlist-alg--selected {
-  border-color: rgb(var(--v-theme-primary));
-  background: rgba(var(--v-theme-primary), 0.08);
-}
-
-.playlist-alg__name {
-  line-height: 1.1;
-  word-break: break-word;
-}
-
-.playlist-alg__check {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-}
-</style>

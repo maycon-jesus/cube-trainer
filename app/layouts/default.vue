@@ -1,28 +1,48 @@
 <script setup lang="ts">
-import logo from '~/assets/logo-color.svg';
-import { useConfigStore } from '~/stores/db/config';
+import type { NavigationMenuItem } from '@nuxt/ui'
+import logo from '~/assets/logo-color.svg'
+import { useConfigStore } from '~/stores/db/config'
 
-const theme = useTheme()
 const configStore = useConfigStore()
-const { t } = useI18n()
+const appTheme = useAppTheme()
+const { t } = useI18n({ useScope: 'global' })
+// Navigation labels live in this layout's own <i18n> block.
+const { t: tNav } = useI18n({ useScope: 'local' })
 const localePath = useLocalePath()
-
-const layoutState = useLayoutStateStore()
+const { public: { buyMeCoffeeUrl } } = useRuntimeConfig()
+const posthog = usePostHog()
 
 onMounted(() => {
   useMigrationStore().load()
     .then(() => {
-      if (configStore.theme) {
-        theme.change(configStore.theme, true)
-      }
+      if (configStore.theme) appTheme.apply(configStore.theme)
     })
     .catch(err => {
       console.error(err)
     })
 })
 
-const wakeLock = ref<WakeLockSentinel | null>(null);
-const wakeLockSupported = ref(false);
+const navItems = computed<NavigationMenuItem[]>(() => [
+  { label: tNav('nav.play'), icon: 'i-mdi-timer-outline', to: localePath({ name: 'index' }) },
+  { label: tNav('nav.training-algorithms'), icon: 'i-mdi-school', to: localePath({ name: 'training' }) },
+  { label: tNav('nav.patterns'), icon: 'i-mdi-view-grid', to: localePath({ name: 'patterns' }) },
+  { label: tNav('nav.sessions'), icon: 'i-mdi-folder-multiple', to: localePath({ name: 'sessions' }) },
+  { label: tNav('nav.history'), icon: 'i-mdi-history', to: localePath({ name: 'history' }) },
+  { label: tNav('nav.stats'), icon: 'i-mdi-chart-bar', to: localePath({ name: 'stats' }) },
+  { label: tNav('nav.settings'), icon: 'i-mdi-cog', to: localePath({ name: 'settings' }) },
+])
+
+const footerItems = computed<NavigationMenuItem[]>(() => [{
+  label: tNav('nav.donate'),
+  icon: 'i-mdi-hand-heart',
+  to: buyMeCoffeeUrl,
+  target: '_blank',
+  onSelect: () => posthog?.capture('donate_clicked', { location: 'nav_drawer' }),
+}])
+
+// --- Screen wake lock -------------------------------------------------------
+const wakeLock = ref<WakeLockSentinel | null>(null)
+const wakeLockSupported = ref(false)
 const wakeLockActive = computed(() => wakeLock.value !== null)
 
 const wakeLockTooltip = computed(() => {
@@ -33,22 +53,21 @@ const wakeLockTooltip = computed(() => {
 async function requestWakeLock() {
   if (!wakeLockSupported.value || wakeLock.value !== null) return
   try {
-    const sentinel = await navigator.wakeLock.request('screen');
+    const sentinel = await navigator.wakeLock.request('screen')
     // The browser releases the lock on its own when the tab is hidden.
     sentinel.addEventListener('release', () => {
       if (wakeLock.value === sentinel) wakeLock.value = null
     })
-    wakeLock.value = sentinel;
+    wakeLock.value = sentinel
   } catch (err: unknown) {
     console.error(err)
   }
 }
 
-// Releasing a wake lock
 async function releaseWakeLock() {
   if (wakeLock.value !== null) {
-    await wakeLock.value.release();
-    wakeLock.value = null;
+    await wakeLock.value.release()
+    wakeLock.value = null
   }
 }
 
@@ -68,43 +87,50 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <v-app>
+  <UDashboardGroup unit="rem">
     <AppLoading />
-    <v-app-bar flat density="comfortable" color="surface">
-      <template #prepend>
-        <v-app-bar-nav-icon @click="layoutState.drawerOpen = !layoutState.drawerOpen" />
+
+    <UDashboardSidebar collapsible :ui="{ footer: 'border-t border-default' }">
+      <template #header="{ collapsed }">
+        <NuxtLink :to="localePath('/')" class="flex items-center gap-2 font-bold text-highlighted">
+          <img :src="logo" alt="logo" width="28" height="28" class="size-7 shrink-0">
+          <span v-if="!collapsed" class="truncate">{{ t('app.title') }}</span>
+        </NuxtLink>
       </template>
-      <v-app-bar-title>
-        <div>
-          <NuxtLink :to="localePath('/')"
-            class="font-weight-bold d-flex align-center flex-nowrap text-no-wrap flex-row no-decoration">
-            <v-img :src="logo" alt="logo" width="28" height="28" class="mr-2 flex-grow-0" /><span>{{ t('app.title')
-              }}</span>
-          </NuxtLink>
+
+      <template #default="{ collapsed }">
+        <UNavigationMenu :items="navItems" :collapsed="collapsed" orientation="vertical" tooltip />
+      </template>
+
+      <template #footer="{ collapsed }">
+        <UNavigationMenu :items="footerItems" :collapsed="collapsed" orientation="vertical" tooltip class="w-full" />
+      </template>
+    </UDashboardSidebar>
+
+    <UDashboardPanel id="main">
+      <template #header>
+        <UDashboardNavbar>
+          <template #leading>
+            <UDashboardSidebarCollapse />
+          </template>
+
+          <template #right>
+            <UTooltip :text="wakeLockTooltip">
+              <UIcon :name="wakeLockActive ? 'i-mdi-lightbulb-on' : 'i-mdi-lightbulb-off-outline'" class="size-6"
+                :class="wakeLockActive ? 'text-primary' : 'text-dimmed'" />
+            </UTooltip>
+          </template>
+        </UDashboardNavbar>
+      </template>
+
+      <template #body>
+        <div class="flex-1">
+          <slot />
         </div>
-      </v-app-bar-title>
-      <template #append>
-        <span class="d-inline-flex align-center mr-2">
-          <v-icon :icon="wakeLockActive ? 'mdi-lightbulb-on' : 'mdi-lightbulb-off-outline'"
-            :color="wakeLockActive ? 'primary' : undefined" :class="{ 'text-medium-emphasis': !wakeLockActive }" />
-          <v-tooltip activator="parent" location="bottom">{{ wakeLockTooltip }}</v-tooltip>
-        </span>
+        <LayoutsFooter />
       </template>
-    </v-app-bar>
-
-    <LayoutsNavDrawer />
-
-    <v-main :style="{ minHeight: '100vh' }">
-      <slot />
-    </v-main>
-
-    <LayoutsFooter />
-  </v-app>
+    </UDashboardPanel>
+  </UDashboardGroup>
 </template>
 
-<style lang="scss" scoped>
-.no-decoration {
-  text-decoration: none;
-  color: inherit;
-}
-</style>
+<i18n src="./default.i18n.json"></i18n>

@@ -2,9 +2,6 @@
   "app": {
     "title": "Cube Trainer"
   },
-  "actions": {
-    "newScramble": "Nueva mezcla"
-  },
   "common": {
     "underConstruction": "En construcción",
     "wakeLock": {
@@ -136,7 +133,6 @@
     "hint": "Mantén {key} y suelta para empezar · pulsa para detener",
     "hintKey": "espacio",
     "scramble": {
-      "title": "Mezcla",
       "preview": "Vista previa"
     },
     "stats": {

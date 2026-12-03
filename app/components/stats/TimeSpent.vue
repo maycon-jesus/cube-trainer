@@ -1,46 +1,26 @@
 <template>
   <StatsSection :title="t('stats.timeSpent.title')" glow>
     <template #actions>
-      <v-btn-toggle
-        v-model="range"
-        mandatory
-        density="compact"
-        variant="outlined"
-        divided
-        class="spent-toggle"
-      >
-        <v-btn value="today" size="small">{{ t('stats.timeSpent.ranges.today') }}</v-btn>
-        <v-btn value="week" size="small">{{ t('stats.timeSpent.ranges.week') }}</v-btn>
-        <v-btn value="month" size="small">{{ t('stats.timeSpent.ranges.month') }}</v-btn>
-        <v-btn value="year" size="small">{{ t('stats.timeSpent.ranges.year') }}</v-btn>
-      </v-btn-toggle>
+      <UTabs v-model="range" :items="ranges" :content="false" size="xs" />
     </template>
 
-    <v-row density="comfortable" align="center">
-      <v-col cols="12" md="4">
-        <div class="spent-hero">
-          <div class="spent-hero__value">{{ formatDuration(stat.ms) }}</div>
-          <div class="spent-hero__label text-medium-emphasis">
-            {{ t(`stats.timeSpent.subtitle.${stat.range}`) }}
-          </div>
-          <div v-if="delta" class="spent-hero__delta" :class="`spent-hero__delta--${delta.tone}`">
-            <v-icon size="14" :icon="delta.icon" />
-            <span>{{ delta.text }}</span>
-          </div>
+    <div class="grid items-center gap-4 md:grid-cols-3">
+      <div class="rounded-lg border-t-2 border-primary bg-elevated/50 p-4">
+        <div class="text-4xl font-bold text-primary tabular-nums">{{ formatDuration(stat.ms) }}</div>
+        <div class="mt-1 text-xs font-semibold tracking-widest text-muted uppercase">
+          {{ t(`stats.timeSpent.subtitle.${stat.range}`) }}
         </div>
-      </v-col>
+        <UBadge v-if="delta" :label="delta.text" :icon="delta.icon" :color="delta.color" variant="subtle"
+          class="mt-2.5 tabular-nums" />
+      </div>
 
-      <v-col cols="12" md="8">
-        <v-row density="comfortable">
-          <v-col v-for="item in items" :key="item.label" cols="6" sm="3">
-            <div class="spent-cell">
-              <div class="spent-cell__value">{{ item.value }}</div>
-              <div class="spent-cell__label text-medium-emphasis">{{ item.label }}</div>
-            </div>
-          </v-col>
-        </v-row>
-      </v-col>
-    </v-row>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 md:col-span-2">
+        <div v-for="item in items" :key="item.label" class="rounded-lg bg-elevated/50 px-3 py-3.5 text-center">
+          <div class="text-xl font-bold tabular-nums">{{ item.value }}</div>
+          <div class="mt-1 text-[0.68rem] font-semibold tracking-wider text-muted uppercase">{{ item.label }}</div>
+        </div>
+      </div>
+    </div>
   </StatsSection>
 </template>
 
@@ -55,6 +35,13 @@ const props = defineProps<{
 const { t, n } = useI18n()
 
 const range = ref<TimeRange>('today')
+
+const ranges = computed(() => [
+  { label: t('stats.timeSpent.ranges.today'), value: 'today' },
+  { label: t('stats.timeSpent.ranges.week'), value: 'week' },
+  { label: t('stats.timeSpent.ranges.month'), value: 'month' },
+  { label: t('stats.timeSpent.ranges.year'), value: 'year' },
+])
 
 const stat = computed(() => timeSpent(props.solves, range.value))
 
@@ -82,71 +69,8 @@ const delta = computed(() => {
   const text = t('stats.timeSpent.delta', {
     value: n(Math.abs(share), { style: 'percent', maximumFractionDigits: 0 }),
   })
-  if (share > 0) return { tone: 'up', icon: 'mdi-trending-up', text: `+${text}` }
-  if (share < 0) return { tone: 'down', icon: 'mdi-trending-down', text: `-${text}` }
-  return { tone: 'flat', icon: 'mdi-trending-neutral', text }
+  if (share > 0) return { color: 'success' as const, icon: 'i-mdi-trending-up', text: `+${text}` }
+  if (share < 0) return { color: 'warning' as const, icon: 'i-mdi-trending-down', text: `-${text}` }
+  return { color: 'neutral' as const, icon: 'i-mdi-trending-neutral', text }
 })
 </script>
-
-<style scoped>
-.spent-toggle {
-  border-radius: 10px;
-}
-.spent-hero {
-  border-radius: 12px;
-  background: rgba(var(--v-theme-on-surface), 0.03);
-  border-top: 2px solid rgb(var(--v-theme-primary));
-  padding: 16px;
-}
-.spent-hero__value {
-  font-size: 2.2rem;
-  font-weight: 700;
-  line-height: 1.1;
-  color: rgb(var(--v-theme-primary));
-  font-variant-numeric: tabular-nums;
-}
-.spent-hero__label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-top: 4px;
-}
-.spent-hero__delta {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 10px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.spent-hero__delta--up {
-  color: #22a06b;
-}
-.spent-hero__delta--down {
-  color: #e8a517;
-}
-.spent-hero__delta--flat {
-  color: rgba(var(--v-theme-on-surface), 0.6);
-}
-.spent-cell {
-  border-radius: 12px;
-  background: rgba(var(--v-theme-on-surface), 0.03);
-  padding: 14px 12px;
-  text-align: center;
-}
-.spent-cell__value {
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-.spent-cell__label {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-top: 4px;
-}
-</style>

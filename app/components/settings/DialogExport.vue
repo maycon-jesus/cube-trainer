@@ -1,41 +1,33 @@
 <template>
-    <v-dialog v-model="model" :max-width="440" :persistent="isExporting">
-        <CustomCard :title="t('title')" :subtitle="t('subtitle')" icon="mdi-database-export-outline">
-            <template #default>
-                <AnimationExpand :model-value="isNaming">
-                    <v-text-field
-                        v-model="filename"
-                        class="mt-1"
-                        :label="t('filename.label')"
-                        suffix=".txt"
-                        :rules="[(v: string) => !!v.trim() || t('filename.required')]"
-                    />
-                </AnimationExpand>
+    <UModal v-model:open="model" :title="t('title')" :description="t('subtitle')" :dismissible="!isExporting"
+        :close="!isExporting" :ui="{ footer: 'justify-end' }">
+        <template #body>
+            <UFormField v-if="isNaming" :label="t('filename.label')" :error="!filename.trim() && t('filename.required')">
+                <UInput v-model="filename" class="w-full" :ui="{ trailing: 'pointer-events-none' }">
+                    <template #trailing>
+                        <span class="text-xs text-muted">.txt</span>
+                    </template>
+                </UInput>
+            </UFormField>
 
-                <AnimationExpand :model-value="isExporting">
-                    <div class="text-center">
-                        <v-progress-circular indeterminate class="d-block mx-auto"/>
-                        <div class="text-caption text-medium-emphasis mt-2">
-                            {{ t('progress', { count: exportedCount, total: totalCount }) }}
-                        </div>
-                    </div>
-                </AnimationExpand>
+            <div v-else-if="isExporting" class="flex flex-col gap-2 text-center">
+                <UProgress :model-value="totalCount ? exportedCount : null" :max="totalCount || undefined" />
+                <span class="text-xs text-muted">{{ t('progress', { count: exportedCount, total: totalCount }) }}</span>
+            </div>
 
-                <AnimationExpand :model-value="isFinished">
-                    <v-alert type="success">{{ t('success', { count: exportedCount }) }}</v-alert>
-                </AnimationExpand>
+            <UAlert v-else-if="isFinished" color="success" variant="subtle" icon="i-mdi-check-circle-outline"
+                :title="t('success', { count: exportedCount })" />
 
-                <AnimationExpand :model-value="isError">
-                    <v-alert type="error">{{ t('error') }}</v-alert>
-                </AnimationExpand>
-            </template>
+            <UAlert v-else-if="isError" color="error" variant="subtle" icon="i-mdi-alert-outline" :title="t('error')" />
+        </template>
 
-            <template #actions>
-                <v-btn color="btn" :disabled="isExporting" @click="model = false">{{ isFinished || isError ? t('close') : t('cancel') }}</v-btn>
-                <v-btn v-if="!isFinished" :loading="isExporting" :disabled="!filename.trim()" @click="nextStep">{{ isError ? t('retry') : t('action') }}</v-btn>
-            </template>
-        </CustomCard>
-    </v-dialog>
+        <template #footer>
+            <UButton :label="isFinished || isError ? t('close') : t('cancel')" color="neutral" variant="ghost"
+                :disabled="isExporting" @click="model = false" />
+            <UButton v-if="!isFinished" :label="isError ? t('retry') : t('action')" icon="i-mdi-database-export-outline"
+                :loading="isExporting" :disabled="!filename.trim()" @click="nextStep" />
+        </template>
+    </UModal>
 </template>
 
 <script setup lang="ts">

@@ -5,14 +5,12 @@ usePageSeo('settings')
 </script>
 
 <template>
-    <ExpressiveUiPage>
-        <ExpressiveUiHero :title="t('title')" :subtitle="t('subtitle')" icon="mdi-cog-outline" shape="cookie9" />
+    <div class="mx-auto flex w-full max-w-4xl flex-col gap-10">
+        <UPageHeader :title="t('title')" :description="t('subtitle')" class="py-0 border-none" />
 
-        <div class="d-flex flex-column ga-10">
-            <SettingsAppearanceSection />
-            <SettingsDataSection />
-        </div>
-    </ExpressiveUiPage>
+        <SettingsAppearanceSection />
+        <SettingsDataSection />
+    </div>
 </template>
 
 <i18n src="./index.i18n.json"></i18n>

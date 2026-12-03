@@ -1,26 +1,28 @@
 <template>
-    <ExpressiveUiPage>
-        <ExpressiveUiHero :title="t('title')" :subtitle="t('subtitle')" shape="cookie12" :size="104"
-            :icon="p2p.connected.value ? 'mdi-access-point' : 'mdi-sync'" :spin="syncing" :morph="syncing"
-            back="/settings" :back-label="t('back')" />
+    <div class="mx-auto flex w-full max-w-4xl flex-col gap-6">
+        <UPageHeader :title="t('title')" :description="t('subtitle')" class="py-0 border-none">
+            <template #headline>
+                <UButton :label="t('back')" icon="i-mdi-arrow-left" color="neutral" variant="link" class="px-0"
+                    :to="localePath('/settings')" />
+            </template>
+        </UPageHeader>
 
-        <Transition name="m3-pop">
-            <LazySettingsDataSyncRoomErrorAlert v-if="p2p.error.value" class="mb-3" :error="p2p.error.value"
-                @close="p2p.error.value = undefined" />
-        </Transition>
+        <LazySettingsDataSyncRoomErrorAlert v-if="p2p.error.value" :error="p2p.error.value"
+            @close="p2p.error.value = undefined" />
 
-        <Transition name="m3-swap" mode="out-in">
-            <!-- Not connected: start a room or join one -->
-            <SettingsDataSyncConnectJoin v-if="!p2p.connected.value" key="connect" @create="run(() => p2p.createRoom())"
+        <Transition mode="out-in" enter-active-class="transition duration-300" leave-active-class="transition duration-150"
+            enter-from-class="translate-y-4 opacity-0" leave-to-class="opacity-0">
+            <!-- Disconnected: start a room or join one -->
+            <SettingsDataSyncConnectJoin v-if="p2p.status.value === 'disconnected'" key="connect" @create="run(() => p2p.createRoom())"
                 @join="run(() => p2p.joinRoom($event))" />
 
-            <!-- Connected: room info and devices -->
-            <LazySettingsDataSyncRoomCard v-else key="room" :is-host="p2p.isHost.value" :code="p2p.roomId.value"
+            <!-- Connecting or connected: room info and devices -->
+            <LazySettingsDataSyncRoomCard v-else key="room" :status="p2p.status.value" :is-host="p2p.isHost.value" :code="p2p.roomId.value"
                 :peers="peerList" :syncing="syncing" :progress="visibleProgress" :phase="phase"
                 :dropped-devices="droppedDevices"
                 @leave="p2p.disconnect()" @sync="startSync" />
         </Transition>
-    </ExpressiveUiPage>
+    </div>
 </template>
 
 <script lang="ts" setup>
@@ -30,6 +32,7 @@ import { DATABASE_NAMES, isDatabaseName, type DatabaseName } from '~/stores/migr
 import type { JournalExportEntry } from '~~/lib/db/indexedDatabase';
 
 const { t } = useI18n()
+const localePath = useLocalePath()
 
 const p2p = new P2P()
 const syncing = ref(false)
@@ -246,13 +249,13 @@ const droppedDevices = computed(() => {
     return ids.size
 })
 
-watch(() => p2p.connected.value, (connected) => {
-    if (!connected) resetState()
+watch(() => p2p.status.value, (status) => {
+    if (status === 'disconnected') resetState()
 })
 
 // Mid-sync only: marks peers that left so the sync goes on without them
 watch(() => Object.keys(p2p.peers.value), (now, before = []) => {
-    if (!p2p.connected.value || phase.value === null) return
+    if (p2p.status.value !== 'connected' || phase.value === null) return
     const left = new Set(before.filter(id => !now.includes(id)))
     if (!left.size) return
 

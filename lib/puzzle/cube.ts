@@ -25,7 +25,6 @@ export const ColorHex: Record<CubeColor, string> = {
 }
 
 export abstract class CubeEngine {
-  abstract generateScramble(movesCount: number): string
   abstract applyMove(move: string): void
   abstract applyMoves(moves: string[]): void
   abstract renderSvg?(): string
