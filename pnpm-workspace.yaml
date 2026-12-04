@@ -7,23 +7,17 @@ allowBuilds:
   unrs-resolver: true
   vue-demi: false
 overrides:
-  '@nuxt/nitro-server@>=4.6.0 <4.6.4': ^4.6.4
-  '@nuxt/schema@>=3.5.0 <4.6.4': ^4.6.4
-  '@nuxt/vite-server@>=4.6.0 <4.6.4': ^4.6.4
-  cross-spawn@>=7.0.0 <7.1.0: ^7.1.0
-  dompurify@<3.5.0: ^3.5.0
-  fast-xml-parser@<=5.11.2: ^5.12.0
-  fast-xml-parser@<=5.12.0: ^5.12.1
-  glob@>=13.0.5 <=14.0.5: ^14.0.6
-  glob@>=9.0.0 <=14.0.1: ^14.0.2
   minimatch@>=7.0.0 <11.0.1: ^11.0.1
   minimatch@>=7.4.0 <=11.0.7: ^11.0.8
-  node-forge@<=1.4.2: ^1.4.3
-  node-forge@<=1.4.3: ^1.4.4
-  nuxt@>=4.0.0 <4.6.4: ^4.6.4
-  tar@>=7.5.22 <8.0.0: ^8.0.0
-  terser@>=5.0.0 <5.51.3: ^5.51.3
-  ws@>=8.0.0 <8.23.0: ^8.23.0
+  tar@<8.0.2: ^8.0.2
+permissions:
+  '@nuxtjs/sitemap':
+    skills: true
+  '@tanstack/charts':
+    skills: [build-chart-interactions, compose-marks-and-views, configure-scales-guides-color, coordinate-charts-with-tanstack, debug-and-verify-charts, design-a-chart, design-responsive-charts, extend-tanstack-charts, migrate-to-tanstack-charts, prepare-chart-data, ship-accessible-charts, update-and-animate-charts]
+skills:
+  dirs:
+    - .claude/skills
 supportedArchitectures:
   os:
     - current
