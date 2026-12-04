@@ -125,6 +125,13 @@ export const useMigrationStore = defineStore('migration', () => {
         return databases[name]!.importJournalEach(rows)
     }
 
+    /** Drops duplicate journal entries in every database (see `IndexedDatabase.compactJournal`). */
+    async function compactJournals(): Promise<number> {
+        let removed = 0
+        for (const name of DATABASE_NAMES) removed += await databases[name]!.compactJournal()
+        return removed
+    }
+
     // ---- File export ----
 
     // Writes the export line by line: header with format version and row total, then a
@@ -284,7 +291,7 @@ export const useMigrationStore = defineStore('migration', () => {
 
     return {
         load, reset, resetAndLoad,
-        countJournal, exportJournalEach, importJournal,
+        countJournal, exportJournalEach, importJournal, compactJournals,
         exportAll, importAll,
     }
 })

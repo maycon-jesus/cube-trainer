@@ -359,10 +359,54 @@ export class IndexedDatabase<StoredItem extends StoredItemPreset<object>, KeyTyp
             this.waitDbRequest(t.objectStore(JOURNAL_STORE).getAll(range, limit)))
     }
 
-    public async clearJournal(upToId?: string): Promise<void> {
-        await this.runTransaction([JOURNAL_STORE], 'readwrite', (t) => {
-            const store = t.objectStore(JOURNAL_STORE)
-            return this.waitDbRequest(upToId ? store.delete(IDBKeyRange.upperBound(upToId)) : store.clear())
+    /** True when the journal holds a `delete` for `targetId` (its tombstone). */
+    private async hasDeleteEntry(byTarget: IDBIndex, targetId: KeyType): Promise<boolean> {
+        let found = false
+        await this.iterateDbRequest<TypedCursor<JournalEntry<KeyType>>>(
+            byTarget.openCursor(IDBKeyRange.only(targetId)),
+            (cursor) => {
+                if (cursor.value.type === 'delete') {
+                    found = true
+                    return true
+                }
+                cursor.continue()
+                return false
+            },
+        )
+        return found
+    }
+
+    public async compactJournal(): Promise<number> {
+        const compactedTypes: ReadonlySet<JournalEntryType> = new Set(['update', 'delete'])
+
+        return this.runTransaction([JOURNAL_STORE], 'readwrite', async (t) => {
+            // Sorted by targetId, then by entry id (uuidv7, time ordered): 'prev' visits
+            // each target's entries newest first.
+            const req = t.objectStore(JOURNAL_STORE).index('targetId').openCursor(null, 'prev')
+            let currentTarget: IDBValidKey | undefined
+            let seen = new Set<JournalEntryType>()
+            let removed = 0
+
+            await this.iterateDbRequest<TypedCursor<JournalEntry<KeyType>>>(req, (cursor) => {
+                const { targetId, type } = cursor.value
+                if (currentTarget === undefined || indexedDB.cmp(currentTarget, targetId) !== 0) {
+                    currentTarget = targetId
+                    seen = new Set()
+                }
+
+                if (compactedTypes.has(type)) {
+                    if (seen.has(type)) {
+                        cursor.delete()
+                        removed++
+                    } else {
+                        seen.add(type)
+                    }
+                }
+
+                cursor.continue()
+                return false
+            })
+            return removed
         })
     }
 
@@ -402,15 +446,12 @@ export class IndexedDatabase<StoredItem extends StoredItemPreset<object>, KeyTyp
             for (const { targetContent, ...entry } of rows) {
                 if (await this.waitDbRequest(journal.getKey(entry.id)) !== undefined) continue
 
-
-                const latest = await this.waitDbRequest(byTarget.openKeyCursor(IDBKeyRange.only(entry.targetId), 'prev'))
-                const isNewest = !latest || (latest.primaryKey as string) < entry.id
-                if (isNewest) {
-                    if (entry.type === 'delete') {
-                        await this.waitDbRequest(store.delete(entry.targetId))
-                    } else if (targetContent) {
-                        await this.waitDbRequest(store.put(targetContent))
-                    }
+                if (entry.type === 'delete') {
+                    await this.waitDbRequest(store.delete(entry.targetId))
+                } else if (targetContent && !(await this.hasDeleteEntry(byTarget, entry.targetId))) {
+                    const latest = await this.waitDbRequest(byTarget.openKeyCursor(IDBKeyRange.only(entry.targetId), 'prev'))
+                    const isNewest = !latest || (latest.primaryKey as string) < entry.id
+                    if (isNewest) await this.waitDbRequest(store.put(targetContent))
                 }
 
                 await this.waitDbRequest(journal.add(entry))

@@ -92,7 +92,7 @@ p2p.onJoin(() => {
                 progress.value[`${ctx.peerId}:${name}`] ??= { done: 0, total }
             }
         }
-        if (data.phase === null && phase.value !== null) migration.load().catch(console.error)
+        if (data.phase === null && phase.value !== null) void afterSync()
         phase.value = data.phase
         syncing.value = data.phase !== null
         return true
@@ -214,6 +214,7 @@ async function startSync() {
         const totals = await countAllJournals()
         await announcePhase(targets, 'distribute', totals)
         await distribute(targets, totals)
+        await compactJournals()
     } catch (e) {
         console.error(e)
     } finally {
@@ -222,6 +223,21 @@ async function startSync() {
         announcePhase(targets, null).catch(console.error)
         migration.load().catch(console.error)
     }
+}
+
+/** Removes duplicate journal entries once every batch was sent and received. */
+async function compactJournals() {
+    try {
+        await migration.compactJournals()
+    } catch (e) {
+        console.error(e)
+    }
+}
+
+/** Guest: the host ended the sync. */
+async function afterSync() {
+    await compactJournals()
+    await migration.load().catch(console.error)
 }
 
 /** Includes peers that left, so the result stays after the sync ends. */
