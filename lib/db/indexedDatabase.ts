@@ -418,6 +418,35 @@ export class IndexedDatabase<StoredItem extends StoredItemPreset<object>, KeyTyp
         })
     }
 
+    public async purgeDeletedJournal(): Promise<number> {
+        const purged = await this.runTransaction([JOURNAL_STORE, this.name], 'readwrite', async (t) => {
+            const journal = t.objectStore(JOURNAL_STORE)
+            const byTarget = journal.index('targetId')
+            const store = t.objectStore(this.name)
+
+            const deletedTargets: KeyType[] = []
+            await this.iterateDbRequest<TypedCursor<JournalEntry<KeyType>>>(byTarget.openCursor(), (cursor) => {
+                const { targetId, type } = cursor.value
+                const last = deletedTargets[deletedTargets.length - 1]
+                const isNewTarget = last === undefined || indexedDB.cmp(last, targetId) !== 0
+                if (type === 'delete' && isNewTarget) deletedTargets.push(targetId)
+                cursor.continue()
+                return false
+            })
+
+            let removed = 0
+            for (const targetId of deletedTargets) {
+                if (await this.waitDbRequest(store.getKey(targetId)) !== undefined) continue
+                const keys = await this.waitDbRequest(byTarget.getAllKeys(IDBKeyRange.only(targetId)))
+                for (const key of keys) journal.delete(key)
+                removed += keys.length
+            }
+            return removed
+        })
+
+        return purged + await this.compactJournal()
+    }
+
     // export
 
     async exportJournalEach(afterId: string | null, batchSize = 1000, onBatch: (rows: JournalExportEntry<StoredItem, KeyType>[]) => Promise<void>): Promise<void> {
