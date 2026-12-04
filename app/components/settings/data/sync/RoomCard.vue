@@ -67,14 +67,39 @@
             </ul>
         </UCard>
 
-        <!-- Progress -->
-        <Transition enter-active-class="transition duration-300 ease-out" leave-active-class="transition duration-200 ease-in"
+        <!-- Progress, then the summary once the sync completed -->
+        <Transition mode="out-in" enter-active-class="transition duration-300 ease-out" leave-active-class="transition duration-200 ease-in"
             enter-from-class="scale-95 opacity-0" leave-to-class="scale-95 opacity-0">
-            <UCard v-if="progress.length" variant="subtle" :ui="{ body: 'flex flex-col gap-5' }">
+            <UCard v-if="summary && !phase" key="summary" variant="subtle" :ui="{ body: 'flex flex-col gap-6 sm:p-7' }"
+                role="status">
+                <div class="flex items-center gap-4">
+                    <div class="flex size-14 shrink-0 items-center justify-center rounded-full bg-success/15 text-success">
+                        <UIcon name="i-mdi-check-decagram" class="size-8" />
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="text-xl font-extrabold text-highlighted">{{ t('sync.summary.title') }}</h3>
+                        <p class="text-toned">{{ t('sync.summary.subtitle') }}</p>
+                    </div>
+                </div>
+
+                <dl class="grid grid-cols-3 gap-3">
+                    <div v-for="stat in summaryStats" :key="stat.key" class="rounded-xl bg-elevated/60 p-4">
+                        <dt class="flex items-center gap-1.5 text-xs font-bold tracking-wider text-muted uppercase">
+                            <UIcon :name="stat.icon" class="size-4 shrink-0" />
+                            <span class="truncate">{{ t(`sync.summary.${stat.key}`) }}</span>
+                        </dt>
+                        <dd class="mt-1 text-3xl font-black tracking-tight text-highlighted tabular-nums">
+                            {{ stat.value }}
+                        </dd>
+                    </div>
+                </dl>
+            </UCard>
+
+            <UCard v-else-if="progress.length" key="progress" variant="subtle" :ui="{ body: 'flex flex-col gap-5' }">
                 <div class="flex items-end gap-4">
                     <div class="flex-1">
                         <div class="flex gap-1.5" aria-hidden="true">
-                            <span v-for="n in 2" :key="n" class="h-2 rounded-full transition-all duration-500" :class="[
+                            <span v-for="n in 3" :key="n" class="h-2 rounded-full transition-all duration-500" :class="[
                                 n === step && !finished ? 'w-18' : 'w-8',
                                 finished ? (interrupted ? 'bg-warning' : 'bg-success') : n <= step ? 'bg-primary' : 'bg-primary/25',
                             ]" />
@@ -83,7 +108,8 @@
                             {{ title }}
                         </h3>
                     </div>
-                    <div class="text-5xl font-black tracking-tighter tabular-nums" :class="finished && interrupted
+                    <UIcon v-if="phase === 'finalize'" name="i-mdi-cog-sync" class="size-12 animate-spin text-primary" />
+                    <div v-else class="text-5xl font-black tracking-tighter tabular-nums" :class="finished && interrupted
                         ? 'text-warning'
                         : overall >= 100 ? 'text-success' : 'text-primary'">
                         {{ overall }}<span class="ms-0.5 text-2xl">%</span>
@@ -128,6 +154,7 @@
 import QRCode from 'qrcode'
 import type { P2PStatus } from '~/lib/p2p/p2p'
 
+type SyncSummary = { devices: number, entries: number, durationMs: number }
 type DbProgress = { name: string, done: number, total: number, started: boolean, dropped?: boolean }
 
 const props = withDefaults(defineProps<{
@@ -137,10 +164,12 @@ const props = withDefaults(defineProps<{
     peers: { id: string, ping: number }[]
     syncing?: boolean
     progress?: DbProgress[]
-    phase?: 'collect' | 'distribute' | null
+    phase?: 'collect' | 'distribute' | 'finalize' | null
     droppedDevices?: number
+    summary?: SyncSummary | null
 }>(), {
     phase: null,
+    summary: null,
     droppedDevices: 0,
     syncing: false,
     progress: () => [],
@@ -151,7 +180,7 @@ const emit = defineEmits<{
     sync: []
 }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const badgeLabel = computed(() => {
     if (props.syncing) return t('sync.syncing')
@@ -174,8 +203,9 @@ watch(joinUrl, async (url) => {
     qrDataUrl.value = url ? await QRCode.toDataURL(url, { width: 352, margin: 1 }) : ''
 }, { immediate: true })
 
-/** Current step of the two-phase sync; past both steps once the sync is over. */
-const step = computed(() => props.phase === 'collect' ? 1 : props.phase === 'distribute' ? 2 : 3)
+const STEPS = { collect: 1, distribute: 2, finalize: 3 } as const
+/** Current step of the three-phase sync; past every step once the sync is over. */
+const step = computed(() => props.phase ? STEPS[props.phase] : 4)
 const finished = computed(() => !props.phase)
 const interrupted = computed(() => props.droppedDevices > 0)
 
@@ -191,6 +221,28 @@ const overall = computed(() => {
     const done = started.reduce((s, p) => s + Math.min(p.done, p.total), 0)
     return total === 0 ? 100 : Math.min(100, Math.round((done / total) * 100))
 })
+
+const summaryStats = computed(() => {
+    const s = props.summary
+    if (!s) return []
+    const fmt = new Intl.NumberFormat(locale.value)
+    return [
+        { key: 'devices', icon: 'i-mdi-devices', value: fmt.format(s.devices) },
+        { key: 'entries', icon: 'i-mdi-database-outline', value: fmt.format(s.entries) },
+        { key: 'duration', icon: 'i-mdi-timer-outline', value: formatDuration(s.durationMs) },
+    ]
+})
+
+function formatDuration(ms: number) {
+    const seconds = ms / 1000
+    const minutes = seconds >= 60
+    return new Intl.NumberFormat(locale.value, {
+        style: 'unit',
+        unit: minutes ? 'minute' : 'second',
+        unitDisplay: 'narrow',
+        maximumFractionDigits: (minutes ? seconds / 60 : seconds) < 10 ? 1 : 0,
+    }).format(minutes ? seconds / 60 : seconds)
+}
 
 function percent(p: DbProgress) {
     if (!p.started) return 0

@@ -1,0 +1,50 @@
+{
+    "en": {
+        "confirmTitle": "Clean database?",
+        "confirmText": "This compacts the change history and permanently removes the records of everything you deleted.",
+        "warningTitle": "Only do this if you know what you are doing",
+        "warningText": "Other devices will no longer know these items were deleted. If a device that still has them syncs with this one, the deleted sessions and solves will come back. Sync all your devices first. This action cannot be undone.",
+        "acknowledge": "I understand the risks and know what I am doing",
+        "success": "Database cleaned: {count} history records removed",
+        "close": "Close",
+        "cancel": "Cancel",
+        "confirm": "Clean",
+        "error": "Failed to clean the database"
+    },
+    "pt": {
+        "confirmTitle": "Limpar banco de dados?",
+        "confirmText": "Isso compacta o histórico de alterações e remove permanentemente os registros de tudo que você apagou.",
+        "warningTitle": "Faça isso apenas se souber o que está fazendo",
+        "warningText": "Outros dispositivos deixarão de saber que esses itens foram apagados. Se um dispositivo que ainda os tem sincronizar com este, as sessões e resoluções apagadas voltarão. Sincronize todos os seus dispositivos antes. Esta ação não pode ser desfeita.",
+        "acknowledge": "Entendo os riscos e sei o que estou fazendo",
+        "success": "Banco de dados limpo: {count} registros de histórico removidos",
+        "close": "Fechar",
+        "cancel": "Cancelar",
+        "confirm": "Limpar",
+        "error": "Falha ao limpar o banco de dados"
+    },
+    "es": {
+        "confirmTitle": "¿Limpiar base de datos?",
+        "confirmText": "Esto compacta el historial de cambios y elimina permanentemente los registros de todo lo que borraste.",
+        "warningTitle": "Hazlo solo si sabes lo que estás haciendo",
+        "warningText": "Los demás dispositivos dejarán de saber que estos elementos fueron borrados. Si un dispositivo que aún los tiene se sincroniza con este, las sesiones y resoluciones borradas volverán. Sincroniza todos tus dispositivos antes. Esta acción no se puede deshacer.",
+        "acknowledge": "Entiendo los riesgos y sé lo que estoy haciendo",
+        "success": "Base de datos limpiada: {count} registros de historial eliminados",
+        "close": "Cerrar",
+        "cancel": "Cancelar",
+        "confirm": "Limpiar",
+        "error": "No se pudo limpiar la base de datos"
+    },
+    "zh": {
+        "confirmTitle": "清理数据库？",
+        "confirmText": "这将压缩更改历史，并永久移除你已删除内容的所有记录。",
+        "warningTitle": "请仅在你清楚自己在做什么时执行",
+        "warningText": "其他设备将不再知道这些项目已被删除。如果仍保留这些项目的设备与本设备同步，已删除的分组和复原记录将会恢复。请先同步所有设备。此操作无法撤销。",
+        "acknowledge": "我了解风险并清楚自己在做什么",
+        "success": "数据库已清理：移除了 {count} 条历史记录",
+        "close": "关闭",
+        "cancel": "取消",
+        "confirm": "清理",
+        "error": "数据库清理失败"
+    }
+}
