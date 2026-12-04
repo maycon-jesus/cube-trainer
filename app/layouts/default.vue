@@ -12,7 +12,10 @@ const localePath = useLocalePath()
 const { public: { buyMeCoffeeUrl } } = useRuntimeConfig()
 const posthog = usePostHog()
 
+const sidebarKey = ref('ssr')
+
 onMounted(() => {
+  sidebarKey.value = 'client'
   useMigrationStore().load()
     .then(() => {
       if (configStore.theme) appTheme.apply(configStore.theme)
@@ -90,7 +93,7 @@ onBeforeUnmount(() => {
   <UDashboardGroup unit="rem">
     <AppLoading />
 
-    <UDashboardSidebar collapsible :ui="{ footer: 'border-t border-default' }">
+    <UDashboardSidebar :key="sidebarKey" collapsible :ui="{ footer: 'border-t border-default' }">
       <template #header="{ collapsed }">
         <NuxtLink :to="localePath('/')" class="flex items-center gap-2 font-bold text-highlighted">
           <img :src="logo" alt="logo" width="28" height="28" class="size-7 shrink-0">
