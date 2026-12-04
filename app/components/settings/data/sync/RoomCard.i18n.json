@@ -29,12 +29,14 @@
             },
             "phase": {
                 "host": {
-                    "collect": "Step 1 of 2: collecting data from devices",
-                    "distribute": "Step 2 of 2: sending final data to devices"
+                    "collect": "Step 1 of 3: collecting data from devices",
+                    "distribute": "Step 2 of 3: sending final data to devices",
+                    "finalize": "Step 3 of 3: final adjustments"
                 },
                 "guest": {
-                    "collect": "Step 1 of 2: sending data to the host",
-                    "distribute": "Step 2 of 2: receiving final data from the host"
+                    "collect": "Step 1 of 3: sending data to the host",
+                    "distribute": "Step 2 of 3: receiving final data from the host",
+                    "finalize": "Step 3 of 3: final adjustments"
                 }
             },
             "waiting": "Waiting…",
@@ -50,6 +52,13 @@
                     "title": "The host disconnected",
                     "text": "The sync stopped before finishing. Everything received so far was saved; join again to finish."
                 }
+            },
+            "summary": {
+                "title": "Sync complete",
+                "subtitle": "Your data is now the same on every device",
+                "devices": "Devices",
+                "entries": "Records",
+                "duration": "Time"
             }
         },
         "ping": {
@@ -87,12 +96,14 @@
             },
             "phase": {
                 "host": {
-                    "collect": "Etapa 1 de 2: coletando dados dos dispositivos",
-                    "distribute": "Etapa 2 de 2: enviando dados finais aos dispositivos"
+                    "collect": "Etapa 1 de 3: coletando dados dos dispositivos",
+                    "distribute": "Etapa 2 de 3: enviando dados finais aos dispositivos",
+                    "finalize": "Etapa 3 de 3: ajustes finais"
                 },
                 "guest": {
-                    "collect": "Etapa 1 de 2: enviando dados ao host",
-                    "distribute": "Etapa 2 de 2: recebendo dados finais do host"
+                    "collect": "Etapa 1 de 3: enviando dados ao host",
+                    "distribute": "Etapa 2 de 3: recebendo dados finais do host",
+                    "finalize": "Etapa 3 de 3: ajustes finais"
                 }
             },
             "waiting": "Aguardando…",
@@ -108,6 +119,13 @@
                     "title": "O host desconectou",
                     "text": "A sincronização parou antes de terminar. O que já foi recebido foi salvo; entre de novo para concluir."
                 }
+            },
+            "summary": {
+                "title": "Sincronização concluída",
+                "subtitle": "Seus dados agora são os mesmos em todos os dispositivos",
+                "devices": "Dispositivos",
+                "entries": "Registros",
+                "duration": "Tempo"
             }
         },
         "ping": {
@@ -145,12 +163,14 @@
             },
             "phase": {
                 "host": {
-                    "collect": "Paso 1 de 2: recopilando datos de los dispositivos",
-                    "distribute": "Paso 2 de 2: enviando datos finales a los dispositivos"
+                    "collect": "Paso 1 de 3: recopilando datos de los dispositivos",
+                    "distribute": "Paso 2 de 3: enviando datos finales a los dispositivos",
+                    "finalize": "Paso 3 de 3: ajustes finales"
                 },
                 "guest": {
-                    "collect": "Paso 1 de 2: enviando datos al host",
-                    "distribute": "Paso 2 de 2: recibiendo datos finales del host"
+                    "collect": "Paso 1 de 3: enviando datos al host",
+                    "distribute": "Paso 2 de 3: recibiendo datos finales del host",
+                    "finalize": "Paso 3 de 3: ajustes finales"
                 }
             },
             "waiting": "Esperando…",
@@ -166,6 +186,13 @@
                     "title": "El host se desconectó",
                     "text": "La sincronización se detuvo antes de terminar. Lo recibido hasta ahora se guardó; vuelve a unirte para completarla."
                 }
+            },
+            "summary": {
+                "title": "Sincronización completada",
+                "subtitle": "Tus datos ahora son los mismos en todos los dispositivos",
+                "devices": "Dispositivos",
+                "entries": "Registros",
+                "duration": "Tiempo"
             }
         },
         "ping": {
@@ -203,12 +230,14 @@
             },
             "phase": {
                 "host": {
-                    "collect": "第 1 步，共 2 步：正在从设备收集数据",
-                    "distribute": "第 2 步，共 2 步：正在向设备发送最终数据"
+                    "collect": "第 1 步，共 3 步：正在从设备收集数据",
+                    "distribute": "第 2 步，共 3 步：正在向设备发送最终数据",
+                    "finalize": "第 3 步，共 3 步：最终调整"
                 },
                 "guest": {
-                    "collect": "第 1 步，共 2 步：正在向主机发送数据",
-                    "distribute": "第 2 步，共 2 步：正在从主机接收最终数据"
+                    "collect": "第 1 步，共 3 步：正在向主机发送数据",
+                    "distribute": "第 2 步，共 3 步：正在从主机接收最终数据",
+                    "finalize": "第 3 步，共 3 步：最终调整"
                 }
             },
             "waiting": "等待中…",
@@ -224,6 +253,13 @@
                     "title": "主机已断开",
                     "text": "同步在完成前停止。已接收的数据已保存；重新加入以完成同步。"
                 }
+            },
+            "summary": {
+                "title": "同步完成",
+                "subtitle": "你的数据现已在所有设备上保持一致",
+                "devices": "设备",
+                "entries": "记录",
+                "duration": "用时"
             }
         },
         "ping": {

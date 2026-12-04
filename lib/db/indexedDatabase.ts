@@ -377,14 +377,15 @@ export class IndexedDatabase<StoredItem extends StoredItemPreset<object>, KeyTyp
     }
 
     public async compactJournal(): Promise<number> {
-        const compactedTypes: ReadonlySet<JournalEntryType> = new Set(['update', 'delete'])
+        // 'update' and 'delete' keep their newest entry; 'add' keeps its oldest.
+        const keepNewestTypes: ReadonlySet<JournalEntryType> = new Set(['update', 'delete'])
 
         return this.runTransaction([JOURNAL_STORE], 'readwrite', async (t) => {
-            // Sorted by targetId, then by entry id (uuidv7, time ordered): 'prev' visits
-            // each target's entries newest first.
-            const req = t.objectStore(JOURNAL_STORE).index('targetId').openCursor(null, 'prev')
+            const journal = t.objectStore(JOURNAL_STORE)
+            const req = journal.index('targetId').openCursor(null, 'prev')
             let currentTarget: IDBValidKey | undefined
             let seen = new Set<JournalEntryType>()
+            let keptAddId: IDBValidKey | undefined
             let removed = 0
 
             await this.iterateDbRequest<TypedCursor<JournalEntry<KeyType>>>(req, (cursor) => {
@@ -392,9 +393,16 @@ export class IndexedDatabase<StoredItem extends StoredItemPreset<object>, KeyTyp
                 if (currentTarget === undefined || indexedDB.cmp(currentTarget, targetId) !== 0) {
                     currentTarget = targetId
                     seen = new Set()
+                    keptAddId = undefined
                 }
 
-                if (compactedTypes.has(type)) {
+                if (type === 'add') {
+                    if (keptAddId !== undefined) {
+                        journal.delete(keptAddId)
+                        removed++
+                    }
+                    keptAddId = cursor.primaryKey
+                } else if (keepNewestTypes.has(type)) {
                     if (seen.has(type)) {
                         cursor.delete()
                         removed++

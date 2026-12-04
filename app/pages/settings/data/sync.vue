@@ -19,7 +19,7 @@
             <!-- Connecting or connected: room info and devices -->
             <LazySettingsDataSyncRoomCard v-else key="room" :status="p2p.status.value" :is-host="p2p.isHost.value" :code="p2p.roomId.value"
                 :peers="peerList" :syncing="syncing" :progress="visibleProgress" :phase="phase"
-                :dropped-devices="droppedDevices"
+                :dropped-devices="droppedDevices" :summary="summary"
                 @leave="p2p.disconnect()" @sync="startSync" />
         </Transition>
     </div>
@@ -39,8 +39,12 @@ const syncing = ref(false)
 const migration = useMigrationStore()
 
 type SyncProgress = { name: DatabaseName, done: number, total: number, started: boolean, dropped: boolean }
-/** collect: host pulls from peers. distribute: host pushes the merged data back. */
-type SyncPhase = 'collect' | 'distribute'
+/**
+ * collect: host pulls from peers. distribute: host pushes the merged data back.
+ * finalize: every device compacts its journal.
+ */
+type SyncPhase = 'collect' | 'distribute' | 'finalize'
+type SyncSummary = { devices: number, entries: number, durationMs: number }
 
 type Progress = { done: number, total: number, dropped?: boolean }
 /** Key: `${peerId}:${databaseName}` */
@@ -57,11 +61,16 @@ function setProgress(key: string, done: number, total: number) {
 }
 
 const phase = ref<SyncPhase | null>(null)
+const summary = ref<SyncSummary | null>(null)
+
+/** Guest: when the sync started and whether it reached finalize, for the summary. */
+let guestRun = { startedAt: 0, finalized: false }
 
 function resetState() {
     progress.value = {}
     phase.value = null
     syncing.value = false
+    summary.value = null
 }
 
 type WritePayload = { databaseName: string, rows: JournalExportEntry[], sent: number, total: number }
@@ -70,7 +79,12 @@ const WRITE_TIMEOUT_MS = 60_000
 
 let requestDatabaseUpload: RequestAction<{ databaseName: string }, number> | undefined = undefined
 let writeDatabaseData: RequestAction<WritePayload, number> | undefined = undefined
-type PhasePayload = { phase: SyncPhase | null, totals?: Partial<Record<DatabaseName, number>> }
+type PhasePayload = {
+    phase: SyncPhase | null
+    totals?: Partial<Record<DatabaseName, number>>
+    /** With phase null: devices synced, set only when the sync completed. */
+    devices?: number
+}
 let announceSyncPhase: RequestAction<PhasePayload, boolean> | undefined = undefined
 
 p2p.onJoin(() => {
@@ -84,17 +98,30 @@ p2p.onJoin(() => {
     announceSyncPhase = syncPhase
 
     // Guest: follows the host's phase
-    syncPhase.onRequest((data, ctx) => {
-        if (data.phase !== null && data.phase !== phase.value) progress.value = {}
+    syncPhase.onRequest(async (data, ctx) => {
+        const previous = phase.value
+        if (data.phase !== previous) {
+            if (previous === null) {
+                guestRun = { startedAt: Date.now(), finalized: false }
+                summary.value = null
+            }
+            // finalize keeps the distribute progress on screen
+            if (data.phase === 'collect' || data.phase === 'distribute') progress.value = {}
+        }
         if (data.totals) {
             for (const [name, total] of Object.entries(data.totals)) {
                 if (!isDatabaseName(name) || total === undefined) continue
                 progress.value[`${ctx.peerId}:${name}`] ??= { done: 0, total }
             }
         }
-        if (data.phase === null && phase.value !== null) void afterSync()
         phase.value = data.phase
         syncing.value = data.phase !== null
+
+        if (data.phase === 'finalize' && previous !== 'finalize') {
+            await compactJournals()
+            guestRun.finalized = true
+        }
+        if (data.phase === null && previous !== null) void afterSync(data.devices)
         return true
     })
 
@@ -203,10 +230,22 @@ async function announcePhase(targets: string[], next: SyncPhase | null, totals?:
     await announceSyncPhase?.requestMany({ phase: next, totals }, { targets })
 }
 
+/** Every device compacts its journal at the same time. */
+async function finalize(targets: string[]) {
+    phase.value = 'finalize'
+    await Promise.all([
+        compactJournals(),
+        announceSyncPhase?.requestMany({ phase: 'finalize' }, { targets, timeoutMs: WRITE_TIMEOUT_MS }),
+    ])
+}
+
 async function startSync() {
     if (syncing.value) return
     syncing.value = true
+    summary.value = null
+    const startedAt = Date.now()
     const targets = p2p.getAllPeersIds()
+    let devices: number | undefined
 
     try {
         await announcePhase(targets, 'collect')
@@ -214,13 +253,22 @@ async function startSync() {
         const totals = await countAllJournals()
         await announcePhase(targets, 'distribute', totals)
         await distribute(targets, totals)
-        await compactJournals()
+        await finalize(targets)
+
+        if (droppedDevices.value === 0) {
+            devices = targets.length + 1
+            summary.value = {
+                devices,
+                entries: await countEntries(),
+                durationMs: Date.now() - startedAt,
+            }
+        }
     } catch (e) {
         console.error(e)
     } finally {
         syncing.value = false
         phase.value = null
-        announcePhase(targets, null).catch(console.error)
+        announceSyncPhase?.requestMany({ phase: null, devices }, { targets }).catch(console.error)
         migration.load().catch(console.error)
     }
 }
@@ -234,10 +282,23 @@ async function compactJournals() {
     }
 }
 
-/** Guest: the host ended the sync. */
-async function afterSync() {
-    await compactJournals()
+async function countEntries() {
+    const totals = await countAllJournals()
+    return Object.values(totals).reduce((s, n) => s + n, 0)
+}
+
+/** Guest: the host ended the sync; `devices` is set when it completed. */
+async function afterSync(devices?: number) {
+    // The host stopped before finalize: compact anyway
+    if (!guestRun.finalized) await compactJournals()
     await migration.load().catch(console.error)
+
+    if (devices === undefined || !guestRun.finalized) return
+    summary.value = {
+        devices,
+        entries: await countEntries(),
+        durationMs: Date.now() - guestRun.startedAt,
+    }
 }
 
 /** Includes peers that left, so the result stays after the sync ends. */
