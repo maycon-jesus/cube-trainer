@@ -52,8 +52,12 @@ const started = ref(false)
 const scramble = ref('')
 const cubeDefinition = computed(() => puzzlesDefinition[configStore.puzzle])
 
-function newScramble() {
-  scramble.value = cubeDefinition.value?.generateScramble?.() ?? ''
+let scrambleRequest = 0
+
+async function newScramble() {
+  const request = ++scrambleRequest
+  const next = (await cubeDefinition.value?.generateScramble?.()) ?? ''
+  if (request === scrambleRequest) scramble.value = next
 }
 
 onBeforeMount(async () => {
