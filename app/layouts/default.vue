@@ -12,6 +12,8 @@ const localePath = useLocalePath()
 const { public: { buyMeCoffeeUrl } } = useRuntimeConfig()
 const posthog = usePostHog()
 
+useHead({ bodyAttrs: { class: 'overflow-hidden' } })
+
 const sidebarKey = ref('ssr')
 
 onMounted(() => {
