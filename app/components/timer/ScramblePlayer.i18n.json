@@ -1,0 +1,54 @@
+{
+    "en": {
+        "title": "Scramble playback",
+        "play": "Play",
+        "pause": "Pause",
+        "restart": "Back to start",
+        "previous": "Previous move",
+        "next": "Next move",
+        "end": "Full scramble",
+        "speed": "Playback speed",
+        "space": "Space",
+        "playPause": "Play/pause",
+        "step": "Previous/next move"
+    },
+    "pt": {
+        "title": "Reproduzir embaralhamento",
+        "play": "Reproduzir",
+        "pause": "Pausar",
+        "restart": "Voltar ao início",
+        "previous": "Movimento anterior",
+        "next": "Próximo movimento",
+        "end": "Embaralhamento completo",
+        "speed": "Velocidade de reprodução",
+        "space": "Espaço",
+        "playPause": "Reproduzir/pausar",
+        "step": "Movimento anterior/próximo"
+    },
+    "es": {
+        "title": "Reproducir mezcla",
+        "play": "Reproducir",
+        "pause": "Pausar",
+        "restart": "Volver al inicio",
+        "previous": "Movimiento anterior",
+        "next": "Siguiente movimiento",
+        "end": "Mezcla completa",
+        "speed": "Velocidad de reproducción",
+        "space": "Espacio",
+        "playPause": "Reproducir/pausar",
+        "step": "Movimiento anterior/siguiente"
+    },
+    "zh": {
+        "title": "播放打乱",
+        "play": "播放",
+        "pause": "暂停",
+        "restart": "回到开始",
+        "previous": "上一步",
+        "next": "下一步",
+        "end": "完整打乱",
+        "speed": "播放速度",
+        "space": "空格",
+        "playPause": "播放/暂停",
+        "step": "上一步/下一步"
+    }
+}

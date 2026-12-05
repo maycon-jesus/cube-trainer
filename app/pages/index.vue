@@ -13,7 +13,7 @@
           :type="'normal'" @solves-updated="refrehSolves()" />
       </template>
       <template v-if="scramble" #scramble>
-        <TimerScramble :scramble="scramble" @refresh="newScramble()" />
+        <TimerScramble :scramble="scramble" :cube-definition="cubeDefinition" @refresh="newScramble()" />
       </template>
       <template #timer>
         <Timer :scramble="scramble" :class="{ 'fixed inset-0 z-50 rounded-none ring-8 ring-primary': started }"
@@ -52,8 +52,12 @@ const started = ref(false)
 const scramble = ref('')
 const cubeDefinition = computed(() => puzzlesDefinition[configStore.puzzle])
 
-function newScramble() {
-  scramble.value = cubeDefinition.value?.generateScramble?.() ?? ''
+let scrambleRequest = 0
+
+async function newScramble() {
+  const request = ++scrambleRequest
+  const next = (await cubeDefinition.value?.generateScramble?.()) ?? ''
+  if (request === scrambleRequest) scramble.value = next
 }
 
 onBeforeMount(async () => {
