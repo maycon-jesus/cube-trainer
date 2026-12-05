@@ -2,21 +2,25 @@
     "en": {
         "title": "Scramble",
         "newScramble": "New scramble",
-        "copyScramble": "Copy scramble"
+        "copyScramble": "Copy scramble",
+        "playScramble": "Play scramble"
     },
     "pt": {
         "title": "Embaralhamento",
         "newScramble": "Novo embaralhamento",
-        "copyScramble": "Copiar embaralhamento"
+        "copyScramble": "Copiar embaralhamento",
+        "playScramble": "Reproduzir embaralhamento"
     },
     "es": {
         "title": "Mezcla",
         "newScramble": "Nueva mezcla",
-        "copyScramble": "Copiar mezcla"
+        "copyScramble": "Copiar mezcla",
+        "playScramble": "Reproducir mezcla"
     },
     "zh": {
         "title": "打乱",
         "newScramble": "新打乱",
-        "copyScramble": "复制打乱"
+        "copyScramble": "复制打乱",
+        "playScramble": "播放打乱"
     }
 }

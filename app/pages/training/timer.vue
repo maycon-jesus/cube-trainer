@@ -14,7 +14,7 @@
         :type="'training'" :training-algorithm-id="currentAlgorithm?.id" @solves-updated="refreshSolves()" />
     </template>
     <template v-if="scramble" #scramble>
-      <TimerScramble :scramble="scramble" @refresh="newScramble()" />
+      <TimerScramble :scramble="scramble" :cube-definition="cubeDefinition" @refresh="newScramble()" />
     </template>
     <template #timer>
       <Timer :scramble="scramble" :class="{ 'fixed inset-0 z-50 rounded-none ring-8 ring-primary': started }"
