@@ -10,8 +10,13 @@
       </div>
       <slot name="actions" />
     </div>
-    <div class="font-mono text-2xl font-bold tabular-nums">{{ formatCustomStatResult(result) }}</div>
-    <div class="truncate text-[0.68rem] text-muted">{{ caption }}</div>
+    <div class="flex items-center gap-1 font-mono text-2xl font-bold tabular-nums"
+      :class="{ 'text-success': result.tone === 'good', 'text-error': result.tone === 'bad' }">
+      {{ formatCustomStatResult(result) }}
+      <UIcon v-if="result.tone" :name="result.tone === 'good' ? 'i-mdi-arrow-down-bold' : 'i-mdi-arrow-up-bold'"
+        class="size-5" />
+    </div>
+    <div v-if="caption" class="truncate text-[0.68rem] text-muted">{{ caption }}</div>
   </div>
 </template>
 
@@ -62,6 +67,16 @@ const autoLabel = computed(() => {
       return t(`label.penaltyRate.${stat.penalty === '+2' ? 'plus2' : stat.penalty}`)
     case 'count':
       return t('label.count')
+    case 'trend':
+      return t('label.trend', { code: averageCode(stat.size, stat.method) })
+    case 'percentile':
+      return stat.percentile === 50 ? t('label.median') : `P${stat.percentile}`
+    case 'subStreak':
+      return t(`label.subStreak.${stat.which}`, { time: formatThreshold(stat.thresholdMs) })
+    case 'practiceTime':
+      return t('label.practiceTime')
+    case 'cv':
+      return t('label.cv')
   }
 })
 
@@ -71,8 +86,8 @@ const caption = computed(() => {
   const { scope, scopeCount } = props.stat
   if (scope === 'solves') return t('scope.solves', { n: scopeCount })
   if (scope === 'days') return scopeCount === 1 ? t('scope.today') : t('scope.days', { n: scopeCount })
-  // The count stat already shows the total as its value.
-  return props.stat.kind === 'count' ? t('scope.allTime') : t('scope.all', { n: result.value.count })
+  // Every solve is the default scope, so it needs no caption.
+  return ''
 })
 </script>
 

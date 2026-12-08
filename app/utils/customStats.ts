@@ -2,12 +2,15 @@
 // Pure functions over Solve[] (newest first, as the timer pages load them).
 
 import type { Solve } from '../stores/db/solves'
-import { effectiveMs, formatMs } from './stats'
+import { effectiveMs, formatMs, splitDuration } from './stats'
 
 export const CUSTOM_STAT_COLORS = ['primary', 'secondary', 'success', 'info', 'warning', 'error', 'neutral'] as const
 export type CustomStatColor = typeof CUSTOM_STAT_COLORS[number]
 
-export const CUSTOM_STAT_KINDS = ['single', 'average', 'rollingAverage', 'stdDev', 'subX', 'penaltyRate', 'count'] as const
+export const CUSTOM_STAT_KINDS = [
+  'single', 'average', 'rollingAverage', 'trend', 'percentile', 'stdDev', 'cv',
+  'subX', 'subStreak', 'penaltyRate', 'count', 'practiceTime',
+] as const
 export type CustomStatKind = typeof CUSTOM_STAT_KINDS[number]
 
 /** Which solves a stat looks at: all of them, the last N solves or the last N calendar days. */
@@ -45,6 +48,16 @@ export type CustomStatSubX = CustomStatBase & { kind: 'subX', thresholdMs: numbe
 export type CustomStatPenaltyRate = CustomStatBase & { kind: 'penaltyRate', penalty: 'dnf' | '+2' | 'any' }
 /** Number of solves; only the `all` and `days` scopes make sense for it. */
 export type CustomStatCount = CustomStatBase & { kind: 'count' }
+/** Latest `size`-solve average minus the `size` solves before it (negative = faster). */
+export type CustomStatTrend = CustomStatBase & { kind: 'trend', size: number, method: CustomStatMethod }
+/** Nearest-rank percentile (1–99) of the times; DNFs rank as the slowest. 50 is the median. */
+export type CustomStatPercentile = CustomStatBase & { kind: 'percentile', percentile: number }
+/** Consecutive solves under a time: the run still going (`current`) or the longest one (`best`). */
+export type CustomStatSubStreak = CustomStatBase & { kind: 'subStreak', thresholdMs: number, which: 'current' | 'best' }
+/** Sum of the timed solving time (raw ms, DNFs included, +2 not added). */
+export type CustomStatPracticeTime = CustomStatBase & { kind: 'practiceTime' }
+/** Coefficient of variation: standard deviation / mean, as a percentage (DNFs ignored). */
+export type CustomStatCv = CustomStatBase & { kind: 'cv' }
 
 export type CustomStat =
   | CustomStatSingle
@@ -54,11 +67,20 @@ export type CustomStat =
   | CustomStatSubX
   | CustomStatPenaltyRate
   | CustomStatCount
+  | CustomStatTrend
+  | CustomStatPercentile
+  | CustomStatSubStreak
+  | CustomStatPracticeTime
+  | CustomStatCv
+
+export type CustomStatFormat = 'time' | 'percent' | 'count' | 'delta' | 'duration'
 
 export type CustomStatResult = {
   /** ms for time stats, 0–100 for percentages; Infinity is a DNF; null when there's not enough data. */
   value: number | null
-  format: 'time' | 'percent' | 'count'
+  format: CustomStatFormat
+  /** For trends: whether the change is an improvement (`good`) or not (`bad`). */
+  tone?: 'good' | 'bad'
   /** Solves the stat looked at (after applying the scope). */
   count: number
 }
@@ -84,16 +106,29 @@ export function createCustomStat(kind: CustomStatKind, base: Partial<CustomStatB
     case 'subX': return { ...common, kind, thresholdMs: 10_000 }
     case 'penaltyRate': return { ...common, kind, penalty: 'dnf' }
     case 'count': return { ...common, kind, scope: common.scope === 'solves' ? 'all' : common.scope }
+    case 'trend': return { ...common, kind, size: 12, method: 'wca' }
+    case 'percentile': return { ...common, kind, percentile: 50 }
+    case 'subStreak': return { ...common, kind, thresholdMs: 10_000, which: 'current' }
+    case 'practiceTime': return { ...common, kind }
+    case 'cv': return { ...common, kind }
   }
 }
 
-/** The layout shown before the user customizes anything. */
+/**
+ * The layout shown before the user customizes anything: session overview on
+ * the first row, then each personal-best average (left) beside its current one.
+ */
 export function defaultCustomStats(): CustomStat[] {
+  const average = (size: number): CustomStatAverage => ({ ...createCustomStat('average'), size } as CustomStatAverage)
+  const bestAverage = (size: number): CustomStatRollingAverage =>
+    ({ ...createCustomStat('rollingAverage', { color: 'success' }), size } as CustomStatRollingAverage)
   return [
-    { ...createCustomStat('single'), color: 'primary' } as CustomStatSingle,
+    createCustomStat('single', { color: 'primary' }),
     { ...createCustomStat('average'), size: null, method: 'mean' } as CustomStatAverage,
-    { ...createCustomStat('average'), size: 5 } as CustomStatAverage,
-    { ...createCustomStat('average'), size: 12 } as CustomStatAverage,
+    bestAverage(5),
+    average(5),
+    bestAverage(12),
+    average(12),
   ]
 }
 
@@ -107,6 +142,7 @@ export function normalizeCustomStat(raw: unknown): CustomStat | null {
   if (!['all', 'solves', 'days'].includes(stat.scope)) stat.scope = 'all'
   if (stat.kind === 'count' && stat.scope === 'solves') stat.scope = 'all'
   stat.scopeCount = Math.max(1, Math.floor(Number(stat.scopeCount) || 1))
+  if (stat.kind === 'percentile') stat.percentile = Math.min(99, Math.max(1, Math.round(Number(stat.percentile) || 50)))
   return stat
 }
 
@@ -151,6 +187,11 @@ function percent(part: number, total: number): number | null {
   return total ? (part / total) * 100 : null
 }
 
+function stdDevOf(values: number[]): number {
+  const mean = values.reduce((a, b) => a + b, 0) / values.length
+  return Math.sqrt(values.reduce((acc, v) => acc + (v - mean) ** 2, 0) / values.length)
+}
+
 function evaluate(stat: CustomStat, solves: Solve[]): number | null {
   const times = solves.map(effectiveMs)
   switch (stat.kind) {
@@ -180,11 +221,41 @@ function evaluate(stat: CustomStat, solves: Solve[]): number | null {
     }
     case 'stdDev': {
       const finite = times.filter(isFinite)
-      if (finite.length < 2) return null
-      const mean = finite.reduce((a, b) => a + b, 0) / finite.length
-      const variance = finite.reduce((acc, v) => acc + (v - mean) ** 2, 0) / finite.length
-      return Math.sqrt(variance)
+      return finite.length < 2 ? null : stdDevOf(finite)
     }
+    case 'cv': {
+      const finite = times.filter(isFinite)
+      if (finite.length < 2) return null
+      return (stdDevOf(finite) / (finite.reduce((a, b) => a + b, 0) / finite.length)) * 100
+    }
+    case 'trend': {
+      if (times.length < stat.size * 2) return null
+      const current = averageOfTimes(times.slice(0, stat.size), stat.method)
+      const previous = averageOfTimes(times.slice(stat.size, stat.size * 2), stat.method)
+      if (current === null || previous === null || !isFinite(current) || !isFinite(previous)) return null
+      return current - previous
+    }
+    case 'percentile': {
+      if (!times.length) return null
+      const sorted = [...times].sort(byTime)
+      return sorted[Math.max(0, Math.ceil((stat.percentile / 100) * sorted.length) - 1)]!
+    }
+    case 'subStreak': {
+      const hits = times.map((v) => v < stat.thresholdMs)
+      if (stat.which === 'current') {
+        const firstMiss = hits.indexOf(false)
+        return firstMiss === -1 ? hits.length : firstMiss
+      }
+      let best = 0
+      let run = 0
+      for (const hit of hits) {
+        run = hit ? run + 1 : 0
+        best = Math.max(best, run)
+      }
+      return best
+    }
+    case 'practiceTime':
+      return solves.reduce((total, s) => total + s.ms, 0)
     case 'subX':
       return percent(times.filter((v) => v < stat.thresholdMs).length, times.length)
     case 'penaltyRate':
@@ -197,19 +268,44 @@ function evaluate(stat: CustomStat, solves: Solve[]): number | null {
   }
 }
 
+/** How each kind's value is displayed. */
+const FORMAT_BY_KIND: Record<CustomStatKind, CustomStatFormat> = {
+  single: 'time',
+  average: 'time',
+  rollingAverage: 'time',
+  trend: 'delta',
+  percentile: 'time',
+  stdDev: 'time',
+  cv: 'percent',
+  subX: 'percent',
+  subStreak: 'count',
+  penaltyRate: 'percent',
+  count: 'count',
+  practiceTime: 'duration',
+}
+
 /** Evaluates `stat` over `solves` (newest first). */
 export function computeCustomStat(stat: CustomStat, solves: Solve[], now = Date.now()): CustomStatResult {
   const scoped = scopeSolves(solves, stat, now)
-  return {
-    value: evaluate(stat, scoped),
-    format: stat.kind === 'count' ? 'count' : stat.kind === 'subX' || stat.kind === 'penaltyRate' ? 'percent' : 'time',
-    count: scoped.length,
-  }
+  const value = evaluate(stat, scoped)
+  const tone = stat.kind === 'trend' && value ? (value < 0 ? 'good' : 'bad') : undefined
+  return { value, format: FORMAT_BY_KIND[stat.kind], tone, count: scoped.length }
 }
 
 /** Display string for a stat result. */
 export function formatCustomStatResult(result: CustomStatResult): string {
   if (result.format === 'count') return String(result.value ?? 0)
+  if (result.format === 'delta') {
+    if (result.value === null) return '—'
+    if (Math.round(result.value / 10) === 0) return '±0.00'
+    return `${result.value < 0 ? '-' : '+'}${formatMs(Math.abs(result.value))}`
+  }
+  if (result.format === 'duration') {
+    const { hours, minutes, seconds } = splitDuration(result.value ?? 0)
+    if (hours) return `${hours}h ${String(minutes).padStart(2, '0')}m`
+    if (minutes) return `${minutes}m ${String(seconds).padStart(2, '0')}s`
+    return `${seconds}s`
+  }
   if (result.format === 'percent') {
     if (result.value === null) return '—'
     return `${Number.isInteger(result.value) ? result.value : result.value.toFixed(1)}%`

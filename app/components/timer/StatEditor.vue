@@ -3,25 +3,14 @@
     <template #body>
       <div class="flex flex-col gap-5">
         <!-- Type -->
-        <section class="flex flex-col gap-2">
-          <h3 class="text-xs font-semibold uppercase tracking-widest text-muted">{{ t('section.type') }}</h3>
-          <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            <button v-for="kind in kinds" :key="kind.value" type="button"
-              class="flex flex-col items-start gap-1 rounded-lg p-2.5 text-left ring transition"
-              :class="draft.kind === kind.value
-                ? 'bg-primary/10 ring-2 ring-primary text-primary'
-                : 'bg-elevated/40 ring-default hover:bg-elevated'" @click="changeKind(kind.value)">
-              <UIcon :name="kind.icon" class="size-5" />
-              <span class="text-sm font-semibold" :class="draft.kind === kind.value ? '' : 'text-highlighted'">
-                {{ t(`kind.${kind.value}.name`) }}
-              </span>
-              <span class="text-xs leading-snug text-muted">{{ t(`kind.${kind.value}.description`) }}</span>
-            </button>
-          </div>
-        </section>
+        <UFormField :label="t('section.type')" :help="t(`kind.${draft.kind}.description`)">
+          <USelectMenu :model-value="draft.kind" :items="kindGroups" value-key="value" :icon="currentKindIcon"
+            :filter-fields="['label', 'description']" :search-input="{ placeholder: t('searchType') }"
+            class="w-full" @update:model-value="changeKind" />
+        </UFormField>
 
         <!-- Kind-specific options -->
-        <section v-if="draft.kind !== 'stdDev' && draft.kind !== 'count'" class="flex flex-col gap-3">
+        <section v-if="!KINDS_WITHOUT_OPTIONS.includes(draft.kind)" class="flex flex-col gap-3">
           <h3 class="text-xs font-semibold uppercase tracking-widest text-muted">{{ t('section.options') }}</h3>
 
           <template v-if="draft.kind === 'single'">
@@ -54,7 +43,24 @@
             </UFormField>
           </template>
 
-          <template v-else-if="draft.kind === 'subX'">
+          <template v-else-if="draft.kind === 'trend'">
+            <UFormField :label="t('field.size')" :help="t('trendHelp', { n: draft.size })">
+              <UInputNumber v-model="draft.size" :min="1" :max="500" size="sm" class="w-28" />
+            </UFormField>
+            <UFormField :label="t('field.method')" :help="t(`methodHelp.${draft.method}`)">
+              <UTabs v-model="draft.method" :items="methodItems" :content="false" size="sm" />
+            </UFormField>
+          </template>
+
+          <template v-else-if="draft.kind === 'percentile'">
+            <UFormField :label="t('field.percentile')" :help="t('percentileHelp', { p: draft.percentile })">
+              <UInputNumber v-model="draft.percentile" :min="1" :max="99" size="sm" class="w-28" />
+            </UFormField>
+          </template>
+
+          <template v-else-if="draft.kind === 'subX' || draft.kind === 'subStreak'">
+            <UTabs v-if="draft.kind === 'subStreak'" v-model="draft.which" :items="streakItems" :content="false"
+              size="sm" />
             <UFormField :label="t('field.threshold')">
               <div class="flex items-center gap-2">
                 <UInputNumber v-model="thresholdSeconds" :min="0.01" :step="0.5" :step-snapping="false"
@@ -148,15 +154,43 @@ function changeKind(kind: CustomStatKind) {
   draft.value = createCustomStat(kind, { id, color, label, scope, scopeCount })
 }
 
-const kinds: { value: CustomStatKind, icon: string }[] = [
-  { value: 'single', icon: 'i-mdi-trophy-outline' },
-  { value: 'average', icon: 'i-mdi-chart-line' },
-  { value: 'rollingAverage', icon: 'i-mdi-podium' },
-  { value: 'stdDev', icon: 'i-mdi-chart-bell-curve' },
-  { value: 'subX', icon: 'i-mdi-timer-outline' },
-  { value: 'penaltyRate', icon: 'i-mdi-alert-circle-outline' },
-  { value: 'count', icon: 'i-mdi-counter' },
+const KIND_ICONS: Record<CustomStatKind, string> = {
+  single: 'i-mdi-trophy-outline',
+  percentile: 'i-mdi-chart-bar',
+  average: 'i-mdi-chart-line',
+  rollingAverage: 'i-mdi-podium',
+  trend: 'i-mdi-trending-down',
+  stdDev: 'i-mdi-chart-bell-curve',
+  cv: 'i-mdi-scale-balance',
+  subX: 'i-mdi-timer-outline',
+  subStreak: 'i-mdi-fire',
+  penaltyRate: 'i-mdi-alert-circle-outline',
+  count: 'i-mdi-counter',
+  practiceTime: 'i-mdi-clock-outline',
+}
+
+/** Stat types grouped by what they measure, for the type dropdown. */
+const KIND_GROUPS: { key: string, kinds: CustomStatKind[] }[] = [
+  { key: 'time', kinds: ['single', 'percentile'] },
+  { key: 'average', kinds: ['average', 'rollingAverage', 'trend'] },
+  { key: 'consistency', kinds: ['stdDev', 'cv', 'subX', 'subStreak'] },
+  { key: 'count', kinds: ['penaltyRate', 'count', 'practiceTime'] },
 ]
+
+const kindGroups = computed(() => KIND_GROUPS.map((group) => [
+  { type: 'label' as const, label: t(`group.${group.key}`) },
+  ...group.kinds.map((kind) => ({
+    value: kind,
+    label: t(`kind.${kind}.name`),
+    description: t(`kind.${kind}.description`),
+    icon: KIND_ICONS[kind],
+  })),
+]))
+
+const currentKindIcon = computed(() => KIND_ICONS[draft.value.kind])
+
+/** Kinds whose only settings are the scope and appearance. */
+const KINDS_WITHOUT_OPTIONS: CustomStatKind[] = ['stdDev', 'cv', 'count', 'practiceTime']
 
 const extremeItems = computed(() => [
   { label: t('extreme.best'), value: 'best' },
@@ -174,6 +208,10 @@ const pickItems = computed(() => [
 const methodItems = computed(() => [
   { label: t('method.wca'), value: 'wca' },
   { label: t('method.mean'), value: 'mean' },
+])
+const streakItems = computed(() => [
+  { label: t('streak.current'), value: 'current' },
+  { label: t('streak.best'), value: 'best' },
 ])
 const penaltyItems = computed(() => [
   { label: 'DNF', value: 'dnf' },
@@ -197,9 +235,9 @@ const averageSizeMode = computed({
 })
 
 const thresholdSeconds = computed({
-  get: () => (draft.value.kind === 'subX' ? draft.value.thresholdMs / 1000 : 0),
+  get: () => ('thresholdMs' in draft.value ? draft.value.thresholdMs / 1000 : 0),
   set: (seconds: number | null | undefined) => {
-    if (draft.value.kind !== 'subX') return
+    if (!('thresholdMs' in draft.value)) return
     draft.value.thresholdMs = Math.max(10, Math.round((seconds ?? 0) * 1000))
   },
 })

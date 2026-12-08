@@ -25,14 +25,20 @@
                 "plus2": "+2 rate",
                 "any": "Penalty rate"
             },
-            "count": "Total solves"
+            "count": "Total solves",
+            "trend": "{code} trend",
+            "median": "Median",
+            "subStreak": {
+                "current": "Sub-{time} streak",
+                "best": "Best sub-{time} streak"
+            },
+            "practiceTime": "Practice time",
+            "cv": "Coeff. of variation"
         },
         "scope": {
-            "all": "all solves ({n})",
             "solves": "last {n} solves",
             "days": "last {n} days",
-            "today": "today",
-            "allTime": "all time"
+            "today": "today"
         }
     },
     "pt": {
@@ -61,14 +67,20 @@
                 "plus2": "Taxa de +2",
                 "any": "Taxa de penalidade"
             },
-            "count": "Total de resoluções"
+            "count": "Total de resoluções",
+            "trend": "Tendência {code}",
+            "median": "Mediana",
+            "subStreak": {
+                "current": "Sequência sub-{time}",
+                "best": "Maior sequência sub-{time}"
+            },
+            "practiceTime": "Tempo praticado",
+            "cv": "Coef. de variação"
         },
         "scope": {
-            "all": "todas as resoluções ({n})",
             "solves": "últimas {n} resoluções",
             "days": "últimos {n} dias",
-            "today": "hoje",
-            "allTime": "desde sempre"
+            "today": "hoje"
         }
     },
     "es": {
@@ -97,14 +109,20 @@
                 "plus2": "Tasa de +2",
                 "any": "Tasa de penalización"
             },
-            "count": "Total de resoluciones"
+            "count": "Total de resoluciones",
+            "trend": "Tendencia {code}",
+            "median": "Mediana",
+            "subStreak": {
+                "current": "Racha sub-{time}",
+                "best": "Mejor racha sub-{time}"
+            },
+            "practiceTime": "Tiempo practicado",
+            "cv": "Coef. de variación"
         },
         "scope": {
-            "all": "todas las resoluciones ({n})",
             "solves": "últimas {n} resoluciones",
             "days": "últimos {n} días",
-            "today": "hoy",
-            "allTime": "desde siempre"
+            "today": "hoy"
         }
     },
     "zh": {
@@ -133,14 +151,20 @@
                 "plus2": "+2 率",
                 "any": "罚时率"
             },
-            "count": "总成绩数"
+            "count": "总成绩数",
+            "trend": "{code} 趋势",
+            "median": "中位数",
+            "subStreak": {
+                "current": "连续 sub-{time}",
+                "best": "最长连续 sub-{time}"
+            },
+            "practiceTime": "练习时间",
+            "cv": "变异系数"
         },
         "scope": {
-            "all": "全部成绩（{n}）",
             "solves": "最近 {n} 次",
             "days": "最近 {n} 天",
-            "today": "今天",
-            "allTime": "全部时间"
+            "today": "今天"
         }
     }
 }

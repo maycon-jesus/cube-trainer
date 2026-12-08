@@ -37,6 +37,26 @@
             "count": {
                 "name": "Total solves",
                 "description": "Number of solves in the period"
+            },
+            "trend": {
+                "name": "Trend",
+                "description": "Is your average getting faster?"
+            },
+            "percentile": {
+                "name": "Percentile",
+                "description": "Median or time X% of solves beat"
+            },
+            "cv": {
+                "name": "Coeff. of variation",
+                "description": "Consistency as a % of your mean"
+            },
+            "subStreak": {
+                "name": "Sub-X streak",
+                "description": "Solves in a row under a time"
+            },
+            "practiceTime": {
+                "name": "Practice time",
+                "description": "Total time spent solving"
             }
         },
         "field": {
@@ -47,7 +67,8 @@
             "threshold": "Time limit",
             "color": "Color",
             "name": "Name (optional)",
-            "solvesAllHelp": "DNFs are ignored when averaging every solve."
+            "solvesAllHelp": "DNFs are ignored when averaging every solve.",
+            "percentile": "Percentile"
         },
         "extreme": {
             "best": "Best",
@@ -83,7 +104,20 @@
         "add": "Add",
         "save": "Save",
         "cancel": "Cancel",
-        "remove": "Remove"
+        "remove": "Remove",
+        "streak": {
+            "current": "Current",
+            "best": "Longest"
+        },
+        "trendHelp": "Compares your latest {n} solves with the {n} before them. Down (green) means faster.",
+        "percentileHelp": "{p}% of your solves are at or under this time. 50 is the median.",
+        "group": {
+            "time": "Time",
+            "average": "Average",
+            "consistency": "Consistency",
+            "count": "Counts"
+        },
+        "searchType": "Search type…"
     },
     "pt": {
         "titleAdd": "Adicionar estatística",
@@ -123,6 +157,26 @@
             "count": {
                 "name": "Total de resoluções",
                 "description": "Quantidade de resoluções no período"
+            },
+            "trend": {
+                "name": "Tendência",
+                "description": "Sua média está melhorando?"
+            },
+            "percentile": {
+                "name": "Percentil",
+                "description": "Mediana ou tempo que X% das resoluções batem"
+            },
+            "cv": {
+                "name": "Coef. de variação",
+                "description": "Consistência em % da sua média"
+            },
+            "subStreak": {
+                "name": "Sequência sub-X",
+                "description": "Resoluções seguidas abaixo de um tempo"
+            },
+            "practiceTime": {
+                "name": "Tempo praticado",
+                "description": "Tempo total resolvendo"
             }
         },
         "field": {
@@ -133,7 +187,8 @@
             "threshold": "Tempo limite",
             "color": "Cor",
             "name": "Nome (opcional)",
-            "solvesAllHelp": "DNFs são ignorados na média de todas as resoluções."
+            "solvesAllHelp": "DNFs são ignorados na média de todas as resoluções.",
+            "percentile": "Percentil"
         },
         "extreme": {
             "best": "Melhor",
@@ -169,7 +224,20 @@
         "add": "Adicionar",
         "save": "Salvar",
         "cancel": "Cancelar",
-        "remove": "Remover"
+        "remove": "Remover",
+        "streak": {
+            "current": "Atual",
+            "best": "Maior"
+        },
+        "trendHelp": "Compara suas últimas {n} resoluções com as {n} anteriores. Para baixo (verde) significa mais rápido.",
+        "percentileHelp": "{p}% das suas resoluções estão neste tempo ou abaixo. 50 é a mediana.",
+        "group": {
+            "time": "Tempo",
+            "average": "Média",
+            "consistency": "Consistência",
+            "count": "Contagem"
+        },
+        "searchType": "Buscar tipo…"
     },
     "es": {
         "titleAdd": "Añadir estadística",
@@ -209,6 +277,26 @@
             "count": {
                 "name": "Total de resoluciones",
                 "description": "Cantidad de resoluciones en el período"
+            },
+            "trend": {
+                "name": "Tendencia",
+                "description": "¿Tu media está mejorando?"
+            },
+            "percentile": {
+                "name": "Percentil",
+                "description": "Mediana o tiempo que superan el X% de resoluciones"
+            },
+            "cv": {
+                "name": "Coef. de variación",
+                "description": "Consistencia en % de tu media"
+            },
+            "subStreak": {
+                "name": "Racha sub-X",
+                "description": "Resoluciones seguidas bajo un tiempo"
+            },
+            "practiceTime": {
+                "name": "Tiempo practicado",
+                "description": "Tiempo total resolviendo"
             }
         },
         "field": {
@@ -219,7 +307,8 @@
             "threshold": "Tiempo límite",
             "color": "Color",
             "name": "Nombre (opcional)",
-            "solvesAllHelp": "Los DNF se ignoran en la media de todas las resoluciones."
+            "solvesAllHelp": "Los DNF se ignoran en la media de todas las resoluciones.",
+            "percentile": "Percentil"
         },
         "extreme": {
             "best": "Mejor",
@@ -255,7 +344,20 @@
         "add": "Añadir",
         "save": "Guardar",
         "cancel": "Cancelar",
-        "remove": "Eliminar"
+        "remove": "Eliminar",
+        "streak": {
+            "current": "Actual",
+            "best": "Más larga"
+        },
+        "trendHelp": "Compara tus últimas {n} resoluciones con las {n} anteriores. Hacia abajo (verde) significa más rápido.",
+        "percentileHelp": "El {p}% de tus resoluciones está en este tiempo o por debajo. 50 es la mediana.",
+        "group": {
+            "time": "Tiempo",
+            "average": "Media",
+            "consistency": "Consistencia",
+            "count": "Conteo"
+        },
+        "searchType": "Buscar tipo…"
     },
     "zh": {
         "titleAdd": "添加统计",
@@ -295,6 +397,26 @@
             "count": {
                 "name": "总成绩数",
                 "description": "时间段内的成绩数量"
+            },
+            "trend": {
+                "name": "趋势",
+                "description": "你的平均成绩在进步吗？"
+            },
+            "percentile": {
+                "name": "百分位",
+                "description": "中位数或 X% 成绩达到的时间"
+            },
+            "cv": {
+                "name": "变异系数",
+                "description": "以平均值百分比表示的稳定性"
+            },
+            "subStreak": {
+                "name": "连续 sub-X",
+                "description": "连续低于某个时间的次数"
+            },
+            "practiceTime": {
+                "name": "练习时间",
+                "description": "复原所花的总时间"
             }
         },
         "field": {
@@ -305,7 +427,8 @@
             "threshold": "时间界限",
             "color": "颜色",
             "name": "名称（可选）",
-            "solvesAllHelp": "对全部成绩求平均时忽略 DNF。"
+            "solvesAllHelp": "对全部成绩求平均时忽略 DNF。",
+            "percentile": "百分位"
         },
         "extreme": {
             "best": "最佳",
@@ -341,6 +464,19 @@
         "add": "添加",
         "save": "保存",
         "cancel": "取消",
-        "remove": "删除"
+        "remove": "删除",
+        "streak": {
+            "current": "当前",
+            "best": "最长"
+        },
+        "trendHelp": "将最近 {n} 次与之前的 {n} 次比较。向下（绿色）表示更快。",
+        "percentileHelp": "{p}% 的成绩不慢于此时间。50 即中位数。",
+        "group": {
+            "time": "时间",
+            "average": "平均",
+            "consistency": "稳定性",
+            "count": "计数"
+        },
+        "searchType": "搜索类型…"
     }
 }
