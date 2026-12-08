@@ -8,13 +8,14 @@
 
     <UCollapsible v-model:open="showSetup" @update:open="onSetupToggle">
       <UButton :label="t('training.setup')" icon="i-mdi-cube-scan" trailing-icon="i-mdi-chevron-down" color="neutral"
-        variant="link" size="sm" class="group px-0" :ui="{ trailingIcon: 'transition-transform group-data-[state=open]:rotate-180' }" />
+        variant="link" size="sm" class="group px-0"
+        :ui="{ trailingIcon: 'transition-transform group-data-[state=open]:rotate-180' }" />
       <template #content>
         <div class="flex items-center gap-1 pt-1">
           <code class="flex-1 rounded-md bg-elevated px-2 py-1 font-mono break-words">
             <template v-if="setup">{{ setup }}</template>
-            <UIcon v-else name="i-mdi-loading" class="animate-spin" />
-          </code>
+<UIcon v-else name="i-mdi-loading" class="animate-spin" />
+</code>
           <UButton icon="i-mdi-refresh" color="neutral" variant="ghost" size="sm" :loading="loadingSetup"
             :aria-label="t('training.regenerateSetup')" @click="generateSetup" />
         </div>
@@ -34,8 +35,9 @@
 
     <div class="mt-auto flex items-center justify-end gap-2">
       <UTooltip :text="selected ? t('training.removeFromList') : t('training.addToList')">
-        <UButton :icon="selected ? 'i-mdi-playlist-check' : 'i-mdi-playlist-plus'" :color="selected ? 'primary' : 'neutral'"
-          :variant="selected ? 'solid' : 'soft'" :aria-label="selected ? t('training.removeFromList') : t('training.addToList')"
+        <UButton :icon="selected ? 'i-mdi-playlist-check' : 'i-mdi-playlist-plus'"
+          :color="selected ? 'primary' : 'neutral'" :variant="selected ? 'solid' : 'soft'"
+          :aria-label="selected ? t('training.removeFromList') : t('training.addToList')"
           @click="$emit('add-to-list', algorithm)" />
       </UTooltip>
       <UButton :label="t('training.train')" icon="i-mdi-play" @click="$emit('train', algorithm)" />
@@ -84,9 +86,12 @@ function onSetupToggle(open: boolean) {
 }
 
 const caseSolves = ref<Solve[]>([])
-watch(() => props.algorithm.id, async (id) => {
+async function loadCaseSolves(id: string) {
   caseSolves.value = await solvesStore.getAllWithFilter({ trainingAlgorithmId: id, page: 1, pageSize: 100 })
-}, { immediate: true })
+}
+
+onMounted(() => loadCaseSolves(props.algorithm.id))
+watch(() => props.algorithm.id, loadCaseSolves)
 
 const statTiles = computed(() => [
   { label: t('statLabels.best'), value: bestOf(caseSolves.value) },
