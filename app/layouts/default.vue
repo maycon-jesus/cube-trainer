@@ -38,7 +38,11 @@ const navItems = computed<NavigationMenuItem[]>(() => [
 
 const footerItems = computed<NavigationMenuItem[]>(() => [{
   label: tNav('nav.donate'),
-  icon: 'i-mdi-hand-heart',
+  icon: 'i-mdi-heart',
+  ui: {
+    link: 'text-primary hover:text-primary hover:before:bg-primary/10',
+    linkLeadingIcon: 'text-primary group-hover:text-primary motion-safe:animate-heartbeat',
+  },
   onSelect: () => donateModal.show('nav_drawer'),
 }])
 
@@ -118,6 +122,10 @@ onBeforeUnmount(() => {
           </template>
 
           <template #right>
+            <UTooltip :text="tNav('nav.donate')">
+              <UButton icon="i-mdi-heart" color="primary" variant="ghost" size="sm" :aria-label="tNav('nav.donate')"
+                :ui="{ leadingIcon: 'motion-safe:animate-heartbeat' }" @click="donateModal.show('navbar')" />
+            </UTooltip>
             <UTooltip :text="wakeLockTooltip">
               <UIcon :name="wakeLockActive ? 'i-mdi-lightbulb-on' : 'i-mdi-lightbulb-off-outline'" class="size-6"
                 :class="wakeLockActive ? 'text-primary' : 'text-dimmed'" />

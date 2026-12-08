@@ -26,6 +26,8 @@
         <StatsSolvesByPuzzle :solves="solvesAllPuzzles" />
         <StatsPracticeCalendar :solves="solves" />
         <StatsPersonalBestJourney :solves="solves" />
+
+        <DonateCard :solve-count="totalSolveCount" class="mt-4" />
     </div>
 </template>
 
@@ -84,8 +86,14 @@ async function loadSolves() {
     solvesAllPuzzles.value = allPuzzles.sort((a, b) => b.createdAt - a.createdAt)
 }
 
+// Lifetime total (ignores filters) for the support card.
+const totalSolveCount = ref(0)
+
 watch(filter, loadSolves)
-onMounted(loadSolves)
+onMounted(async () => {
+    loadSolves()
+    totalSolveCount.value = await solvesStore.countWithFilter({})
+})
 </script>
 
 

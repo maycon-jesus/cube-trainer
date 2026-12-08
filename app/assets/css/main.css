@@ -6,3 +6,15 @@
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
+
+/* Subtle double "beat" followed by a long rest; used on the donate heart. */
+@theme {
+  --animate-heartbeat: heartbeat 2.4s ease-in-out infinite;
+
+  @keyframes heartbeat {
+    0%, 30%, 100% { transform: scale(1); }
+    8% { transform: scale(1.18); }
+    16% { transform: scale(1); }
+    22% { transform: scale(1.12); }
+  }
+}
