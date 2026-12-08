@@ -189,6 +189,7 @@
     "hideSolutions": "隐藏解法",
     "noSolutions": "暂无解法",
     "trainAll": "训练全部 {set}",
+    "trainCategory": "训练 {category}",
     "addToList": "添加到列表",
     "2x2x2": {
       "header": {

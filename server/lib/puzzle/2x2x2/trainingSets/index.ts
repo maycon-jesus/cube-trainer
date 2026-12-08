@@ -8,6 +8,7 @@ export default [
         id: 'ortega-oll',
         description: 'puzzles.2x2x2.sets.ortega-oll.description',
         imageUrl: '/img/puzzles/2x2x2/training-sets/ortega-oll.png',
+        categories: [],
         algorithms: ortegaOll,
     },
     {
@@ -15,6 +16,7 @@ export default [
         id: 'ortega-pbl',
         description: 'puzzles.2x2x2.sets.ortega-pbl.description',
         imageUrl: '/img/puzzles/2x2x2/training-sets/ortega-pbl.png',
+        categories: [],
         algorithms: ortegaPbl,
     }
 ] as TrainingSet[]

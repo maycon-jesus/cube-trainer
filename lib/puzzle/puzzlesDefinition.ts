@@ -98,6 +98,7 @@ export const puzzlesDefinition: Record<string, PuzzleDefinition> = {
         id: "sq1",
         generateScramble: async (movesCount?: number) => generateScrambleSq1(movesCount),
         invertScramble: invertScrambleSq1,
+        generateAlgorithmSetup: async (s: string) => invertScrambleSq1(s),
         createEngine: async () => new EngineSq1(),
     },
     "mirror-3x3x3": {

@@ -33,6 +33,7 @@ export default defineEventHandler((event) => {
             description: t(set.description),
             imageUrl: set.imageUrl,
             algorithmCount: set.algorithms.length,
+            categories: set.categories.map((category) => ({ id: category.id, name: t(category.name) })),
             puzzleId: puzzle
         }
     })

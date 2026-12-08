@@ -189,6 +189,7 @@
     "hideSolutions": "Hide solutions",
     "noSolutions": "No solutions available",
     "trainAll": "Train all {set}",
+    "trainCategory": "Train {category}",
     "addToList": "Add to list",
     "2x2x2": {
       "header": {

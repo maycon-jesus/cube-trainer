@@ -1,0 +1,44 @@
+{
+  "puzzles": {
+    "sq1": {
+      "sets": {
+        "basic": {
+          "name": "Basic Algorithms",
+          "description": "The Square-1 beginner's method algorithms: cube shape, corner orientation, edge orientation, corner permutation, edge permutation and parity.",
+          "cases": {
+            "cube-shape-1": "Cube Shape 1",
+            "cube-shape-2": "Cube Shape 2",
+            "cube-shape-3": "Cube Shape 3",
+            "cube-shape-4": "Cube Shape 4",
+            "cube-shape-5": "Cube Shape 5",
+            "corner-orientation-1": "Corner Orientation 1",
+            "corner-orientation-2": "Corner Orientation 2",
+            "corner-orientation-3": "Corner Orientation 3",
+            "edge-orientation-1": "Edge Orientation 1",
+            "edge-orientation-2": "Edge Orientation 2",
+            "edge-orientation-3": "Edge Orientation 3",
+            "corner-permutation-1": "Corner Permutation 1",
+            "corner-permutation-2": "Corner Permutation 2",
+            "corner-permutation-3": "Corner Permutation 3",
+            "corner-permutation-4": "Corner Permutation 4",
+            "corner-permutation-5": "Corner Permutation 5",
+            "edge-permutation-1": "Edge Permutation 1",
+            "edge-permutation-2": "Edge Permutation 2",
+            "edge-permutation-3": "Edge Permutation 3",
+            "edge-permutation-4": "Edge Permutation 4",
+            "edge-permutation-5": "Edge Permutation 5",
+            "parity": "Parity"
+          },
+          "categories": {
+            "cube-shape": "Cube Shape",
+            "corner-orientation": "Corner Orientation",
+            "edge-orientation": "Edge Orientation",
+            "corner-permutation": "Corner Permutation",
+            "edge-permutation": "Edge Permutation",
+            "parity": "Parity"
+          }
+        }
+      }
+    }
+  }
+}

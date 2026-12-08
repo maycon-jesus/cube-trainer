@@ -186,6 +186,7 @@
     "hideSolutions": "Ocultar soluções",
     "noSolutions": "Nenhuma solução disponível",
     "trainAll": "Treinar todo o {set}",
+    "trainCategory": "Treinar {category}",
     "addToList": "Adicionar à lista",
     "2x2x2": {
       "header": {

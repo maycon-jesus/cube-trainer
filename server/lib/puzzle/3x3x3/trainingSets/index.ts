@@ -10,6 +10,7 @@ export default [
         id: 'basic',
         description: 'puzzles.3x3x3.sets.basic.description',
         imageUrl: '/img/puzzles/3x3x3/training-sets/basic.png',
+        categories: [],
         algorithms: basicAlgorithms,
     },
     {
@@ -17,6 +18,7 @@ export default [
         id: 'pll',
         description: 'training.3x3x3.pll.description',
         imageUrl: '/img/training/3x3x3/pll.png',
+        categories: [],
         algorithms: pllAlgorithms,
     },
     {
@@ -24,6 +26,7 @@ export default [
         id: 'oll',
         description: 'training.3x3x3.oll.description',
         imageUrl: '/img/training/3x3x3/oll.png',
+        categories: [],
         algorithms: ollAlgorithms,
     },
     {
@@ -31,6 +34,7 @@ export default [
         id: 'f2l',
         description: 'puzzles.3x3x3.sets.f2l.description',
         imageUrl: '/img/puzzles/3x3x3/training-sets/f2l.png',
+        categories: [],
         algorithms: f2lAlgorithms,
     },
 ] as TrainingSet[]

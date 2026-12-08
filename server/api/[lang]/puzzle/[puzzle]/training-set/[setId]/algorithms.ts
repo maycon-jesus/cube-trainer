@@ -37,6 +37,7 @@ export default defineEventHandler((event) => {
         name: t(algorithm.name),
         imageUrl: algorithm.imageUrl,
         solves: algorithm.solves,
+        categoryId: algorithm.categoryId,
         puzzleId: puzzle,
         setId: trainingSet.id
     }))

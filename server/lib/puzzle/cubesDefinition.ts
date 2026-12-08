@@ -1,5 +1,6 @@
 import cube333 from "./3x3x3/definition"
 import cube222 from "./2x2x2/definition"
+import sq1 from "./sq1/definition"
 import { Pattern } from "~~/shared/types/pattern"
 import { TrainingSet } from "~~/shared/types/trainingSet"
 
@@ -63,13 +64,7 @@ export const cubesDefinition: Record<string, PuzzleDefinition> = {
         patterns: [],
         trainingSets: []
     },
-    "sq1": {
-        id: "sq1",
-        imageUrl: '',
-        name: 'name.sq1',
-        patterns: [],
-        trainingSets: []
-    },
+    "sq1": sq1,
     "mirror-3x3x3": {
         id: "mirror-3x3x3",
         imageUrl: '',

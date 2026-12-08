@@ -1,0 +1,44 @@
+{
+  "puzzles": {
+    "sq1": {
+      "sets": {
+        "basic": {
+          "name": "Algoritmos Básicos",
+          "description": "Los algoritmos del método para principiantes del Square-1: forma de cubo, orientación de esquinas, orientación de aristas, permutación de esquinas, permutación de aristas y paridad.",
+          "cases": {
+            "cube-shape-1": "Forma de Cubo 1",
+            "cube-shape-2": "Forma de Cubo 2",
+            "cube-shape-3": "Forma de Cubo 3",
+            "cube-shape-4": "Forma de Cubo 4",
+            "cube-shape-5": "Forma de Cubo 5",
+            "corner-orientation-1": "Orientación de Esquinas 1",
+            "corner-orientation-2": "Orientación de Esquinas 2",
+            "corner-orientation-3": "Orientación de Esquinas 3",
+            "edge-orientation-1": "Orientación de Aristas 1",
+            "edge-orientation-2": "Orientación de Aristas 2",
+            "edge-orientation-3": "Orientación de Aristas 3",
+            "corner-permutation-1": "Permutación de Esquinas 1",
+            "corner-permutation-2": "Permutación de Esquinas 2",
+            "corner-permutation-3": "Permutación de Esquinas 3",
+            "corner-permutation-4": "Permutación de Esquinas 4",
+            "corner-permutation-5": "Permutación de Esquinas 5",
+            "edge-permutation-1": "Permutación de Aristas 1",
+            "edge-permutation-2": "Permutación de Aristas 2",
+            "edge-permutation-3": "Permutación de Aristas 3",
+            "edge-permutation-4": "Permutación de Aristas 4",
+            "edge-permutation-5": "Permutación de Aristas 5",
+            "parity": "Paridad"
+          },
+          "categories": {
+            "cube-shape": "Forma de Cubo",
+            "corner-orientation": "Orientación de Esquinas",
+            "edge-orientation": "Orientación de Aristas",
+            "corner-permutation": "Permutación de Esquinas",
+            "edge-permutation": "Permutación de Aristas",
+            "parity": "Paridad"
+          }
+        }
+      }
+    }
+  }
+}

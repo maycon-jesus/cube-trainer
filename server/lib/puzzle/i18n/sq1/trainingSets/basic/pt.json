@@ -1,0 +1,44 @@
+{
+  "puzzles": {
+    "sq1": {
+      "sets": {
+        "basic": {
+          "name": "Algoritmos Básicos",
+          "description": "Os algoritmos do método para iniciantes do Square-1: forma de cubo, orientação das quinas, orientação dos meios, permutação das quinas, permutação dos meios e paridade.",
+          "cases": {
+            "cube-shape-1": "Forma de Cubo 1",
+            "cube-shape-2": "Forma de Cubo 2",
+            "cube-shape-3": "Forma de Cubo 3",
+            "cube-shape-4": "Forma de Cubo 4",
+            "cube-shape-5": "Forma de Cubo 5",
+            "corner-orientation-1": "Orientação das Quinas 1",
+            "corner-orientation-2": "Orientação das Quinas 2",
+            "corner-orientation-3": "Orientação das Quinas 3",
+            "edge-orientation-1": "Orientação dos Meios 1",
+            "edge-orientation-2": "Orientação dos Meios 2",
+            "edge-orientation-3": "Orientação dos Meios 3",
+            "corner-permutation-1": "Permutação das Quinas 1",
+            "corner-permutation-2": "Permutação das Quinas 2",
+            "corner-permutation-3": "Permutação das Quinas 3",
+            "corner-permutation-4": "Permutação das Quinas 4",
+            "corner-permutation-5": "Permutação das Quinas 5",
+            "edge-permutation-1": "Permutação dos Meios 1",
+            "edge-permutation-2": "Permutação dos Meios 2",
+            "edge-permutation-3": "Permutação dos Meios 3",
+            "edge-permutation-4": "Permutação dos Meios 4",
+            "edge-permutation-5": "Permutação dos Meios 5",
+            "parity": "Paridade"
+          },
+          "categories": {
+            "cube-shape": "Forma de Cubo",
+            "corner-orientation": "Orientação das Quinas",
+            "edge-orientation": "Orientação dos Meios",
+            "corner-permutation": "Permutação das Quinas",
+            "edge-permutation": "Permutação dos Meios",
+            "parity": "Paridade"
+          }
+        }
+      }
+    }
+  }
+}

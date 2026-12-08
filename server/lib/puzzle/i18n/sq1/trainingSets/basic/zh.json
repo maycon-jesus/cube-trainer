@@ -1,0 +1,44 @@
+{
+  "puzzles": {
+    "sq1": {
+      "sets": {
+        "basic": {
+          "name": "基础公式",
+          "description": "Square-1 新手入门法的公式：还原形状、角块朝向、棱块朝向、角块位置、棱块位置和奇偶校验。",
+          "cases": {
+            "cube-shape-1": "还原形状 1",
+            "cube-shape-2": "还原形状 2",
+            "cube-shape-3": "还原形状 3",
+            "cube-shape-4": "还原形状 4",
+            "cube-shape-5": "还原形状 5",
+            "corner-orientation-1": "角块朝向 1",
+            "corner-orientation-2": "角块朝向 2",
+            "corner-orientation-3": "角块朝向 3",
+            "edge-orientation-1": "棱块朝向 1",
+            "edge-orientation-2": "棱块朝向 2",
+            "edge-orientation-3": "棱块朝向 3",
+            "corner-permutation-1": "角块位置 1",
+            "corner-permutation-2": "角块位置 2",
+            "corner-permutation-3": "角块位置 3",
+            "corner-permutation-4": "角块位置 4",
+            "corner-permutation-5": "角块位置 5",
+            "edge-permutation-1": "棱块位置 1",
+            "edge-permutation-2": "棱块位置 2",
+            "edge-permutation-3": "棱块位置 3",
+            "edge-permutation-4": "棱块位置 4",
+            "edge-permutation-5": "棱块位置 5",
+            "parity": "奇偶校验"
+          },
+          "categories": {
+            "cube-shape": "还原形状",
+            "corner-orientation": "角块朝向",
+            "edge-orientation": "棱块朝向",
+            "corner-permutation": "角块位置",
+            "edge-permutation": "棱块位置",
+            "parity": "奇偶校验"
+          }
+        }
+      }
+    }
+  }
+}

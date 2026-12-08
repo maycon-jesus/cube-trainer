@@ -1,7 +1,7 @@
 <template>
   <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 pb-24">
     <TrainingSection v-if="trainingSet" :set="trainingSet" :algorithms="algorithms ?? []" :selected-ids="selectedIds"
-      @add-to-list="toggleSelection" @train="trainSingle" @train-set="trainSet">
+      @add-to-list="toggleSelection" @train="trainSingle" @train-set="trainSet" @train-category="trainCategory">
       <template #headline>
         <UButton :label="t(`training.${puzzleId}.header.title`)" icon="i-mdi-arrow-left" color="neutral"
           variant="link" class="px-0" :to="localePath(`/training/${puzzleId}`)" />
@@ -104,6 +104,16 @@ function trainSelected() {
   for (const algorithm of selectedAlgorithms.value) {
     customTimerStore.addAlgorithmToTrainingSet(algorithm)
   }
+  navigateTo(localePath({ name: 'training-timer' }))
+}
+
+function trainCategory(category: TrainingSetCategory, categoryAlgorithms: TrainingSetAlgorithm[]) {
+  if (!trainingSet.value || !categoryAlgorithms.length) return
+  customTimerStore.useTrainingSet({
+    ...trainingSet.value,
+    name: `${trainingSet.value.name} · ${category.name}`,
+    algorithmCount: categoryAlgorithms.length,
+  }, categoryAlgorithms)
   navigateTo(localePath({ name: 'training-timer' }))
 }
 

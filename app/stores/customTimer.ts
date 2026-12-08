@@ -15,6 +15,7 @@ export const useCustomTimerStore = defineStore('customTimer', () => {
             description: 'Default training set',
             imageUrl: '',
             algorithmCount: 0,
+            categories: [],
             puzzleId,
         }
         algorithms.value = []
