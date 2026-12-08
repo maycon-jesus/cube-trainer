@@ -33,6 +33,10 @@
             "penaltyRate": {
                 "name": "DNF/+2 rate",
                 "description": "% of solves with a penalty"
+            },
+            "count": {
+                "name": "Total solves",
+                "description": "Number of solves in the period"
             }
         },
         "field": {
@@ -115,6 +119,10 @@
             "penaltyRate": {
                 "name": "Taxa de DNF/+2",
                 "description": "% de resoluções com penalidade"
+            },
+            "count": {
+                "name": "Total de resoluções",
+                "description": "Quantidade de resoluções no período"
             }
         },
         "field": {
@@ -197,6 +205,10 @@
             "penaltyRate": {
                 "name": "Tasa de DNF/+2",
                 "description": "% de resoluciones con penalización"
+            },
+            "count": {
+                "name": "Total de resoluciones",
+                "description": "Cantidad de resoluciones en el período"
             }
         },
         "field": {
@@ -279,6 +291,10 @@
             "penaltyRate": {
                 "name": "DNF/+2 率",
                 "description": "有罚时的成绩占比"
+            },
+            "count": {
+                "name": "总成绩数",
+                "description": "时间段内的成绩数量"
             }
         },
         "field": {

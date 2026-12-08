@@ -60,6 +60,8 @@ const autoLabel = computed(() => {
       return t('label.subX', { time: formatThreshold(stat.thresholdMs) })
     case 'penaltyRate':
       return t(`label.penaltyRate.${stat.penalty === '+2' ? 'plus2' : stat.penalty}`)
+    case 'count':
+      return t('label.count')
   }
 })
 
@@ -69,7 +71,8 @@ const caption = computed(() => {
   const { scope, scopeCount } = props.stat
   if (scope === 'solves') return t('scope.solves', { n: scopeCount })
   if (scope === 'days') return scopeCount === 1 ? t('scope.today') : t('scope.days', { n: scopeCount })
-  return t('scope.all', { n: result.value.count })
+  // The count stat already shows the total as its value.
+  return props.stat.kind === 'count' ? t('scope.allTime') : t('scope.all', { n: result.value.count })
 })
 </script>
 

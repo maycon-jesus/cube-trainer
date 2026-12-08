@@ -21,7 +21,7 @@
         </section>
 
         <!-- Kind-specific options -->
-        <section v-if="draft.kind !== 'stdDev'" class="flex flex-col gap-3">
+        <section v-if="draft.kind !== 'stdDev' && draft.kind !== 'count'" class="flex flex-col gap-3">
           <h3 class="text-xs font-semibold uppercase tracking-widest text-muted">{{ t('section.options') }}</h3>
 
           <template v-if="draft.kind === 'single'">
@@ -155,6 +155,7 @@ const kinds: { value: CustomStatKind, icon: string }[] = [
   { value: 'stdDev', icon: 'i-mdi-chart-bell-curve' },
   { value: 'subX', icon: 'i-mdi-timer-outline' },
   { value: 'penaltyRate', icon: 'i-mdi-alert-circle-outline' },
+  { value: 'count', icon: 'i-mdi-counter' },
 ]
 
 const extremeItems = computed(() => [
@@ -179,9 +180,10 @@ const penaltyItems = computed(() => [
   { label: '+2', value: '+2' },
   { label: t('penalty.any'), value: 'any' },
 ])
+// "Last X solves" would always count X, so the count stat only offers all / last days.
 const scopeItems = computed(() => [
   { label: t('scope.all'), value: 'all' },
-  { label: t('scope.solves'), value: 'solves' },
+  ...(draft.value.kind === 'count' ? [] : [{ label: t('scope.solves'), value: 'solves' }]),
   { label: t('scope.days'), value: 'days' },
 ])
 

@@ -7,7 +7,7 @@ import { effectiveMs, formatMs } from './stats'
 export const CUSTOM_STAT_COLORS = ['primary', 'secondary', 'success', 'info', 'warning', 'error', 'neutral'] as const
 export type CustomStatColor = typeof CUSTOM_STAT_COLORS[number]
 
-export const CUSTOM_STAT_KINDS = ['single', 'average', 'rollingAverage', 'stdDev', 'subX', 'penaltyRate'] as const
+export const CUSTOM_STAT_KINDS = ['single', 'average', 'rollingAverage', 'stdDev', 'subX', 'penaltyRate', 'count'] as const
 export type CustomStatKind = typeof CUSTOM_STAT_KINDS[number]
 
 /** Which solves a stat looks at: all of them, the last N solves or the last N calendar days. */
@@ -43,6 +43,8 @@ export type CustomStatRollingAverage = CustomStatBase & {
 export type CustomStatStdDev = CustomStatBase & { kind: 'stdDev' }
 export type CustomStatSubX = CustomStatBase & { kind: 'subX', thresholdMs: number }
 export type CustomStatPenaltyRate = CustomStatBase & { kind: 'penaltyRate', penalty: 'dnf' | '+2' | 'any' }
+/** Number of solves; only the `all` and `days` scopes make sense for it. */
+export type CustomStatCount = CustomStatBase & { kind: 'count' }
 
 export type CustomStat =
   | CustomStatSingle
@@ -51,11 +53,12 @@ export type CustomStat =
   | CustomStatStdDev
   | CustomStatSubX
   | CustomStatPenaltyRate
+  | CustomStatCount
 
 export type CustomStatResult = {
   /** ms for time stats, 0–100 for percentages; Infinity is a DNF; null when there's not enough data. */
   value: number | null
-  format: 'time' | 'percent'
+  format: 'time' | 'percent' | 'count'
   /** Solves the stat looked at (after applying the scope). */
   count: number
 }
@@ -80,6 +83,7 @@ export function createCustomStat(kind: CustomStatKind, base: Partial<CustomStatB
     case 'stdDev': return { ...common, kind }
     case 'subX': return { ...common, kind, thresholdMs: 10_000 }
     case 'penaltyRate': return { ...common, kind, penalty: 'dnf' }
+    case 'count': return { ...common, kind, scope: common.scope === 'solves' ? 'all' : common.scope }
   }
 }
 
@@ -101,6 +105,7 @@ export function normalizeCustomStat(raw: unknown): CustomStat | null {
   const stat = { ...createCustomStat(value.kind), ...value } as CustomStat
   if (!CUSTOM_STAT_COLORS.includes(stat.color)) stat.color = 'neutral'
   if (!['all', 'solves', 'days'].includes(stat.scope)) stat.scope = 'all'
+  if (stat.kind === 'count' && stat.scope === 'solves') stat.scope = 'all'
   stat.scopeCount = Math.max(1, Math.floor(Number(stat.scopeCount) || 1))
   return stat
 }
@@ -187,6 +192,8 @@ function evaluate(stat: CustomStat, solves: Solve[]): number | null {
         solves.filter((s) => (stat.penalty === 'any' ? s.penalty !== 'none' : s.penalty === stat.penalty)).length,
         solves.length,
       )
+    case 'count':
+      return solves.length
   }
 }
 
@@ -195,13 +202,14 @@ export function computeCustomStat(stat: CustomStat, solves: Solve[], now = Date.
   const scoped = scopeSolves(solves, stat, now)
   return {
     value: evaluate(stat, scoped),
-    format: stat.kind === 'subX' || stat.kind === 'penaltyRate' ? 'percent' : 'time',
+    format: stat.kind === 'count' ? 'count' : stat.kind === 'subX' || stat.kind === 'penaltyRate' ? 'percent' : 'time',
     count: scoped.length,
   }
 }
 
 /** Display string for a stat result. */
 export function formatCustomStatResult(result: CustomStatResult): string {
+  if (result.format === 'count') return String(result.value ?? 0)
   if (result.format === 'percent') {
     if (result.value === null) return '—'
     return `${Number.isInteger(result.value) ? result.value : result.value.toFixed(1)}%`
