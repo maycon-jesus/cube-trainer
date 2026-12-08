@@ -32,63 +32,33 @@ const db = new IndexedDatabase<Solve>('solves', {
   ],
 })
 
-const newestFirst = (a: Solve, b: Solve) => b.createdAt - a.createdAt
-
 export const useSolvesStore = defineStore('solves', () => {
-  const solves = ref<Solve[]>([])
-  const ready = ref(false)
-
-  async function refresh() {
-    if (!import.meta.client) return
-    const all = await db.getEntries(null, 'prev', 10000)
-    solves.value = all.sort(newestFirst)
-    ready.value = true
-  }
-
   async function add(solve: Omit<Solve, 'id'>): Promise<string> {
     const id = await db.add(solve)
-    solves.value = [{ ...solve, id }, ...solves.value]
     return id
   }
 
   async function update(solve: Solve): Promise<void> {
     await db.put(solve)
-    solves.value = solves.value.map((it) => (it.id === solve.id ? solve : it))
   }
 
   async function remove(id: string): Promise<void> {
     await db.delete(id)
-    solves.value = solves.value.filter((it) => it.id !== id)
   }
 
   async function removeBySessionId(sessionId: string): Promise<void> {
     const all = await db.getAllByIndex('sessionId', sessionId)
     await db.bulkDelete(all.map((it) => it.id))
-    solves.value = solves.value.filter((it) => it.sessionId !== sessionId)
   }
 
   async function clear(): Promise<void> {
     await db.clear()
-    solves.value = []
   }
 
-  async function load() {
-    await refresh()
-  }
+  async function load() { }
 
   async function reset() {
-    ready.value = false
-    solves.value = []
     await db.deleteDB()
-  }
-
-  /**
-   * Most recent solves for a training case, newest first. Reads the in-memory
-   * `solves` ref (already newest-first) so callers stay reactive. `limit` caps
-   * the window (default 100, enough for an ao100).
-   */
-  function getByTrainingAlgorithmId(trainingAlgorithmId: string, limit = 100): Solve[] {
-    return solves.value.filter((solve) => solve.trainingAlgorithmId === trainingAlgorithmId).slice(0, limit)
   }
 
   function matchesFilter(filter: SolvesFilter) {
@@ -135,11 +105,10 @@ export const useSolvesStore = defineStore('solves', () => {
     const moved = (await db.getAllByIndex('sessionId', oldSessionId))
       .map((solve) => ({ ...solve, sessionId: newSessionId }))
     await db.bulkPut(moved)
-    solves.value = solves.value.map((it) => (it.sessionId === oldSessionId ? { ...it, sessionId: newSessionId } : it))
   }
 
   return {
-    solves, ready, refresh, add, update, remove, clear, removeBySessionId, reset, load, getByTrainingAlgorithmId, getBySessionId, countBySessionId, getAllWithFilter, countWithFilter, changeSessionId,
+    add, update, remove, clear, removeBySessionId, reset, load, getBySessionId, countBySessionId, getAllWithFilter, countWithFilter, changeSessionId,
   }
 })
 

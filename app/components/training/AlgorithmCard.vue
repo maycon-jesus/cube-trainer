@@ -44,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import { useSolvesStore } from '~/stores/db/solves';
+import { useSolvesStore, type Solve } from '~/stores/db/solves';
 import { bestOf, formatMs, trainingAverages } from '~/utils/stats';
 import { puzzlesDefinition } from '~~/lib/puzzle/puzzlesDefinition';
 
@@ -83,7 +83,10 @@ function onSetupToggle(open: boolean) {
   if (open && !setup.value && !loadingSetup.value) generateSetup()
 }
 
-const caseSolves = computed(() => solvesStore.getByTrainingAlgorithmId(props.algorithm.id))
+const caseSolves = ref<Solve[]>([])
+watch(() => props.algorithm.id, async (id) => {
+  caseSolves.value = await solvesStore.getAllWithFilter({ trainingAlgorithmId: id, page: 1, pageSize: 100 })
+}, { immediate: true })
 
 const statTiles = computed(() => [
   { label: t('statLabels.best'), value: bestOf(caseSolves.value) },
