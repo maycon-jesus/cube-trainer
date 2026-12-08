@@ -68,21 +68,28 @@ const solves = ref<Solve[]>([])
 // Puzzle breakdown ignores the puzzle filter, otherwise it would show a single bar.
 const solvesAllPuzzles = ref<Solve[]>([])
 
+let solvesRequest = 0
+
 async function loadSolves() {
     if (!import.meta.client) return
-    const result = await solvesStore.getAllWithFilter({ ...filter.value, page: 1, pageSize: MAX_SOLVES })
+    const request = ++solvesRequest
+    const currentFilter = filter.value
+    const result = await solvesStore.getAllWithFilter({ ...currentFilter, page: 1, pageSize: MAX_SOLVES })
+    // Ignore stale responses when the filter changed while this one was loading.
+    if (request !== solvesRequest) return
     solves.value = result.sort((a, b) => b.createdAt - a.createdAt)
 
-    if (filter.value.puzzleId === undefined) {
+    if (currentFilter.puzzleId === undefined) {
         solvesAllPuzzles.value = solves.value
         return
     }
     const allPuzzles = await solvesStore.getAllWithFilter({
-        ...filter.value,
+        ...currentFilter,
         puzzleId: undefined,
         page: 1,
         pageSize: MAX_SOLVES,
     })
+    if (request !== solvesRequest) return
     solvesAllPuzzles.value = allPuzzles.sort((a, b) => b.createdAt - a.createdAt)
 }
 

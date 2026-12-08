@@ -103,16 +103,28 @@ async function deleteLast() {
   await refreshSolves()
 }
 
+let solvesRequest = 0
+
 async function refreshSolves() {
+  const request = ++solvesRequest
+  const sessionId = configStore.sessionId
+  const puzzleId = puzzle.value
+  // Config not loaded yet: an empty filter would scan solves from every session/puzzle.
+  if (!sessionId || !puzzleId) {
+    solves.value = []
+    return
+  }
   const trainingAlgorithmIds = customTimerStore.algorithms.map((algorithm) => algorithm.id)
-  solves.value = await solvesStore.getAllWithFilter({
+  const result = await solvesStore.getAllWithFilter({
     type: 'training',
-    sessionId: configStore.sessionId,
-    puzzleId: puzzle.value,
+    sessionId,
+    puzzleId,
     trainingAlgorithmIds,
     pageSize: 1000,
     page: 1,
   })
+  // Ignore stale responses when session/puzzle changed while this one was loading.
+  if (request === solvesRequest) solves.value = result
 }
 
 watch([() => configStore.sessionId, () => trainingSet.value?.id], async () => {

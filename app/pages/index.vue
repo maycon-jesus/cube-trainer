@@ -84,14 +84,25 @@ async function deleteLast() {
   await refrehSolves()
 }
 
+let solvesRequest = 0
+
 async function refrehSolves() {
-  solves.value = await solvesStore.getAllWithFilter({
+  const request = ++solvesRequest
+  const { sessionId, puzzle } = configStore
+  // Config not loaded yet: an empty filter would scan solves from every session/puzzle.
+  if (!sessionId || !puzzle) {
+    solves.value = []
+    return
+  }
+  const result = await solvesStore.getAllWithFilter({
     type: 'normal',
-    sessionId: configStore.sessionId,
-    puzzleId: configStore.puzzle,
+    sessionId,
+    puzzleId: puzzle,
     pageSize: 1000,
     page: 1,
   })
+  // Ignore stale responses when session/puzzle changed while this one was loading.
+  if (request === solvesRequest) solves.value = result
 }
 
 watch([() => configStore.puzzle, () => configStore.sessionId], async () => {

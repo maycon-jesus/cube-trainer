@@ -141,11 +141,18 @@ const rows = computed(() => solves.value.map(solve => ({
     timestamp: formatTimestampParts(locale.value, solve.createdAt),
 })))
 
+let pageRequest = 0
+let paginationRequest = 0
+
 async function loadPage() {
     if (!import.meta.client) return
+    const request = ++pageRequest
     loading.value = true
     try {
-        solves.value = await solvesStore.getAllWithFilter({ ...filter.value, page: page.value, pageSize: PAGE_SIZE })
+        const result = await solvesStore.getAllWithFilter({ ...filter.value, page: page.value, pageSize: PAGE_SIZE })
+        // Ignore stale responses when filter/page changed while this one was loading.
+        if (request !== pageRequest) return
+        solves.value = result
 
         // The current page can disappear (e.g. after deleting the last solve on it).
         if (page.value > 1 && !solves.value.length) {
@@ -153,13 +160,15 @@ async function loadPage() {
         }
     }
     finally {
-        loading.value = false
+        if (request === pageRequest) loading.value = false
     }
 }
 
 async function loadPagination() {
+    const request = ++paginationRequest
     total.value = 0
-    total.value = await solvesStore.countWithFilter(filter.value)
+    const count = await solvesStore.countWithFilter(filter.value)
+    if (request === paginationRequest) total.value = count
 }
 
 watch(filter, async () => {
