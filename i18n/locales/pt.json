@@ -9,7 +9,6 @@
   },
   "statLabels": {
     "best": "melhor",
-    "mean": "média",
     "mo3": "mo3",
     "ao5": "ao5",
     "ao12": "ao12",
@@ -131,10 +130,6 @@
     "hintKey": "espaço",
     "scramble": {
       "preview": "Pré-visualização"
-    },
-    "stats": {
-      "title": "Estatísticas",
-      "solvesCount": "{count} resoluções"
     },
     "solves": {
       "title": "Tempos",

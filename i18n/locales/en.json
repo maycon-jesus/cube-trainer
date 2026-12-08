@@ -12,7 +12,6 @@
   },
   "statLabels": {
     "best": "best",
-    "mean": "mean",
     "mo3": "mo3",
     "ao5": "ao5",
     "ao12": "ao12",
@@ -134,10 +133,6 @@
     "hintKey": "space",
     "scramble": {
       "preview": "Preview"
-    },
-    "stats": {
-      "title": "Statistics",
-      "solvesCount": "{count} solves"
     },
     "solves": {
       "title": "Times",

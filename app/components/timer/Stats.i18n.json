@@ -1,0 +1,50 @@
+{
+    "en": {
+        "title": "Statistics",
+        "add": "Add statistic",
+        "customize": "Customize statistics",
+        "done": "Done",
+        "restore": "Restore defaults",
+        "remove": "Remove",
+        "moveBack": "Move back",
+        "moveForward": "Move forward",
+        "editHint": "Tap a statistic to edit it, or use the arrows to reorder.",
+        "empty": "No statistics selected."
+    },
+    "pt": {
+        "title": "Estatísticas",
+        "add": "Adicionar estatística",
+        "customize": "Personalizar estatísticas",
+        "done": "Concluir",
+        "restore": "Restaurar padrão",
+        "remove": "Remover",
+        "moveBack": "Mover para trás",
+        "moveForward": "Mover para frente",
+        "editHint": "Toque em uma estatística para editá-la ou use as setas para reordenar.",
+        "empty": "Nenhuma estatística selecionada."
+    },
+    "es": {
+        "title": "Estadísticas",
+        "add": "Añadir estadística",
+        "customize": "Personalizar estadísticas",
+        "done": "Listo",
+        "restore": "Restaurar predeterminadas",
+        "remove": "Eliminar",
+        "moveBack": "Mover atrás",
+        "moveForward": "Mover adelante",
+        "editHint": "Toca una estadística para editarla o usa las flechas para reordenar.",
+        "empty": "Ninguna estadística seleccionada."
+    },
+    "zh": {
+        "title": "统计",
+        "add": "添加统计",
+        "customize": "自定义统计",
+        "done": "完成",
+        "restore": "恢复默认",
+        "remove": "删除",
+        "moveBack": "前移",
+        "moveForward": "后移",
+        "editHint": "点击统计进行编辑，或用箭头调整顺序。",
+        "empty": "未选择任何统计。"
+    }
+}

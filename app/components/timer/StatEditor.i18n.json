@@ -1,0 +1,330 @@
+{
+    "en": {
+        "titleAdd": "Add statistic",
+        "titleEdit": "Edit statistic",
+        "section": {
+            "type": "Type",
+            "options": "Options",
+            "scope": "Solves to consider",
+            "appearance": "Appearance",
+            "preview": "Preview"
+        },
+        "kind": {
+            "single": {
+                "name": "Single",
+                "description": "Best or worst time"
+            },
+            "average": {
+                "name": "Average",
+                "description": "Average or mean of solves"
+            },
+            "rollingAverage": {
+                "name": "Best/worst average",
+                "description": "Best or worst aoX ever reached"
+            },
+            "stdDev": {
+                "name": "Std. deviation",
+                "description": "How consistent your times are"
+            },
+            "subX": {
+                "name": "Sub-X",
+                "description": "% of solves under a time"
+            },
+            "penaltyRate": {
+                "name": "DNF/+2 rate",
+                "description": "% of solves with a penalty"
+            }
+        },
+        "field": {
+            "solves": "Solves in the average",
+            "pick": "Which solves",
+            "method": "Calculation",
+            "size": "Average of",
+            "threshold": "Time limit",
+            "color": "Color",
+            "name": "Name (optional)",
+            "solvesAllHelp": "DNFs are ignored when averaging every solve."
+        },
+        "extreme": {
+            "best": "Best",
+            "worst": "Worst"
+        },
+        "sizeMode": {
+            "all": "All",
+            "count": "Fixed number"
+        },
+        "pick": {
+            "latest": "Latest",
+            "best": "Best",
+            "worst": "Worst"
+        },
+        "method": {
+            "wca": "WCA average",
+            "mean": "Simple mean"
+        },
+        "methodHelp": {
+            "wca": "Drops the best and worst 5% (at least one of each) before averaging.",
+            "mean": "Considers every solve; any DNF makes it a DNF."
+        },
+        "penalty": {
+            "any": "Both"
+        },
+        "scope": {
+            "all": "All",
+            "solves": "Last solves",
+            "days": "Last days"
+        },
+        "seconds": "seconds",
+        "namePlaceholder": "Automatic",
+        "add": "Add",
+        "save": "Save",
+        "cancel": "Cancel",
+        "remove": "Remove"
+    },
+    "pt": {
+        "titleAdd": "Adicionar estatística",
+        "titleEdit": "Editar estatística",
+        "section": {
+            "type": "Tipo",
+            "options": "Opções",
+            "scope": "Resoluções consideradas",
+            "appearance": "Aparência",
+            "preview": "Prévia"
+        },
+        "kind": {
+            "single": {
+                "name": "Single",
+                "description": "Melhor ou pior tempo"
+            },
+            "average": {
+                "name": "Média",
+                "description": "Média WCA ou simples das resoluções"
+            },
+            "rollingAverage": {
+                "name": "Melhor/pior média",
+                "description": "Melhor ou pior aoX já alcançada"
+            },
+            "stdDev": {
+                "name": "Desvio padrão",
+                "description": "Quão consistentes são seus tempos"
+            },
+            "subX": {
+                "name": "Sub-X",
+                "description": "% de resoluções abaixo de um tempo"
+            },
+            "penaltyRate": {
+                "name": "Taxa de DNF/+2",
+                "description": "% de resoluções com penalidade"
+            }
+        },
+        "field": {
+            "solves": "Resoluções na média",
+            "pick": "Quais resoluções",
+            "method": "Cálculo",
+            "size": "Média de",
+            "threshold": "Tempo limite",
+            "color": "Cor",
+            "name": "Nome (opcional)",
+            "solvesAllHelp": "DNFs são ignorados na média de todas as resoluções."
+        },
+        "extreme": {
+            "best": "Melhor",
+            "worst": "Pior"
+        },
+        "sizeMode": {
+            "all": "Todas",
+            "count": "Quantidade fixa"
+        },
+        "pick": {
+            "latest": "Últimas",
+            "best": "Melhores",
+            "worst": "Piores"
+        },
+        "method": {
+            "wca": "Média WCA",
+            "mean": "Média simples"
+        },
+        "methodHelp": {
+            "wca": "Descarta os 5% melhores e piores (ao menos um de cada) antes da média.",
+            "mean": "Considera todas as resoluções; qualquer DNF torna o resultado DNF."
+        },
+        "penalty": {
+            "any": "Ambos"
+        },
+        "scope": {
+            "all": "Todas",
+            "solves": "Últimas resoluções",
+            "days": "Últimos dias"
+        },
+        "seconds": "segundos",
+        "namePlaceholder": "Automático",
+        "add": "Adicionar",
+        "save": "Salvar",
+        "cancel": "Cancelar",
+        "remove": "Remover"
+    },
+    "es": {
+        "titleAdd": "Añadir estadística",
+        "titleEdit": "Editar estadística",
+        "section": {
+            "type": "Tipo",
+            "options": "Opciones",
+            "scope": "Resoluciones consideradas",
+            "appearance": "Apariencia",
+            "preview": "Vista previa"
+        },
+        "kind": {
+            "single": {
+                "name": "Single",
+                "description": "Mejor o peor tiempo"
+            },
+            "average": {
+                "name": "Media",
+                "description": "Media WCA o simple de las resoluciones"
+            },
+            "rollingAverage": {
+                "name": "Mejor/peor media",
+                "description": "Mejor o peor aoX alcanzada"
+            },
+            "stdDev": {
+                "name": "Desviación estándar",
+                "description": "Qué tan consistentes son tus tiempos"
+            },
+            "subX": {
+                "name": "Sub-X",
+                "description": "% de resoluciones bajo un tiempo"
+            },
+            "penaltyRate": {
+                "name": "Tasa de DNF/+2",
+                "description": "% de resoluciones con penalización"
+            }
+        },
+        "field": {
+            "solves": "Resoluciones en la media",
+            "pick": "Qué resoluciones",
+            "method": "Cálculo",
+            "size": "Media de",
+            "threshold": "Tiempo límite",
+            "color": "Color",
+            "name": "Nombre (opcional)",
+            "solvesAllHelp": "Los DNF se ignoran en la media de todas las resoluciones."
+        },
+        "extreme": {
+            "best": "Mejor",
+            "worst": "Peor"
+        },
+        "sizeMode": {
+            "all": "Todas",
+            "count": "Cantidad fija"
+        },
+        "pick": {
+            "latest": "Últimas",
+            "best": "Mejores",
+            "worst": "Peores"
+        },
+        "method": {
+            "wca": "Media WCA",
+            "mean": "Media simple"
+        },
+        "methodHelp": {
+            "wca": "Descarta el 5% mejor y peor (al menos uno de cada) antes de promediar.",
+            "mean": "Considera todas las resoluciones; cualquier DNF hace que el resultado sea DNF."
+        },
+        "penalty": {
+            "any": "Ambos"
+        },
+        "scope": {
+            "all": "Todas",
+            "solves": "Últimas resoluciones",
+            "days": "Últimos días"
+        },
+        "seconds": "segundos",
+        "namePlaceholder": "Automático",
+        "add": "Añadir",
+        "save": "Guardar",
+        "cancel": "Cancelar",
+        "remove": "Eliminar"
+    },
+    "zh": {
+        "titleAdd": "添加统计",
+        "titleEdit": "编辑统计",
+        "section": {
+            "type": "类型",
+            "options": "选项",
+            "scope": "统计范围",
+            "appearance": "外观",
+            "preview": "预览"
+        },
+        "kind": {
+            "single": {
+                "name": "单次",
+                "description": "最佳或最差成绩"
+            },
+            "average": {
+                "name": "平均",
+                "description": "WCA 平均或算术平均"
+            },
+            "rollingAverage": {
+                "name": "最佳/最差平均",
+                "description": "达到过的最佳或最差 aoX"
+            },
+            "stdDev": {
+                "name": "标准差",
+                "description": "成绩的稳定程度"
+            },
+            "subX": {
+                "name": "Sub-X",
+                "description": "低于某个时间的成绩占比"
+            },
+            "penaltyRate": {
+                "name": "DNF/+2 率",
+                "description": "有罚时的成绩占比"
+            }
+        },
+        "field": {
+            "solves": "平均的成绩数",
+            "pick": "选取哪些成绩",
+            "method": "计算方式",
+            "size": "平均次数",
+            "threshold": "时间界限",
+            "color": "颜色",
+            "name": "名称（可选）",
+            "solvesAllHelp": "对全部成绩求平均时忽略 DNF。"
+        },
+        "extreme": {
+            "best": "最佳",
+            "worst": "最差"
+        },
+        "sizeMode": {
+            "all": "全部",
+            "count": "固定数量"
+        },
+        "pick": {
+            "latest": "最近",
+            "best": "最佳",
+            "worst": "最差"
+        },
+        "method": {
+            "wca": "WCA 平均",
+            "mean": "算术平均"
+        },
+        "methodHelp": {
+            "wca": "去掉最好和最差的 5%（各至少一次）后再求平均。",
+            "mean": "计入所有成绩；任何 DNF 都会使结果为 DNF。"
+        },
+        "penalty": {
+            "any": "两者"
+        },
+        "scope": {
+            "all": "全部",
+            "solves": "最近成绩",
+            "days": "最近天数"
+        },
+        "seconds": "秒",
+        "namePlaceholder": "自动",
+        "add": "添加",
+        "save": "保存",
+        "cancel": "取消",
+        "remove": "删除"
+    }
+}

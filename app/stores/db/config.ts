@@ -2,6 +2,7 @@ import { useSessionsStore } from "./sessions"
 import { defaultThemeName } from "~~/config/themes"
 import { puzzlesDefinition } from "~~/lib/puzzle/puzzlesDefinition"
 import { IndexedDatabase } from "~~/lib/db/indexedDatabase"
+import { defaultCustomStats, normalizeCustomStat, type CustomStat } from "~/utils/customStats"
 
 export type Config = {
     id: string,
@@ -13,7 +14,8 @@ const db = new IndexedDatabase<Config>('config', {})
 enum ConfigKeys {
     SessionId = 'sessionId',
     Puzzle = 'puzzle',
-    Theme = 'theme'
+    Theme = 'theme',
+    TimerStats = 'timerStats'
 }
 
 const configEntry = <T>(id: ConfigKeys, defValue: T) => {
@@ -21,7 +23,7 @@ const configEntry = <T>(id: ConfigKeys, defValue: T) => {
     return computed({
         get: () => entry.value,
         set: async (value: T) => {
-            if(entry.value !== defValue){
+            if (entry.value !== defValue) {
                 await db.put({
                     id: id,
                     value: value
@@ -36,23 +38,36 @@ export const useConfigStore = defineStore('config', () => {
     const sessionId = configEntry(ConfigKeys.SessionId, '')
     const puzzle = configEntry(ConfigKeys.Puzzle, '')
     const theme = configEntry(ConfigKeys.Theme, '')
+    const timerStats = ref<CustomStat[]>(defaultCustomStats())
 
+    async function setTimerStats(stats: CustomStat[]) {
+        const plain: CustomStat[] = JSON.parse(JSON.stringify(stats))
+        timerStats.value = plain
+        await db.put({ id: ConfigKeys.TimerStats, value: plain })
+    }
+
+    async function resetTimerStats() {
+        timerStats.value = defaultCustomStats()
+        await db.delete(ConfigKeys.TimerStats)
+    }
 
     async function load() {
         sessionId.value = await loadSelectedSessionId()
         puzzle.value = await loadSelectedCubeType()
         theme.value = await loadSelectedTheme()
+        timerStats.value = await loadTimerStats()
     }
 
     async function reset() {
         sessionId.value = ''
         puzzle.value = ''
         theme.value = ''
+        timerStats.value = defaultCustomStats()
         await db.deleteDB()
     }
 
     return {
-        load, sessionId, puzzle, theme, reset,
+        load, sessionId, puzzle, theme, reset, timerStats, setTimerStats, resetTimerStats,
     }
 })
 
@@ -113,4 +128,10 @@ async function loadSelectedTheme(): Promise<string> {
         return selectedTheme.value
     }
 }
+async function loadTimerStats(): Promise<CustomStat[]> {
+    const stored = await db.get(ConfigKeys.TimerStats)
+    if (!Array.isArray(stored?.value)) return defaultCustomStats()
+    return stored.value.map(normalizeCustomStat).filter((stat): stat is CustomStat => stat !== null)
+}
+
 export { db as configDb }

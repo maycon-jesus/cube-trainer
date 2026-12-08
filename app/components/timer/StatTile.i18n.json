@@ -1,0 +1,70 @@
+{
+    "en": {
+        "label": {
+            "single": { "best": "Best", "worst": "Worst" },
+            "averageAll": { "mean": "Mean", "wca": "Average" },
+            "average": { "latest": "{code}", "best": "{code} of best", "worst": "{code} of worst" },
+            "rolling": { "best": "Best {code}", "worst": "Worst {code}" },
+            "stdDev": "Std. deviation",
+            "subX": "Sub-{time}",
+            "penaltyRate": { "dnf": "DNF rate", "plus2": "+2 rate", "any": "Penalty rate" }
+        },
+        "scope": {
+            "all": "all solves ({n})",
+            "solves": "last {n} solves",
+            "days": "last {n} days",
+            "today": "today"
+        }
+    },
+    "pt": {
+        "label": {
+            "single": { "best": "Melhor", "worst": "Pior" },
+            "averageAll": { "mean": "Média", "wca": "Média aparada" },
+            "average": { "latest": "{code}", "best": "{code} dos melhores", "worst": "{code} dos piores" },
+            "rolling": { "best": "Melhor {code}", "worst": "Pior {code}" },
+            "stdDev": "Desvio padrão",
+            "subX": "Sub-{time}",
+            "penaltyRate": { "dnf": "Taxa de DNF", "plus2": "Taxa de +2", "any": "Taxa de penalidade" }
+        },
+        "scope": {
+            "all": "todas as resoluções ({n})",
+            "solves": "últimas {n} resoluções",
+            "days": "últimos {n} dias",
+            "today": "hoje"
+        }
+    },
+    "es": {
+        "label": {
+            "single": { "best": "Mejor", "worst": "Peor" },
+            "averageAll": { "mean": "Media", "wca": "Media recortada" },
+            "average": { "latest": "{code}", "best": "{code} de los mejores", "worst": "{code} de los peores" },
+            "rolling": { "best": "Mejor {code}", "worst": "Peor {code}" },
+            "stdDev": "Desviación estándar",
+            "subX": "Sub-{time}",
+            "penaltyRate": { "dnf": "Tasa de DNF", "plus2": "Tasa de +2", "any": "Tasa de penalización" }
+        },
+        "scope": {
+            "all": "todas las resoluciones ({n})",
+            "solves": "últimas {n} resoluciones",
+            "days": "últimos {n} días",
+            "today": "hoy"
+        }
+    },
+    "zh": {
+        "label": {
+            "single": { "best": "最佳", "worst": "最差" },
+            "averageAll": { "mean": "平均", "wca": "去尾平均" },
+            "average": { "latest": "{code}", "best": "最佳成绩 {code}", "worst": "最差成绩 {code}" },
+            "rolling": { "best": "最佳 {code}", "worst": "最差 {code}" },
+            "stdDev": "标准差",
+            "subX": "Sub-{time}",
+            "penaltyRate": { "dnf": "DNF 率", "plus2": "+2 率", "any": "罚时率" }
+        },
+        "scope": {
+            "all": "全部成绩（{n}）",
+            "solves": "最近 {n} 次",
+            "days": "最近 {n} 天",
+            "today": "今天"
+        }
+    }
+}

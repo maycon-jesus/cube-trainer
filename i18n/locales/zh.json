@@ -12,7 +12,6 @@
   },
   "statLabels": {
     "best": "最佳",
-    "mean": "平均",
     "mo3": "mo3",
     "ao5": "ao5",
     "ao12": "ao12",
@@ -134,10 +133,6 @@
     "hintKey": "空格键",
     "scramble": {
       "preview": "预览"
-    },
-    "stats": {
-      "title": "统计",
-      "solvesCount": "{count} 次复原"
     },
     "solves": {
       "title": "成绩",
