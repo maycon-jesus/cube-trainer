@@ -12,9 +12,8 @@ export const basicCategories: TrainingSetCategory[] = [
 function createAlgorithm(name: string, solves: string[]): TrainingSetAlgorithm {
     return {
         name: `puzzles.sq1.sets.basic.cases.${name}`,
-        id: `sq1-basic-${name}`,
+        id: `basic-${name}`,
         imageUrl: `/img/puzzles/sq1/training-sets/basic/${name}.svg`,
-        // "cube-shape-1" -> "cube-shape"; "parity" -> "parity"
         categoryId: name.replace(/-\d+$/, ""),
         solves: solves
     }

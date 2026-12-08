@@ -22,6 +22,13 @@
                         "yellow-corner-2": "黄色角块 2",
                         "yellow-middle-clockwise": "黄色棱块（顺时针）",
                         "yellow-middle-anticlockwise": "黄色棱块（逆时针）"
+                    },
+                    "categories": {
+                        "second-layer": "第二层",
+                        "yellow-cross": "黄色十字",
+                        "yellow-face": "黄色顶面",
+                        "yellow-corner": "黄色角块",
+                        "yellow-middle": "黄色棱块"
                     }
                 }
             }

@@ -22,6 +22,13 @@
                         "yellow-corner-2": "Yellow Corners 2",
                         "yellow-middle-clockwise": "Yellow Edges (Clockwise)",
                         "yellow-middle-anticlockwise": "Yellow Edges (Counterclockwise)"
+                    },
+                    "categories": {
+                        "second-layer": "Second Layer",
+                        "yellow-cross": "Yellow Cross",
+                        "yellow-face": "Yellow Face",
+                        "yellow-corner": "Yellow Corners",
+                        "yellow-middle": "Yellow Edges"
                     }
                 }
             }

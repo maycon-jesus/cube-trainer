@@ -2,7 +2,7 @@ import type { TrainingSet } from "../../types/training"
 import pllAlgorithms from "./pll"
 import ollAlgorithms from "./oll"
 import f2lAlgorithms from "./f2l"
-import basicAlgorithms from "./basic"
+import basicAlgorithms, { basicCategories } from "./basic"
 
 export default [
     {
@@ -10,7 +10,7 @@ export default [
         id: 'basic',
         description: 'puzzles.3x3x3.sets.basic.description',
         imageUrl: '/img/puzzles/3x3x3/training-sets/basic.png',
-        categories: [],
+        categories: basicCategories,
         algorithms: basicAlgorithms,
     },
     {

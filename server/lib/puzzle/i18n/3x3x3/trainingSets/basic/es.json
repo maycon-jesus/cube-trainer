@@ -22,6 +22,13 @@
                         "yellow-corner-2": "Esquinas Amarillas 2",
                         "yellow-middle-clockwise": "Aristas Amarillas (Horario)",
                         "yellow-middle-anticlockwise": "Aristas Amarillas (Antihorario)"
+                    },
+                    "categories": {
+                        "second-layer": "Segunda Capa",
+                        "yellow-cross": "Cruz Amarilla",
+                        "yellow-face": "Cara Amarilla",
+                        "yellow-corner": "Esquinas Amarillas",
+                        "yellow-middle": "Aristas Amarillas"
                     }
                 }
             }
