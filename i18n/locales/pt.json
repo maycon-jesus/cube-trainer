@@ -223,6 +223,12 @@
       "deleteConfirmText": "Tem certeza de que deseja excluir \"{name}\"?",
       "edit": "Editar playlist",
       "saveChanges": "Salvar alterações"
+    },
+    "sq1": {
+      "header": {
+        "title": "Treinar algoritmos Square-1",
+        "subtitle": "Pratique os algoritmos por conjunto e domine cada caso"
+      }
     }
   },
   "patterns": {
@@ -310,6 +316,16 @@
           "f2l": {
             "title": "Treino de Algoritmos F2L do 3x3x3",
             "description": "Aprenda e pratique os casos de F2L para juntar o canto com a sua aresta e inserir o par no slot. Treine cada caso para acelerar suas resoluções."
+          }
+        }
+      },
+      "sq1": {
+        "title": "Treino de Algoritmos Square-1",
+        "description": "Treine os algoritmos básicos do Square-1 para iniciantes e domine cada caso para melhorar seus tempos.",
+        "sets": {
+          "basic": {
+            "title": "Treino de Algoritmos Básicos do Square-1",
+            "description": "Aprenda e pratique os algoritmos do método para iniciantes do Square-1: forma de cubo, orientação e permutação das quinas e dos meios, e paridade. Ideal para quem está aprendendo a resolver o Square-1."
           }
         }
       }

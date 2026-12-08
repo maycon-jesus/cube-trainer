@@ -226,6 +226,12 @@
       "deleteConfirmText": "Are you sure you want to delete \"{name}\"?",
       "edit": "Edit playlist",
       "saveChanges": "Save changes"
+    },
+    "sq1": {
+      "header": {
+        "title": "Train Square-1 algorithms",
+        "subtitle": "Practice algorithms set by set and master every case"
+      }
     }
   },
   "patterns": {
@@ -313,6 +319,16 @@
           "f2l": {
             "title": "3x3x3 F2L Algorithm Training",
             "description": "Learn and practice the F2L cases to pair the corner with its edge and insert them into the slot. Drill every case to speed up your solves."
+          }
+        }
+      },
+      "sq1": {
+        "title": "Square-1 Algorithm Training",
+        "description": "Train the Square-1 beginner basic algorithms and master every case to improve your solve times.",
+        "sets": {
+          "basic": {
+            "title": "Square-1 Basic Algorithms Training",
+            "description": "Learn and practice the Square-1 beginner's method algorithms: cube shape, corner and edge orientation, corner and edge permutation, and parity. Perfect for anyone learning to solve the Square-1."
           }
         }
       }

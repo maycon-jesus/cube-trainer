@@ -226,6 +226,12 @@
       "deleteConfirmText": "确定要删除“{name}”吗？",
       "edit": "编辑训练列表",
       "saveChanges": "保存更改"
+    },
+    "sq1": {
+      "header": {
+        "title": "训练 Square-1 算法",
+        "subtitle": "逐组练习算法，掌握每一种情况"
+      }
     }
   },
   "patterns": {
@@ -313,6 +319,16 @@
           "f2l": {
             "title": "3x3x3 F2L 公式训练",
             "description": "学习并练习 F2L 情形，将角块与对应棱块配对并插入槽位。反复训练每个情形，加快你的复原速度。"
+          }
+        }
+      },
+      "sq1": {
+        "title": "Square-1 公式训练",
+        "description": "训练 Square-1 新手入门的基础公式，掌握每个情形，提升你的复原成绩。",
+        "sets": {
+          "basic": {
+            "title": "Square-1 基础公式训练",
+            "description": "学习并练习 Square-1 新手入门法的公式：还原形状、角块和棱块的朝向与位置，以及奇偶校验。非常适合正在学习还原 Square-1 的玩家。"
           }
         }
       }
