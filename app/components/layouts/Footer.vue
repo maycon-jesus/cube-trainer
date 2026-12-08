@@ -1,11 +1,7 @@
 <script setup lang="ts">
 const { t } = useI18n()
-const { public: { version, githubUrl, licenseUrl, buyMeCoffeeUrl } } = useRuntimeConfig()
-const posthog = usePostHog()
-
-function onDonateClick() {
-  posthog?.capture('donate_clicked', { location: 'footer' })
-}
+const { public: { version, githubUrl, licenseUrl } } = useRuntimeConfig()
+const donateModal = useDonateModal()
 
 // Decorative WCA-style sticker colors.
 const stickers = ['#009b48', '#f5f5f5', '#b71234', '#ffd500', '#0045ad', '#ff5800']
@@ -39,8 +35,8 @@ const stickerStrip = [...stickers, ...stickers]
     <template #right>
       <UButton :to="githubUrl" target="_blank" icon="i-mdi-github" label="GitHub" color="neutral" variant="link"
         size="xs" />
-      <UButton :to="buyMeCoffeeUrl" target="_blank" icon="i-mdi-hand-heart" :label="t('footer.donate')" color="neutral"
-        variant="link" size="xs" @click="onDonateClick" />
+      <UButton icon="i-mdi-hand-heart" :label="t('footer.donate')" color="neutral" variant="link" size="xs"
+        @click="donateModal.show('footer')" />
       <UButton :to="licenseUrl" target="_blank" icon="i-mdi-license" :label="t('footer.license')" color="neutral"
         variant="link" size="xs" />
     </template>

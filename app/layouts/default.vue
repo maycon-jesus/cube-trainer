@@ -9,8 +9,7 @@ const { t } = useI18n({ useScope: 'global' })
 // Navigation labels live in this layout's own <i18n> block.
 const { t: tNav } = useI18n({ useScope: 'local' })
 const localePath = useLocalePath()
-const { public: { buyMeCoffeeUrl } } = useRuntimeConfig()
-const posthog = usePostHog()
+const donateModal = useDonateModal()
 
 useHead({ bodyAttrs: { class: 'overflow-hidden' } })
 
@@ -40,9 +39,7 @@ const navItems = computed<NavigationMenuItem[]>(() => [
 const footerItems = computed<NavigationMenuItem[]>(() => [{
   label: tNav('nav.donate'),
   icon: 'i-mdi-hand-heart',
-  to: buyMeCoffeeUrl,
-  target: '_blank',
-  onSelect: () => posthog?.capture('donate_clicked', { location: 'nav_drawer' }),
+  onSelect: () => donateModal.show('nav_drawer'),
 }])
 
 // --- Screen wake lock -------------------------------------------------------
@@ -94,6 +91,7 @@ onBeforeUnmount(() => {
 <template>
   <UDashboardGroup unit="rem">
     <AppLoading />
+    <DonateModal />
 
     <UDashboardSidebar :key="sidebarKey" collapsible :ui="{ footer: 'border-t border-default' }">
       <template #header="{ collapsed }">

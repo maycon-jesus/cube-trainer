@@ -24,6 +24,7 @@ export default defineNuxtConfig({
       githubUrl: 'https://github.com/maycon-jesus/cube-trainer',
       licenseUrl: 'https://github.com/maycon-jesus/cube-trainer/blob/main/LICENSE',
       buyMeCoffeeUrl: 'https://buymeacoffee.com/mayconjesus',
+      pixKey: 'pix@mayconjesus.dev',
     },
   },
   app: {

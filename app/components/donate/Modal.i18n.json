@@ -1,0 +1,82 @@
+{
+    "pt": {
+        "donate": {
+            "title": "Apoie o Cube Trainer",
+            "subtitle": "Seu apoio mantém o projeto vivo",
+            "intro": "O Cube Trainer é um projeto pessoal, feito no tempo livre por um cuber para outros cubers.",
+            "highlights": {
+                "openSource": "Código aberto sob a licença MIT: qualquer pessoa pode ver, usar e contribuir.",
+                "noAds": "Sem anúncios e sem pop-ups atrapalhando seus solves.",
+                "free": "Todas as funcionalidades são gratuitas, sem paywall nem plano premium.",
+                "costs": "Domínio, hospedagem e desenvolvimento têm custos que saem do meu bolso."
+            },
+            "ask": "Se o app te ajuda a treinar, considere fazer uma doação de qualquer valor. Toda ajuda faz diferença!",
+            "buyMeCoffee": "Buy Me a Coffee",
+            "pix": "Pix",
+            "pixKey": "Chave Pix",
+            "copy": "Copiar",
+            "copied": "Copiado!",
+            "otherWays": "Não pode doar agora? Deixar uma estrela no repositório também ajuda:"
+        }
+    },
+    "en": {
+        "donate": {
+            "title": "Support Cube Trainer",
+            "subtitle": "Your support keeps the project alive",
+            "intro": "Cube Trainer is a personal project, built in my free time by a cuber for other cubers.",
+            "highlights": {
+                "openSource": "Open source under the MIT license: anyone can read, use and contribute to the code.",
+                "noAds": "No ads and no pop-ups getting in the way of your solves.",
+                "free": "Every feature is free, with no paywall or premium plan.",
+                "costs": "Domain, hosting and development costs come out of my own pocket."
+            },
+            "ask": "If the app helps your practice, please consider a donation of any amount. Every bit helps!",
+            "buyMeCoffee": "Buy Me a Coffee",
+            "pix": "Pix (Brazil)",
+            "pixKey": "Pix key",
+            "copy": "Copy",
+            "copied": "Copied!",
+            "otherWays": "Can't donate right now? Starring the repository also helps:"
+        }
+    },
+    "es": {
+        "donate": {
+            "title": "Apoya Cube Trainer",
+            "subtitle": "Tu apoyo mantiene vivo el proyecto",
+            "intro": "Cube Trainer es un proyecto personal, hecho en mi tiempo libre por un cuber para otros cubers.",
+            "highlights": {
+                "openSource": "Código abierto bajo la licencia MIT: cualquiera puede ver, usar y contribuir al código.",
+                "noAds": "Sin anuncios ni ventanas emergentes que interrumpan tus solves.",
+                "free": "Todas las funciones son gratuitas, sin paywall ni plan premium.",
+                "costs": "El dominio, el hosting y el desarrollo tienen costos que salen de mi bolsillo."
+            },
+            "ask": "Si la app te ayuda a entrenar, considera hacer una donación de cualquier monto. ¡Toda ayuda cuenta!",
+            "buyMeCoffee": "Buy Me a Coffee",
+            "pix": "Pix (Brasil)",
+            "pixKey": "Clave Pix",
+            "copy": "Copiar",
+            "copied": "¡Copiado!",
+            "otherWays": "¿No puedes donar ahora? Dar una estrella al repositorio también ayuda:"
+        }
+    },
+    "zh": {
+        "donate": {
+            "title": "支持 Cube Trainer",
+            "subtitle": "你的支持让项目持续运转",
+            "intro": "Cube Trainer 是一个个人项目，由一名魔方玩家利用业余时间为其他魔方玩家打造。",
+            "highlights": {
+                "openSource": "基于 MIT 许可证开源：任何人都可以查看、使用并贡献代码。",
+                "noAds": "没有广告，也没有弹窗打扰你的复原。",
+                "free": "所有功能完全免费，没有付费墙或高级会员。",
+                "costs": "域名、托管和开发的费用都由我自己承担。"
+            },
+            "ask": "如果这个应用对你的练习有帮助，欢迎任意金额的捐赠。每一份支持都很重要！",
+            "buyMeCoffee": "Buy Me a Coffee",
+            "pix": "Pix（巴西）",
+            "pixKey": "Pix 密钥",
+            "copy": "复制",
+            "copied": "已复制！",
+            "otherWays": "暂时无法捐赠？给仓库点个星也是一种支持："
+        }
+    }
+}
