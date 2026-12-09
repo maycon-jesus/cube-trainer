@@ -5,6 +5,11 @@
       "active": "Wake lock ativo — a tela vai continuar ligada",
       "inactive": "Wake lock inativo — a tela pode desligar",
       "unsupported": "Wake lock de tela não é suportado neste navegador"
+    },
+    "units": {
+      "hour": "h",
+      "minute": "min",
+      "second": "s"
     }
   },
   "statLabels": {
@@ -43,87 +48,6 @@
   "puzzle": {
     "label": "Quebra-cabeça",
     "all": "Todos"
-  },
-  "stats": {
-    "common": {
-      "notEnoughData": "Dados insuficientes"
-    },
-    "kpi": {
-      "totalSolves": "Total de resoluções",
-      "personalBest": "Recorde pessoal",
-      "currentStreak": "Sequência atual",
-      "daysPracticed": "Dias praticados"
-    },
-    "timeSpent": {
-      "title": "Tempo gasto",
-      "subtitle": {
-        "today": "Praticado hoje",
-        "week": "Praticado nos últimos 7 dias",
-        "month": "Praticado nos últimos 30 dias",
-        "year": "Praticado nos últimos 365 dias"
-      },
-      "ranges": {
-        "today": "Hoje",
-        "week": "Semana",
-        "month": "Mês",
-        "year": "Ano"
-      },
-      "units": {
-        "hour": "h",
-        "minute": "min",
-        "second": "s"
-      },
-      "solves": "Solves",
-      "perSolve": "Por solve",
-      "activeDays": "Dias ativos",
-      "perDay": "Por dia ativo",
-      "delta": "{value} vs. período anterior"
-    },
-    "bestAverages": {
-      "title": "Melhores médias"
-    },
-    "streak": {
-      "title": "Rastreador de sequência",
-      "sub": "Sub-",
-      "current": "Atual",
-      "best": "Melhor",
-      "days": "Dias"
-    },
-    "timeOfDay": {
-      "title": "Análise por horário",
-      "bestTime": "Melhor horário",
-      "boost": "Ganho",
-      "insight": "Você faz em média {time} durante {period}, o que é {boost} mais rápido que seu pior horário do dia.",
-      "periods": {
-        "night": "a madrugada",
-        "morning": "a manhã",
-        "afternoon": "a tarde",
-        "evening": "a noite"
-      }
-    },
-    "performance": {
-      "title": "Desempenho ao longo do tempo",
-      "week": "S",
-      "month": "M",
-      "year": "A",
-      "all": "Tudo"
-    },
-    "distribution": {
-      "title": "Distribuição",
-      "empty": "Dados insuficientes para distribuição"
-    },
-    "byPuzzle": {
-      "title": "Solves por cubo",
-      "empty": "Nenhum solve ainda"
-    },
-    "calendar": {
-      "title": "Calendário de prática",
-      "less": "Menos",
-      "more": "Mais"
-    },
-    "pbJourney": {
-      "title": "Jornada de recordes"
-    }
   },
   "timer": {
     "hint": "Segure {key} e solte para iniciar · pressione para parar",

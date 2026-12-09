@@ -1,0 +1,290 @@
+{
+    "en": {
+        "consistency": {
+            "levels": {
+                "high": "Very consistent",
+                "good": "Consistent",
+                "moderate": "Moderate consistency",
+                "low": "Inconsistent times"
+            }
+        },
+        "insights": {
+            "title": "Insights",
+            "description": "What your solves are telling you",
+            "emptyTitle": "Insights unlock soon",
+            "emptyDescription": "Do {count} more solve to unlock personalized insights. | Do {count} more solves to unlock personalized insights.",
+            "newPb": {
+                "title": "New personal best!",
+                "description": "You hit {time} on {date}, {delta} faster than your previous record."
+            },
+            "ao5Record": {
+                "title": "Your current ao5 is a record",
+                "description": "{time} is the best average of 5 you've ever done. Keep it rolling!"
+            },
+            "nearAo5Record": {
+                "title": "Close to your ao5 record",
+                "description": "Your current ao5 ({current}) is just {gap} off your best ({best})."
+            },
+            "trend": {
+                "faster": {
+                    "title": "You're getting faster",
+                    "description": "Your last {size} solves average {time}, {pct} faster than the {size} before."
+                },
+                "slower": {
+                    "title": "A bit slower lately",
+                    "description": "Your last {size} solves average {time}, {pct} slower than the {size} before. Rest or a fresh approach might help."
+                },
+                "stable": {
+                    "title": "Holding steady",
+                    "description": "Your last {size} solves average {time}, the same pace as the {size} before."
+                }
+            },
+            "warmUp": {
+                "title": "Warming up pays off",
+                "description": "Your first {n} solves of the day are {pct} slower ({first} vs. {rest}). A few warm-up solves before timing for real may help."
+            },
+            "consistency": {
+                "high": "Your times vary only {cv} around your mean. Excellent control.",
+                "good": "Your times vary {cv} around your mean — solid and predictable.",
+                "moderate": "Your times vary {cv} around your mean. Smoother look-ahead can tighten that up.",
+                "low": "Your times vary {cv} around your mean. Slowing down to cut pauses often makes you faster overall."
+            },
+            "bestPeriod": {
+                "title": "Best time of day: {period}",
+                "description": "You average {time} in this period, {pct} faster than in your slowest one."
+            },
+            "bestWeekday": {
+                "title": "Best day: {day}",
+                "description": "You average {time} on this day, {pct} faster than on your slowest weekday."
+            },
+            "penalties": {
+                "title": "Watch the penalties",
+                "description": "{pct} of your solves have a penalty ({dnf} are DNFs). Double-check the cube before stopping the timer."
+            }
+        },
+        "rhythm": {
+            "periods": {
+                "night": "Night",
+                "morning": "Morning",
+                "afternoon": "Afternoon",
+                "evening": "Evening"
+            }
+        }
+    },
+    "pt": {
+        "consistency": {
+            "levels": {
+                "high": "Muito consistente",
+                "good": "Consistente",
+                "moderate": "Consistência moderada",
+                "low": "Tempos irregulares"
+            }
+        },
+        "insights": {
+            "title": "Insights",
+            "description": "O que suas resoluções estão dizendo",
+            "emptyTitle": "Insights em breve",
+            "emptyDescription": "Faça mais {count} resolução para desbloquear insights personalizados. | Faça mais {count} resoluções para desbloquear insights personalizados.",
+            "newPb": {
+                "title": "Novo recorde pessoal!",
+                "description": "Você fez {time} em {date}, {delta} mais rápido que o recorde anterior."
+            },
+            "ao5Record": {
+                "title": "Sua ao5 atual é recorde",
+                "description": "{time} é a melhor média de 5 que você já fez. Continue assim!"
+            },
+            "nearAo5Record": {
+                "title": "Perto do recorde de ao5",
+                "description": "Sua ao5 atual ({current}) está a apenas {gap} do seu recorde ({best})."
+            },
+            "trend": {
+                "faster": {
+                    "title": "Você está ficando mais rápido",
+                    "description": "Suas últimas {size} resoluções têm média {time}, {pct} mais rápido que as {size} anteriores."
+                },
+                "slower": {
+                    "title": "Um pouco mais lento ultimamente",
+                    "description": "Suas últimas {size} resoluções têm média {time}, {pct} mais lento que as {size} anteriores. Descansar ou variar o treino pode ajudar."
+                },
+                "stable": {
+                    "title": "Ritmo estável",
+                    "description": "Suas últimas {size} resoluções têm média {time}, no mesmo ritmo das {size} anteriores."
+                }
+            },
+            "warmUp": {
+                "title": "Aquecer faz diferença",
+                "description": "Suas primeiras {n} resoluções do dia são {pct} mais lentas ({first} vs. {rest}). Algumas resoluções de aquecimento antes de treinar para valer podem ajudar."
+            },
+            "consistency": {
+                "high": "Seus tempos variam só {cv} em torno da média. Controle excelente.",
+                "good": "Seus tempos variam {cv} em torno da média — sólido e previsível.",
+                "moderate": "Seus tempos variam {cv} em torno da média. Um look-ahead mais fluido pode reduzir isso.",
+                "low": "Seus tempos variam {cv} em torno da média. Desacelerar para cortar pausas costuma deixar você mais rápido no geral."
+            },
+            "bestPeriod": {
+                "title": "Melhor período: {period}",
+                "description": "Sua média neste período é {time}, {pct} mais rápido que no seu período mais lento."
+            },
+            "bestWeekday": {
+                "title": "Melhor dia: {day}",
+                "description": "Sua média neste dia é {time}, {pct} mais rápido que no seu dia mais lento."
+            },
+            "penalties": {
+                "title": "Atenção às penalidades",
+                "description": "{pct} das suas resoluções têm penalidade ({dnf} são DNF). Confira o cubo antes de parar o timer."
+            }
+        },
+        "rhythm": {
+            "periods": {
+                "night": "Madrugada",
+                "morning": "Manhã",
+                "afternoon": "Tarde",
+                "evening": "Noite"
+            }
+        }
+    },
+    "es": {
+        "consistency": {
+            "levels": {
+                "high": "Muy consistente",
+                "good": "Consistente",
+                "moderate": "Consistencia moderada",
+                "low": "Tiempos irregulares"
+            }
+        },
+        "insights": {
+            "title": "Insights",
+            "description": "Lo que tus resoluciones te están diciendo",
+            "emptyTitle": "Insights muy pronto",
+            "emptyDescription": "Haz {count} resolución más para desbloquear insights personalizados. | Haz {count} resoluciones más para desbloquear insights personalizados.",
+            "newPb": {
+                "title": "¡Nuevo récord personal!",
+                "description": "Hiciste {time} el {date}, {delta} más rápido que tu récord anterior."
+            },
+            "ao5Record": {
+                "title": "Tu ao5 actual es récord",
+                "description": "{time} es la mejor media de 5 que has hecho. ¡Sigue así!"
+            },
+            "nearAo5Record": {
+                "title": "Cerca de tu récord de ao5",
+                "description": "Tu ao5 actual ({current}) está a solo {gap} de tu mejor marca ({best})."
+            },
+            "trend": {
+                "faster": {
+                    "title": "Te estás volviendo más rápido",
+                    "description": "Tus últimas {size} resoluciones promedian {time}, {pct} más rápido que las {size} anteriores."
+                },
+                "slower": {
+                    "title": "Un poco más lento últimamente",
+                    "description": "Tus últimas {size} resoluciones promedian {time}, {pct} más lento que las {size} anteriores. Descansar o variar el entrenamiento puede ayudar."
+                },
+                "stable": {
+                    "title": "Ritmo estable",
+                    "description": "Tus últimas {size} resoluciones promedian {time}, al mismo ritmo que las {size} anteriores."
+                }
+            },
+            "warmUp": {
+                "title": "Calentar marca la diferencia",
+                "description": "Tus primeras {n} resoluciones del día son {pct} más lentas ({first} vs. {rest}). Unas resoluciones de calentamiento antes de entrenar en serio pueden ayudar."
+            },
+            "consistency": {
+                "high": "Tus tiempos varían solo {cv} alrededor de tu media. Control excelente.",
+                "good": "Tus tiempos varían {cv} alrededor de tu media: sólido y predecible.",
+                "moderate": "Tus tiempos varían {cv} alrededor de tu media. Un look-ahead más fluido puede reducirlo.",
+                "low": "Tus tiempos varían {cv} alrededor de tu media. Ir más despacio para eliminar pausas suele hacerte más rápido en general."
+            },
+            "bestPeriod": {
+                "title": "Mejor momento del día: {period}",
+                "description": "Promedias {time} en este periodo, {pct} más rápido que en tu periodo más lento."
+            },
+            "bestWeekday": {
+                "title": "Mejor día: {day}",
+                "description": "Promedias {time} este día, {pct} más rápido que en tu día más lento."
+            },
+            "penalties": {
+                "title": "Cuidado con las penalizaciones",
+                "description": "El {pct} de tus resoluciones tiene penalización ({dnf} son DNF). Revisa el cubo antes de parar el timer."
+            }
+        },
+        "rhythm": {
+            "periods": {
+                "night": "Madrugada",
+                "morning": "Mañana",
+                "afternoon": "Tarde",
+                "evening": "Noche"
+            }
+        }
+    },
+    "zh": {
+        "consistency": {
+            "levels": {
+                "high": "非常稳定",
+                "good": "稳定",
+                "moderate": "一般稳定",
+                "low": "波动较大"
+            }
+        },
+        "insights": {
+            "title": "洞察",
+            "description": "你的复原数据揭示了什么",
+            "emptyTitle": "洞察即将解锁",
+            "emptyDescription": "再完成 {count} 次复原即可解锁个性化洞察。",
+            "newPb": {
+                "title": "新的个人最佳！",
+                "description": "你在 {date} 复原了 {time}，比之前的纪录快 {delta}。"
+            },
+            "ao5Record": {
+                "title": "当前 ao5 创下纪录",
+                "description": "{time} 是你有史以来最好的 5 次平均。继续保持！"
+            },
+            "nearAo5Record": {
+                "title": "接近 ao5 纪录",
+                "description": "你当前的 ao5（{current}）距离最佳（{best}）只差 {gap}。"
+            },
+            "trend": {
+                "faster": {
+                    "title": "你正在变快",
+                    "description": "最近 {size} 次复原平均 {time}，比之前 {size} 次快 {pct}。"
+                },
+                "slower": {
+                    "title": "最近稍慢",
+                    "description": "最近 {size} 次复原平均 {time}，比之前 {size} 次慢 {pct}。适当休息或调整练习方式可能会有帮助。"
+                },
+                "stable": {
+                    "title": "状态稳定",
+                    "description": "最近 {size} 次复原平均 {time}，与之前 {size} 次节奏相同。"
+                }
+            },
+            "warmUp": {
+                "title": "热身很重要",
+                "description": "你每天前 {n} 次复原慢 {pct}（{first} 对比 {rest}）。正式计时前先热身几次会有帮助。"
+            },
+            "consistency": {
+                "high": "你的成绩仅在平均值附近波动 {cv}，控制力极佳。",
+                "good": "你的成绩在平均值附近波动 {cv}，稳定且可预期。",
+                "moderate": "你的成绩在平均值附近波动 {cv}。更流畅的预判可以缩小波动。",
+                "low": "你的成绩在平均值附近波动 {cv}。放慢速度减少停顿，整体反而会更快。"
+            },
+            "bestPeriod": {
+                "title": "最佳时段：{period}",
+                "description": "你在这个时段平均 {time}，比最慢时段快 {pct}。"
+            },
+            "bestWeekday": {
+                "title": "最佳日子：{day}",
+                "description": "你在这一天平均 {time}，比最慢的一天快 {pct}。"
+            },
+            "penalties": {
+                "title": "注意罚时",
+                "description": "{pct} 的复原有罚时（其中 {dnf} 为 DNF）。停表前请先检查魔方。"
+            }
+        },
+        "rhythm": {
+            "periods": {
+                "night": "凌晨",
+                "morning": "上午",
+                "afternoon": "下午",
+                "evening": "晚上"
+            }
+        }
+    }
+}

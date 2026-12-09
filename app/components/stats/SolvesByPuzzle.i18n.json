@@ -1,0 +1,46 @@
+{
+    "en": {
+        "byPuzzle": {
+            "title": "Solves per puzzle",
+            "description": "Select a puzzle to see its details below",
+            "empty": "No solves yet",
+            "mean": "Mean",
+            "best": "Best",
+            "cases": "{count} case | {count} cases",
+            "lastPracticed": "Last: {date}"
+        }
+    },
+    "pt": {
+        "byPuzzle": {
+            "title": "Resoluções por puzzle",
+            "description": "Selecione um puzzle para ver os detalhes abaixo",
+            "empty": "Nenhuma resolução ainda",
+            "mean": "Média",
+            "best": "Melhor",
+            "cases": "{count} caso | {count} casos",
+            "lastPracticed": "Último: {date}"
+        }
+    },
+    "es": {
+        "byPuzzle": {
+            "title": "Resoluciones por puzzle",
+            "description": "Selecciona un puzzle para ver sus detalles abajo",
+            "empty": "Aún no hay resoluciones",
+            "mean": "Media",
+            "best": "Mejor",
+            "cases": "{count} caso | {count} casos",
+            "lastPracticed": "Último: {date}"
+        }
+    },
+    "zh": {
+        "byPuzzle": {
+            "title": "各项目复原次数",
+            "description": "选择一个项目，在下方查看详情",
+            "empty": "暂无复原记录",
+            "mean": "平均",
+            "best": "最佳",
+            "cases": "{count} 个案例",
+            "lastPracticed": "最近：{date}"
+        }
+    }
+}

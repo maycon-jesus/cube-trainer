@@ -1,0 +1,58 @@
+{
+    "en": {
+        "common": {
+            "notEnoughData": "Not enough data yet"
+        },
+        "training": {
+            "pace": {
+                "title": "Relative pace",
+                "description": "Weekly pace compared to each case's usual time",
+                "series": "vs. case mean",
+                "explain": "Each solve is compared with your mean on that same case, so the curve isn't skewed by which cases you trained. Below 0% means faster than usual.",
+                "empty": "Train for a couple of weeks to see your pace."
+            }
+        }
+    },
+    "pt": {
+        "common": {
+            "notEnoughData": "Dados insuficientes"
+        },
+        "training": {
+            "pace": {
+                "title": "Ritmo relativo",
+                "description": "Ritmo semanal comparado ao tempo usual de cada caso",
+                "series": "vs. média do caso",
+                "explain": "Cada resolução é comparada com sua média naquele mesmo caso, então a curva não é distorcida por quais casos você treinou. Abaixo de 0% significa mais rápido que o normal.",
+                "empty": "Treine por algumas semanas para ver seu ritmo."
+            }
+        }
+    },
+    "es": {
+        "common": {
+            "notEnoughData": "Aún no hay datos suficientes"
+        },
+        "training": {
+            "pace": {
+                "title": "Ritmo relativo",
+                "description": "Ritmo semanal comparado con el tiempo habitual de cada caso",
+                "series": "vs. media del caso",
+                "explain": "Cada resolución se compara con tu media en ese mismo caso, así la curva no se distorsiona según qué casos entrenaste. Por debajo de 0% significa más rápido de lo habitual.",
+                "empty": "Entrena durante un par de semanas para ver tu ritmo."
+            }
+        }
+    },
+    "zh": {
+        "common": {
+            "notEnoughData": "数据不足"
+        },
+        "training": {
+            "pace": {
+                "title": "相对节奏",
+                "description": "每周成绩与各案例平常用时的对比",
+                "series": "相对案例平均",
+                "explain": "每次复原都与你在同一案例上的平均成绩比较，因此曲线不会受所练案例组合的影响。低于 0% 表示比平时更快。",
+                "empty": "训练几周后即可看到你的节奏。"
+            }
+        }
+    }
+}

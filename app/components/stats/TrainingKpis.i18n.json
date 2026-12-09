@@ -1,0 +1,94 @@
+{
+    "en": {
+        "kpi": {
+            "noPenalties": "No penalties",
+            "since": "Since {date}"
+        },
+        "overview": {
+            "timeTraining": "Time training"
+        },
+        "training": {
+            "kpi": {
+                "solves": "Training solves",
+                "perCase": "~{count} per case",
+                "coverage": "Cases practiced",
+                "coverageHint": "{pct} of the catalog",
+                "improving": "Improving cases",
+                "improvingHint": "Among cases with 10+ solves",
+                "solid": "Well-drilled cases",
+                "solidHint": "With 12+ solves",
+                "dnfHint": "{pct} DNF",
+                "lastSession": "Last training"
+            }
+        }
+    },
+    "pt": {
+        "kpi": {
+            "noPenalties": "Sem penalidades",
+            "since": "Desde {date}"
+        },
+        "overview": {
+            "timeTraining": "Tempo treinando"
+        },
+        "training": {
+            "kpi": {
+                "solves": "Resoluções de treino",
+                "perCase": "~{count} por caso",
+                "coverage": "Casos praticados",
+                "coverageHint": "{pct} do catálogo",
+                "improving": "Casos evoluindo",
+                "improvingHint": "Entre casos com 10+ resoluções",
+                "solid": "Casos bem treinados",
+                "solidHint": "Com 12+ resoluções",
+                "dnfHint": "{pct} DNF",
+                "lastSession": "Último treino"
+            }
+        }
+    },
+    "es": {
+        "kpi": {
+            "noPenalties": "Sin penalizaciones",
+            "since": "Desde {date}"
+        },
+        "overview": {
+            "timeTraining": "Tiempo entrenando"
+        },
+        "training": {
+            "kpi": {
+                "solves": "Resoluciones de entrenamiento",
+                "perCase": "~{count} por caso",
+                "coverage": "Casos practicados",
+                "coverageHint": "{pct} del catálogo",
+                "improving": "Casos mejorando",
+                "improvingHint": "Entre casos con 10+ resoluciones",
+                "solid": "Casos bien entrenados",
+                "solidHint": "Con 12+ resoluciones",
+                "dnfHint": "{pct} DNF",
+                "lastSession": "Último entrenamiento"
+            }
+        }
+    },
+    "zh": {
+        "kpi": {
+            "noPenalties": "无罚时",
+            "since": "自 {date} 起"
+        },
+        "overview": {
+            "timeTraining": "训练时长"
+        },
+        "training": {
+            "kpi": {
+                "solves": "训练次数",
+                "perCase": "每个案例约 {count} 次",
+                "coverage": "已练习案例",
+                "coverageHint": "占目录 {pct}",
+                "improving": "进步中的案例",
+                "improvingHint": "在 10 次以上的案例中",
+                "solid": "熟练案例",
+                "solidHint": "12 次以上",
+                "dnfHint": "{pct} DNF",
+                "lastSession": "最近训练"
+            }
+        }
+    }
+}

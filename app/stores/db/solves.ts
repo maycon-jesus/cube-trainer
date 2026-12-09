@@ -76,6 +76,9 @@ export const useSolvesStore = defineStore('solves', () => {
     const predicate = matchesFilter(filter)
     const index = (['trainingAlgorithmId', 'sessionId', 'puzzleId'] as const).find((key) => filter[key])
     if (index) return db.getEntriesByIndex(index, filter[index], direction, size, predicate)
+    // Training solves are usually a small share of the store: walk only them.
+    // (Not for 'normal': legacy solves without `type` are missing from that index.)
+    if (filter.type === 'training') return db.getEntriesByIndex('type', 'training', direction, size, predicate)
     return db.getEntries(null, direction, size, predicate)
   }
 
@@ -89,8 +92,21 @@ export const useSolvesStore = defineStore('solves', () => {
   }
 
   async function countWithFilter(filter: SolvesFilter): Promise<number> {
-    const entries = await getEntriesWithFilter(filter, 'next', -1)
-    return entries.length
+    const active = (Object.keys(filter) as (keyof SolvesFilter)[]).filter((key) => filter[key] !== undefined)
+    if (active.length === 0) return db.count()
+    if (active.length === 1) {
+      const key = active[0]!
+      if (key === 'sessionId' || key === 'puzzleId' || key === 'trainingAlgorithmId') {
+        return db.countByIndex(key, filter[key] as string)
+      }
+      if (key === 'type') {
+        const training = await db.countByIndex('type', 'training')
+        return filter.type === 'training' ? training : (await db.count()) - training
+      }
+    }
+    const predicate = matchesFilter(filter)
+    const index = (['trainingAlgorithmId', 'sessionId', 'puzzleId'] as const).find((key) => filter[key])
+    return db.countEntries(index ?? null, index ? filter[index] : null, predicate)
   }
 
   async function getBySessionId(sessionId: string, size: number): Promise<Solve[]> {

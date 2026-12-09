@@ -1,0 +1,90 @@
+{
+    "en": {
+        "kpi": {
+            "solves": "Solves",
+            "penaltiesHint": "{dnf} DNF · {plus2} +2",
+            "noPenalties": "No penalties",
+            "personalBest": "Personal best",
+            "mean": "Mean",
+            "medianHint": "Median {time}",
+            "consistency": "Consistency",
+            "currentHint": "Current {time}",
+            "bestAo5": "Best ao5",
+            "bestAo12": "Best ao12"
+        },
+        "consistency": {
+            "levels": {
+                "high": "Very consistent",
+                "good": "Consistent",
+                "moderate": "Moderate consistency",
+                "low": "Inconsistent times"
+            }
+        }
+    },
+    "pt": {
+        "kpi": {
+            "solves": "Resoluções",
+            "penaltiesHint": "{dnf} DNF · {plus2} +2",
+            "noPenalties": "Sem penalidades",
+            "personalBest": "Recorde pessoal",
+            "mean": "Média",
+            "medianHint": "Mediana {time}",
+            "consistency": "Consistência",
+            "currentHint": "Atual {time}",
+            "bestAo5": "Melhor ao5",
+            "bestAo12": "Melhor ao12"
+        },
+        "consistency": {
+            "levels": {
+                "high": "Muito consistente",
+                "good": "Consistente",
+                "moderate": "Consistência moderada",
+                "low": "Tempos irregulares"
+            }
+        }
+    },
+    "es": {
+        "kpi": {
+            "solves": "Resoluciones",
+            "penaltiesHint": "{dnf} DNF · {plus2} +2",
+            "noPenalties": "Sin penalizaciones",
+            "personalBest": "Récord personal",
+            "mean": "Media",
+            "medianHint": "Mediana {time}",
+            "consistency": "Consistencia",
+            "currentHint": "Actual {time}",
+            "bestAo5": "Mejor ao5",
+            "bestAo12": "Mejor ao12"
+        },
+        "consistency": {
+            "levels": {
+                "high": "Muy consistente",
+                "good": "Consistente",
+                "moderate": "Consistencia moderada",
+                "low": "Tiempos irregulares"
+            }
+        }
+    },
+    "zh": {
+        "kpi": {
+            "solves": "复原次数",
+            "penaltiesHint": "{dnf} 次 DNF · {plus2} 次 +2",
+            "noPenalties": "无罚时",
+            "personalBest": "个人最佳",
+            "mean": "平均",
+            "medianHint": "中位数 {time}",
+            "consistency": "稳定性",
+            "currentHint": "当前 {time}",
+            "bestAo5": "最佳 ao5",
+            "bestAo12": "最佳 ao12"
+        },
+        "consistency": {
+            "levels": {
+                "high": "非常稳定",
+                "good": "稳定",
+                "moderate": "一般稳定",
+                "low": "波动较大"
+            }
+        }
+    }
+}

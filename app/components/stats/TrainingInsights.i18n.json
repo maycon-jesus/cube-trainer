@@ -1,0 +1,166 @@
+{
+    "en": {
+        "insights": {
+            "title": "Insights",
+            "emptyTitle": "Insights unlock soon",
+            "penalties": {
+                "title": "Watch the penalties"
+            }
+        },
+        "training": {
+            "insights": {
+                "description": "What your training is telling you",
+                "empty": "Train a few cases a handful of times to unlock insights.",
+                "andMore": "{list} and {count} more",
+                "focusCases": {
+                    "title": "Cases that need attention",
+                    "description": "{list} are clearly slower than your typical case. Drill them a bit more."
+                },
+                "mostImproved": {
+                    "title": "Biggest gain: {name}",
+                    "description": "Your newer solves of this case are {pct} faster than the older ones."
+                },
+                "improvingShare": {
+                    "title": "{improving} of {total} cases getting faster",
+                    "description": "Comparing the older and newer half of each case with 10+ solves."
+                },
+                "stale": {
+                    "title": "{count} case without review | {count} cases without review",
+                    "description": "Not trained in over 2 weeks: {list}. A quick review keeps them fresh."
+                },
+                "lowPractice": {
+                    "title": "{count} case barely practiced | {count} cases barely practiced",
+                    "description": "Fewer than 5 solves: {list}."
+                },
+                "unpracticed": {
+                    "title": "{count} case never trained | {count} cases never trained",
+                    "description": "Still to learn: {list}."
+                },
+                "penalties": "{pct} of your training solves are DNFs — check the case recognition before executing."
+            }
+        }
+    },
+    "pt": {
+        "insights": {
+            "title": "Insights",
+            "emptyTitle": "Insights em breve",
+            "penalties": {
+                "title": "Atenção às penalidades"
+            }
+        },
+        "training": {
+            "insights": {
+                "description": "O que seu treino está dizendo",
+                "empty": "Treine alguns casos algumas vezes para desbloquear insights.",
+                "andMore": "{list} e mais {count}",
+                "focusCases": {
+                    "title": "Casos que precisam de atenção",
+                    "description": "{list} estão bem mais lentos que seu caso típico. Vale treiná-los um pouco mais."
+                },
+                "mostImproved": {
+                    "title": "Maior evolução: {name}",
+                    "description": "Suas resoluções recentes deste caso estão {pct} mais rápidas que as antigas."
+                },
+                "improvingShare": {
+                    "title": "{improving} de {total} casos ficando mais rápidos",
+                    "description": "Comparando a metade antiga e a recente de cada caso com 10+ resoluções."
+                },
+                "stale": {
+                    "title": "{count} caso sem revisão | {count} casos sem revisão",
+                    "description": "Sem treino há mais de 2 semanas: {list}. Uma revisão rápida mantém a memória fresca."
+                },
+                "lowPractice": {
+                    "title": "{count} caso pouco praticado | {count} casos pouco praticados",
+                    "description": "Menos de 5 resoluções: {list}."
+                },
+                "unpracticed": {
+                    "title": "{count} caso nunca treinado | {count} casos nunca treinados",
+                    "description": "Ainda para aprender: {list}."
+                },
+                "penalties": "{pct} das suas resoluções de treino são DNF — confira o reconhecimento do caso antes de executar."
+            }
+        }
+    },
+    "es": {
+        "insights": {
+            "title": "Insights",
+            "emptyTitle": "Insights muy pronto",
+            "penalties": {
+                "title": "Cuidado con las penalizaciones"
+            }
+        },
+        "training": {
+            "insights": {
+                "description": "Lo que tu entrenamiento te está diciendo",
+                "empty": "Entrena algunos casos varias veces para desbloquear insights.",
+                "andMore": "{list} y {count} más",
+                "focusCases": {
+                    "title": "Casos que necesitan atención",
+                    "description": "{list} son claramente más lentos que tu caso típico. Vale la pena practicarlos más."
+                },
+                "mostImproved": {
+                    "title": "Mayor mejora: {name}",
+                    "description": "Tus resoluciones recientes de este caso son {pct} más rápidas que las antiguas."
+                },
+                "improvingShare": {
+                    "title": "{improving} de {total} casos más rápidos",
+                    "description": "Comparando la mitad antigua y la reciente de cada caso con 10+ resoluciones."
+                },
+                "stale": {
+                    "title": "{count} caso sin repasar | {count} casos sin repasar",
+                    "description": "Sin entrenar hace más de 2 semanas: {list}. Un repaso rápido los mantiene frescos."
+                },
+                "lowPractice": {
+                    "title": "{count} caso poco practicado | {count} casos poco practicados",
+                    "description": "Menos de 5 resoluciones: {list}."
+                },
+                "unpracticed": {
+                    "title": "{count} caso nunca entrenado | {count} casos nunca entrenados",
+                    "description": "Por aprender: {list}."
+                },
+                "penalties": "El {pct} de tus resoluciones de entrenamiento son DNF: revisa el reconocimiento del caso antes de ejecutar."
+            }
+        }
+    },
+    "zh": {
+        "insights": {
+            "title": "洞察",
+            "emptyTitle": "洞察即将解锁",
+            "penalties": {
+                "title": "注意罚时"
+            }
+        },
+        "training": {
+            "insights": {
+                "description": "你的训练数据揭示了什么",
+                "empty": "多练习几个案例即可解锁洞察。",
+                "andMore": "{list} 等 {count} 个",
+                "focusCases": {
+                    "title": "需要关注的案例",
+                    "description": "{list} 明显比你的一般案例慢，建议多加练习。"
+                },
+                "mostImproved": {
+                    "title": "进步最大：{name}",
+                    "description": "该案例最近的成绩比早期快 {pct}。"
+                },
+                "improvingShare": {
+                    "title": "{total} 个案例中有 {improving} 个在变快",
+                    "description": "对比每个 10 次以上案例的早期与近期成绩。"
+                },
+                "stale": {
+                    "title": "{count} 个案例待复习",
+                    "description": "超过 2 周未练习：{list}。快速复习能保持记忆。"
+                },
+                "lowPractice": {
+                    "title": "{count} 个案例练习较少",
+                    "description": "少于 5 次：{list}。"
+                },
+                "unpracticed": {
+                    "title": "{count} 个案例从未训练",
+                    "description": "尚待学习：{list}。"
+                },
+                "penalties": "{pct} 的训练为 DNF——执行前请先确认案例识别。"
+            }
+        }
+    }
+}

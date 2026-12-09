@@ -1,0 +1,90 @@
+{
+    "en": {
+        "common": {
+            "notEnoughData": "Not enough data yet"
+        },
+        "rhythm": {
+            "title": "Practice rhythm",
+            "description": "When you solve fastest",
+            "views": {
+                "hour": "Hour",
+                "weekday": "Weekday"
+            },
+            "average": "Average",
+            "solves": "{count} solve | {count} solves",
+            "bestWeekday": "Fastest on {day}, averaging {time}",
+            "periods": {
+                "night": "Night",
+                "morning": "Morning",
+                "afternoon": "Afternoon",
+                "evening": "Evening"
+            }
+        }
+    },
+    "pt": {
+        "common": {
+            "notEnoughData": "Dados insuficientes"
+        },
+        "rhythm": {
+            "title": "Ritmo de treino",
+            "description": "Quando você resolve mais rápido",
+            "views": {
+                "hour": "Horário",
+                "weekday": "Dia da semana"
+            },
+            "average": "Média",
+            "solves": "{count} resolução | {count} resoluções",
+            "bestWeekday": "Mais rápido em: {day}, média {time}",
+            "periods": {
+                "night": "Madrugada",
+                "morning": "Manhã",
+                "afternoon": "Tarde",
+                "evening": "Noite"
+            }
+        }
+    },
+    "es": {
+        "common": {
+            "notEnoughData": "Aún no hay datos suficientes"
+        },
+        "rhythm": {
+            "title": "Ritmo de práctica",
+            "description": "Cuándo resuelves más rápido",
+            "views": {
+                "hour": "Hora",
+                "weekday": "Día de la semana"
+            },
+            "average": "Media",
+            "solves": "{count} resolución | {count} resoluciones",
+            "bestWeekday": "Más rápido el {day}, con media de {time}",
+            "periods": {
+                "night": "Madrugada",
+                "morning": "Mañana",
+                "afternoon": "Tarde",
+                "evening": "Noche"
+            }
+        }
+    },
+    "zh": {
+        "common": {
+            "notEnoughData": "数据不足"
+        },
+        "rhythm": {
+            "title": "练习节奏",
+            "description": "你什么时候最快",
+            "views": {
+                "hour": "时段",
+                "weekday": "星期"
+            },
+            "average": "平均",
+            "solves": "{count} 次复原",
+            "bestWeekday": "{day}最快，平均 {time}",
+            "periods": {
+                "night": "凌晨",
+                "morning": "上午",
+                "afternoon": "下午",
+                "evening": "晚上"
+            }
+        }
+    }
+}

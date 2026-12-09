@@ -1,0 +1,38 @@
+{
+    "en": {
+        "overview": {
+            "title": "Overview",
+            "description": {
+                "solves": "Your activity across every puzzle",
+                "training": "Your training activity across every puzzle"
+            }
+        }
+    },
+    "pt": {
+        "overview": {
+            "title": "Visão geral",
+            "description": {
+                "solves": "Sua atividade somando todos os puzzles",
+                "training": "Sua atividade de treino somando todos os puzzles"
+            }
+        }
+    },
+    "es": {
+        "overview": {
+            "title": "Resumen",
+            "description": {
+                "solves": "Tu actividad sumando todos los puzzles",
+                "training": "Tu actividad de entrenamiento sumando todos los puzzles"
+            }
+        }
+    },
+    "zh": {
+        "overview": {
+            "title": "概览",
+            "description": {
+                "solves": "所有项目的练习活动",
+                "training": "所有项目的训练活动"
+            }
+        }
+    }
+}

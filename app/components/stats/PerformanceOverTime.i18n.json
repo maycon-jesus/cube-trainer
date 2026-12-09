@@ -1,0 +1,86 @@
+{
+    "en": {
+        "common": {
+            "notEnoughData": "Not enough data yet"
+        },
+        "performance": {
+            "title": "Performance over time",
+            "description": "Singles with rolling ao12 and ao50",
+            "empty": "Do a few solves in this period to see your progress.",
+            "periods": {
+                "week": "7D",
+                "month": "30D",
+                "year": "1Y",
+                "all": "All"
+            },
+            "single": "Single",
+            "solves": "Solves",
+            "bestSingle": "Best single",
+            "bestAo12": "Best ao12",
+            "currentAo12": "Current ao12"
+        }
+    },
+    "pt": {
+        "common": {
+            "notEnoughData": "Dados insuficientes"
+        },
+        "performance": {
+            "title": "Desempenho ao longo do tempo",
+            "description": "Singles com ao12 e ao50 móveis",
+            "empty": "Faça algumas resoluções neste período para ver sua evolução.",
+            "periods": {
+                "week": "7D",
+                "month": "30D",
+                "year": "1A",
+                "all": "Tudo"
+            },
+            "single": "Single",
+            "solves": "Resoluções",
+            "bestSingle": "Melhor single",
+            "bestAo12": "Melhor ao12",
+            "currentAo12": "ao12 atual"
+        }
+    },
+    "es": {
+        "common": {
+            "notEnoughData": "Aún no hay datos suficientes"
+        },
+        "performance": {
+            "title": "Rendimiento a lo largo del tiempo",
+            "description": "Singles con ao12 y ao50 móviles",
+            "empty": "Haz algunas resoluciones en este periodo para ver tu progreso.",
+            "periods": {
+                "week": "7D",
+                "month": "30D",
+                "year": "1A",
+                "all": "Todo"
+            },
+            "single": "Single",
+            "solves": "Resoluciones",
+            "bestSingle": "Mejor single",
+            "bestAo12": "Mejor ao12",
+            "currentAo12": "ao12 actual"
+        }
+    },
+    "zh": {
+        "common": {
+            "notEnoughData": "数据不足"
+        },
+        "performance": {
+            "title": "成绩趋势",
+            "description": "单次成绩与滚动 ao12、ao50",
+            "empty": "在此期间完成几次复原即可查看进步。",
+            "periods": {
+                "week": "7天",
+                "month": "30天",
+                "year": "1年",
+                "all": "全部"
+            },
+            "single": "单次",
+            "solves": "复原次数",
+            "bestSingle": "最佳单次",
+            "bestAo12": "最佳 ao12",
+            "currentAo12": "当前 ao12"
+        }
+    }
+}

@@ -1,0 +1,74 @@
+{
+    "en": {
+        "subX": {
+            "title": "Sub-X goal",
+            "description": "How often you beat a target time",
+            "sub": "Sub-",
+            "useSuggested": "Use suggested target ({value}s)",
+            "hits": "{hits} of {total} solves",
+            "current": "Current streak",
+            "best": "Best streak",
+            "days": "Days in streak",
+            "messages": {
+                "mastered": "Sub-{value} is mastered. Time to aim lower!",
+                "consistent": "Most of your solves are sub-{value}. Now make it every solve.",
+                "progress": "Sub-{value} is within reach — keep chipping away.",
+                "none": "No sub-{value} solves yet. Try a slightly higher target first."
+            }
+        }
+    },
+    "pt": {
+        "subX": {
+            "title": "Meta sub-X",
+            "description": "Com que frequência você bate um tempo alvo",
+            "sub": "Sub-",
+            "useSuggested": "Usar alvo sugerido ({value}s)",
+            "hits": "{hits} de {total} resoluções",
+            "current": "Sequência atual",
+            "best": "Melhor sequência",
+            "days": "Dias na sequência",
+            "messages": {
+                "mastered": "Sub-{value} dominado. Hora de mirar mais baixo!",
+                "consistent": "A maioria das suas resoluções é sub-{value}. Agora faça disso regra.",
+                "progress": "Sub-{value} está ao seu alcance — continue firme.",
+                "none": "Nenhuma resolução sub-{value} ainda. Tente um alvo um pouco maior primeiro."
+            }
+        }
+    },
+    "es": {
+        "subX": {
+            "title": "Meta sub-X",
+            "description": "Con qué frecuencia superas un tiempo objetivo",
+            "sub": "Sub-",
+            "useSuggested": "Usar objetivo sugerido ({value}s)",
+            "hits": "{hits} de {total} resoluciones",
+            "current": "Racha actual",
+            "best": "Mejor racha",
+            "days": "Días en racha",
+            "messages": {
+                "mastered": "Sub-{value} dominado. ¡Hora de apuntar más bajo!",
+                "consistent": "La mayoría de tus resoluciones son sub-{value}. Ahora haz que sean todas.",
+                "progress": "Sub-{value} está a tu alcance: sigue insistiendo.",
+                "none": "Aún no hay resoluciones sub-{value}. Prueba primero un objetivo un poco mayor."
+            }
+        }
+    },
+    "zh": {
+        "subX": {
+            "title": "Sub-X 目标",
+            "description": "你打破目标时间的频率",
+            "sub": "Sub-",
+            "useSuggested": "使用建议目标（{value} 秒）",
+            "hits": "{total} 次中有 {hits} 次",
+            "current": "当前连续",
+            "best": "最佳连续",
+            "days": "连续天数",
+            "messages": {
+                "mastered": "已掌握 sub-{value}，是时候设定更低的目标了！",
+                "consistent": "大部分复原都在 sub-{value}，下一步让每次都做到。",
+                "progress": "sub-{value} 触手可及，继续努力。",
+                "none": "还没有 sub-{value} 的复原，先尝试稍高一点的目标。"
+            }
+        }
+    }
+}

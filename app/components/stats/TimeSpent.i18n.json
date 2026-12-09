@@ -1,0 +1,90 @@
+{
+    "en": {
+        "timeSpent": {
+            "title": "Time spent",
+            "subtitle": {
+                "today": "Practiced today",
+                "week": "Practiced in the last 7 days",
+                "month": "Practiced in the last 30 days",
+                "year": "Practiced in the last 365 days"
+            },
+            "ranges": {
+                "today": "Today",
+                "week": "Week",
+                "month": "Month",
+                "year": "Year"
+            },
+            "solves": "Solves",
+            "perSolve": "Per solve",
+            "activeDays": "Active days",
+            "perDay": "Per active day",
+            "delta": "{value} vs. previous period"
+        }
+    },
+    "pt": {
+        "timeSpent": {
+            "title": "Tempo gasto",
+            "subtitle": {
+                "today": "Praticado hoje",
+                "week": "Praticado nos últimos 7 dias",
+                "month": "Praticado nos últimos 30 dias",
+                "year": "Praticado nos últimos 365 dias"
+            },
+            "ranges": {
+                "today": "Hoje",
+                "week": "Semana",
+                "month": "Mês",
+                "year": "Ano"
+            },
+            "solves": "Resoluções",
+            "perSolve": "Por resolução",
+            "activeDays": "Dias ativos",
+            "perDay": "Por dia ativo",
+            "delta": "{value} vs. período anterior"
+        }
+    },
+    "es": {
+        "timeSpent": {
+            "title": "Tiempo invertido",
+            "subtitle": {
+                "today": "Practicado hoy",
+                "week": "Practicado en los últimos 7 días",
+                "month": "Practicado en los últimos 30 días",
+                "year": "Practicado en los últimos 365 días"
+            },
+            "ranges": {
+                "today": "Hoy",
+                "week": "Semana",
+                "month": "Mes",
+                "year": "Año"
+            },
+            "solves": "Resoluciones",
+            "perSolve": "Por resolución",
+            "activeDays": "Días activos",
+            "perDay": "Por día activo",
+            "delta": "{value} vs. periodo anterior"
+        }
+    },
+    "zh": {
+        "timeSpent": {
+            "title": "练习时长",
+            "subtitle": {
+                "today": "今日练习",
+                "week": "最近 7 天练习",
+                "month": "最近 30 天练习",
+                "year": "最近 365 天练习"
+            },
+            "ranges": {
+                "today": "今天",
+                "week": "周",
+                "month": "月",
+                "year": "年"
+            },
+            "solves": "复原次数",
+            "perSolve": "每次",
+            "activeDays": "活跃天数",
+            "perDay": "每个活跃日",
+            "delta": "较上一周期 {value}"
+        }
+    }
+}

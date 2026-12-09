@@ -8,6 +8,11 @@
       "active": "屏幕常亮已启用 — 屏幕将保持点亮",
       "inactive": "屏幕常亮未启用 — 屏幕可能会关闭",
       "unsupported": "此浏览器不支持屏幕常亮"
+    },
+    "units": {
+      "hour": "小时",
+      "minute": "分",
+      "second": "秒"
     }
   },
   "statLabels": {
@@ -46,87 +51,6 @@
   "puzzle": {
     "label": "魔方类型",
     "all": "全部"
-  },
-  "stats": {
-    "common": {
-      "notEnoughData": "数据尚不足"
-    },
-    "kpi": {
-      "totalSolves": "总复原次数",
-      "personalBest": "个人最佳",
-      "currentStreak": "当前连续天数",
-      "daysPracticed": "练习天数"
-    },
-    "timeSpent": {
-      "title": "练习时长",
-      "subtitle": {
-        "today": "今日练习时长",
-        "week": "最近 7 天练习时长",
-        "month": "最近 30 天练习时长",
-        "year": "最近 365 天练习时长"
-      },
-      "ranges": {
-        "today": "今日",
-        "week": "周",
-        "month": "月",
-        "year": "年"
-      },
-      "units": {
-        "hour": "小时",
-        "minute": "分",
-        "second": "秒"
-      },
-      "solves": "还原次数",
-      "perSolve": "平均单次",
-      "activeDays": "练习天数",
-      "perDay": "日均时长",
-      "delta": "较上一周期 {value}"
-    },
-    "bestAverages": {
-      "title": "最佳平均"
-    },
-    "streak": {
-      "title": "连续练习追踪",
-      "sub": "Sub-",
-      "current": "当前",
-      "best": "最佳",
-      "days": "天"
-    },
-    "timeOfDay": {
-      "title": "时段分析",
-      "bestTime": "最佳时段",
-      "boost": "提升",
-      "insight": "你在{period}的平均成绩为 {time}，比你一天中最差的时段快 {boost}。",
-      "periods": {
-        "night": "夜间",
-        "morning": "上午",
-        "afternoon": "下午",
-        "evening": "傍晚"
-      }
-    },
-    "performance": {
-      "title": "成绩变化趋势",
-      "week": "周",
-      "month": "月",
-      "year": "年",
-      "all": "全部"
-    },
-    "distribution": {
-      "title": "分布",
-      "empty": "数据不足，无法显示分布"
-    },
-    "byPuzzle": {
-      "title": "各魔方还原次数",
-      "empty": "暂无还原记录"
-    },
-    "calendar": {
-      "title": "练习日历",
-      "less": "较少",
-      "more": "较多"
-    },
-    "pbJourney": {
-      "title": "个人最佳历程"
-    }
   },
   "timer": {
     "hint": "按住{key}并松开以开始 · 按下以停止",

@@ -1,0 +1,98 @@
+{
+    "en": {
+        "kpi": {
+            "streak": "Practice streak",
+            "days": "{count} day | {count} days",
+            "timeSolving": "Time solving",
+            "since": "Since {date}"
+        },
+        "overview": {
+            "solves": "Solves",
+            "trainingSolves": "Training solves",
+            "casesPracticed": "Cases practiced",
+            "acrossPuzzles": "Across {count} puzzle | Across {count} puzzles",
+            "puzzles": "Puzzles",
+            "puzzlesHint": "With at least one solve",
+            "timeTraining": "Time training",
+            "perSolve": "{time} per solve",
+            "thisWeek": "Last 7 days",
+            "weekDelta": "{value} time vs. previous week",
+            "longestStreak": "Record: {count} day | Record: {count} days",
+            "activeDays": "Active days",
+            "perActiveDay": "~{count} solves per active day",
+            "analysed": "Stats from the newest {count}"
+        }
+    },
+    "pt": {
+        "kpi": {
+            "streak": "Sequência de treino",
+            "days": "{count} dia | {count} dias",
+            "timeSolving": "Tempo resolvendo",
+            "since": "Desde {date}"
+        },
+        "overview": {
+            "solves": "Resoluções",
+            "trainingSolves": "Resoluções de treino",
+            "casesPracticed": "Casos praticados",
+            "acrossPuzzles": "Em {count} puzzle | Em {count} puzzles",
+            "puzzles": "Puzzles",
+            "puzzlesHint": "Com pelo menos uma resolução",
+            "timeTraining": "Tempo treinando",
+            "perSolve": "{time} por resolução",
+            "thisWeek": "Últimos 7 dias",
+            "weekDelta": "{value} de tempo vs. semana anterior",
+            "longestStreak": "Recorde: {count} dia | Recorde: {count} dias",
+            "activeDays": "Dias ativos",
+            "perActiveDay": "~{count} resoluções por dia ativo",
+            "analysed": "Estatísticas das {count} mais recentes"
+        }
+    },
+    "es": {
+        "kpi": {
+            "streak": "Racha de práctica",
+            "days": "{count} día | {count} días",
+            "timeSolving": "Tiempo resolviendo",
+            "since": "Desde {date}"
+        },
+        "overview": {
+            "solves": "Resoluciones",
+            "trainingSolves": "Resoluciones de entrenamiento",
+            "casesPracticed": "Casos practicados",
+            "acrossPuzzles": "En {count} puzzle | En {count} puzzles",
+            "puzzles": "Puzzles",
+            "puzzlesHint": "Con al menos una resolución",
+            "timeTraining": "Tiempo entrenando",
+            "perSolve": "{time} por resolución",
+            "thisWeek": "Últimos 7 días",
+            "weekDelta": "{value} de tiempo vs. semana anterior",
+            "longestStreak": "Récord: {count} día | Récord: {count} días",
+            "activeDays": "Días activos",
+            "perActiveDay": "~{count} resoluciones por día activo",
+            "analysed": "Estadísticas de las {count} más recientes"
+        }
+    },
+    "zh": {
+        "kpi": {
+            "streak": "连续练习",
+            "days": "{count} 天",
+            "timeSolving": "复原总时长",
+            "since": "自 {date} 起"
+        },
+        "overview": {
+            "solves": "复原次数",
+            "trainingSolves": "训练次数",
+            "casesPracticed": "已练习案例",
+            "acrossPuzzles": "涉及 {count} 个项目",
+            "puzzles": "项目",
+            "puzzlesHint": "至少有一次复原",
+            "timeTraining": "训练时长",
+            "perSolve": "每次 {time}",
+            "thisWeek": "最近 7 天",
+            "weekDelta": "时长较上周 {value}",
+            "longestStreak": "纪录：{count} 天",
+            "activeDays": "活跃天数",
+            "perActiveDay": "每个活跃日约 {count} 次",
+            "analysed": "统计基于最近 {count} 次"
+        }
+    }
+}

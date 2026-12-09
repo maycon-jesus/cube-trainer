@@ -1,0 +1,74 @@
+{
+    "en": {
+        "puzzle": {
+            "description": {
+                "solves": "{count} solve on this puzzle | {count} solves on this puzzle"
+            },
+            "empty": {
+                "title": "Nothing here yet",
+                "solves": "You haven't solved this puzzle yet. Pick another puzzle above or start a session in the timer.",
+                "goTimer": "Open timer"
+            }
+        },
+        "groups": {
+            "progress": "Progress",
+            "consistency": "Consistency",
+            "rhythm": "Rhythm",
+            "milestones": "Milestones"
+        }
+    },
+    "pt": {
+        "puzzle": {
+            "description": {
+                "solves": "{count} resolução neste puzzle | {count} resoluções neste puzzle"
+            },
+            "empty": {
+                "title": "Nada por aqui ainda",
+                "solves": "Você ainda não resolveu este puzzle. Escolha outro puzzle acima ou comece uma sessão no timer.",
+                "goTimer": "Abrir timer"
+            }
+        },
+        "groups": {
+            "progress": "Progresso",
+            "consistency": "Consistência",
+            "rhythm": "Ritmo",
+            "milestones": "Marcos"
+        }
+    },
+    "es": {
+        "puzzle": {
+            "description": {
+                "solves": "{count} resolución en este puzzle | {count} resoluciones en este puzzle"
+            },
+            "empty": {
+                "title": "Aún no hay nada aquí",
+                "solves": "Todavía no has resuelto este puzzle. Elige otro arriba o empieza una sesión en el timer.",
+                "goTimer": "Abrir timer"
+            }
+        },
+        "groups": {
+            "progress": "Progreso",
+            "consistency": "Consistencia",
+            "rhythm": "Ritmo",
+            "milestones": "Hitos"
+        }
+    },
+    "zh": {
+        "puzzle": {
+            "description": {
+                "solves": "该项目共 {count} 次复原"
+            },
+            "empty": {
+                "title": "这里还没有数据",
+                "solves": "你还没有复原过这个项目。在上方选择其他项目，或在计时器中开始练习。",
+                "goTimer": "打开计时器"
+            }
+        },
+        "groups": {
+            "progress": "进步",
+            "consistency": "稳定性",
+            "rhythm": "节奏",
+            "milestones": "里程碑"
+        }
+    }
+}

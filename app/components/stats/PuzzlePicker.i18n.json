@@ -1,0 +1,22 @@
+{
+    "en": {
+        "puzzle": {
+            "choose": "Choose a puzzle"
+        }
+    },
+    "pt": {
+        "puzzle": {
+            "choose": "Escolha um puzzle"
+        }
+    },
+    "es": {
+        "puzzle": {
+            "choose": "Elige un puzzle"
+        }
+    },
+    "zh": {
+        "puzzle": {
+            "choose": "选择项目"
+        }
+    }
+}

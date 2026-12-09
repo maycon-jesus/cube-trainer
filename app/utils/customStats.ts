@@ -2,7 +2,7 @@
 // Pure functions over Solve[] (newest first, as the timer pages load them).
 
 import type { Solve } from '../stores/db/solves'
-import { effectiveMs, formatMs, splitDuration } from './stats'
+import { effectiveMs, formatMs, maxOf, minOf, splitDuration } from './stats'
 
 export const CUSTOM_STAT_COLORS = ['primary', 'secondary', 'success', 'info', 'warning', 'error', 'neutral'] as const
 export type CustomStatColor = typeof CUSTOM_STAT_COLORS[number]
@@ -199,7 +199,7 @@ function evaluate(stat: CustomStat, solves: Solve[]): number | null {
       if (!times.length) return null
       const finite = times.filter(isFinite)
       if (!finite.length) return Infinity
-      return stat.extreme === 'best' ? Math.min(...finite) : Math.max(...finite)
+      return stat.extreme === 'best' ? minOf(finite) : maxOf(finite)
     }
     case 'average': {
       if (stat.size === null) return averageOfTimes(times.filter(isFinite), stat.method)

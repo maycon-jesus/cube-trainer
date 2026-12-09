@@ -1,0 +1,46 @@
+{
+    "en": {
+        "training": {
+            "train": "Train {name}",
+            "coverage": {
+                "title": "Coverage by set",
+                "description": "Cases practiced in each training set",
+                "solves": "{count} solve | {count} solves",
+                "empty": "This puzzle has no training sets"
+            }
+        }
+    },
+    "pt": {
+        "training": {
+            "train": "Treinar {name}",
+            "coverage": {
+                "title": "Cobertura por conjunto",
+                "description": "Casos praticados em cada conjunto de treino",
+                "solves": "{count} resolução | {count} resoluções",
+                "empty": "Este puzzle não tem conjuntos de treino"
+            }
+        }
+    },
+    "es": {
+        "training": {
+            "train": "Entrenar {name}",
+            "coverage": {
+                "title": "Cobertura por conjunto",
+                "description": "Casos practicados en cada conjunto de entrenamiento",
+                "solves": "{count} resolución | {count} resoluciones",
+                "empty": "Este puzzle no tiene conjuntos de entrenamiento"
+            }
+        }
+    },
+    "zh": {
+        "training": {
+            "train": "训练 {name}",
+            "coverage": {
+                "title": "各训练集覆盖率",
+                "description": "每个训练集中已练习的案例",
+                "solves": "{count} 次",
+                "empty": "该项目没有训练集"
+            }
+        }
+    }
+}

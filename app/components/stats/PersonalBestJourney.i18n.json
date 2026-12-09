@@ -1,0 +1,42 @@
+{
+    "en": {
+        "common": {
+            "notEnoughData": "Not enough data yet"
+        },
+        "pbJourney": {
+            "title": "Personal best journey",
+            "single": "Personal best",
+            "summary": "{count} records, from {from} to {to} ({pct} faster)"
+        }
+    },
+    "pt": {
+        "common": {
+            "notEnoughData": "Dados insuficientes"
+        },
+        "pbJourney": {
+            "title": "Jornada de recordes",
+            "single": "Recorde pessoal",
+            "summary": "{count} recordes, de {from} para {to} ({pct} mais rápido)"
+        }
+    },
+    "es": {
+        "common": {
+            "notEnoughData": "Aún no hay datos suficientes"
+        },
+        "pbJourney": {
+            "title": "Evolución de récords",
+            "single": "Récord personal",
+            "summary": "{count} récords, de {from} a {to} ({pct} más rápido)"
+        }
+    },
+    "zh": {
+        "common": {
+            "notEnoughData": "数据不足"
+        },
+        "pbJourney": {
+            "title": "个人最佳历程",
+            "single": "个人最佳",
+            "summary": "{count} 次破纪录，从 {from} 到 {to}（快了 {pct}）"
+        }
+    }
+}

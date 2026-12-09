@@ -1,0 +1,50 @@
+{
+    "en": {
+        "puzzle": {
+            "description": {
+                "training": "{count} training solve on this puzzle | {count} training solves on this puzzle"
+            },
+            "empty": {
+                "title": "Nothing here yet",
+                "training": "You haven't trained cases of this puzzle yet. Pick another puzzle above or start training.",
+                "goTraining": "Start training"
+            }
+        }
+    },
+    "pt": {
+        "puzzle": {
+            "description": {
+                "training": "{count} resolução de treino neste puzzle | {count} resoluções de treino neste puzzle"
+            },
+            "empty": {
+                "title": "Nada por aqui ainda",
+                "training": "Você ainda não treinou casos deste puzzle. Escolha outro puzzle acima ou comece a treinar.",
+                "goTraining": "Começar a treinar"
+            }
+        }
+    },
+    "es": {
+        "puzzle": {
+            "description": {
+                "training": "{count} resolución de entrenamiento en este puzzle | {count} resoluciones de entrenamiento en este puzzle"
+            },
+            "empty": {
+                "title": "Aún no hay nada aquí",
+                "training": "Todavía no has entrenado casos de este puzzle. Elige otro arriba o empieza a entrenar.",
+                "goTraining": "Empezar a entrenar"
+            }
+        }
+    },
+    "zh": {
+        "puzzle": {
+            "description": {
+                "training": "该项目共 {count} 次训练"
+            },
+            "empty": {
+                "title": "这里还没有数据",
+                "training": "你还没有训练过这个项目的案例。在上方选择其他项目，或开始训练。",
+                "goTraining": "开始训练"
+            }
+        }
+    }
+}

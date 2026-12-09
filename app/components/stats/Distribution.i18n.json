@@ -1,0 +1,50 @@
+{
+    "en": {
+        "distribution": {
+            "title": "Distribution",
+            "description": "How your times are spread",
+            "solves": "Solves",
+            "empty": "Not enough data for distribution",
+            "fastest": "Fastest",
+            "median": "Median",
+            "slowest": "Slowest",
+            "iqr": "Half of your solves land between {low} and {high}."
+        }
+    },
+    "pt": {
+        "distribution": {
+            "title": "Distribuição",
+            "description": "Como seus tempos se espalham",
+            "solves": "Resoluções",
+            "empty": "Dados insuficientes para a distribuição",
+            "fastest": "Mais rápido",
+            "median": "Mediana",
+            "slowest": "Mais lento",
+            "iqr": "Metade das suas resoluções fica entre {low} e {high}."
+        }
+    },
+    "es": {
+        "distribution": {
+            "title": "Distribución",
+            "description": "Cómo se reparten tus tiempos",
+            "solves": "Resoluciones",
+            "empty": "No hay datos suficientes para la distribución",
+            "fastest": "Más rápido",
+            "median": "Mediana",
+            "slowest": "Más lento",
+            "iqr": "La mitad de tus resoluciones queda entre {low} y {high}."
+        }
+    },
+    "zh": {
+        "distribution": {
+            "title": "成绩分布",
+            "description": "你的成绩如何分布",
+            "solves": "复原次数",
+            "empty": "数据不足，无法显示分布",
+            "fastest": "最快",
+            "median": "中位数",
+            "slowest": "最慢",
+            "iqr": "一半的复原成绩在 {low} 到 {high} 之间。"
+        }
+    }
+}

@@ -1,0 +1,46 @@
+{
+    "en": {
+        "averages": {
+            "title": "Averages",
+            "description": "Current vs. best ever",
+            "current": "Current",
+            "best": "Best",
+            "gap": "Gap",
+            "single": "Single",
+            "locked": "{count} more solve to unlock | {count} more solves to unlock"
+        }
+    },
+    "pt": {
+        "averages": {
+            "title": "Médias",
+            "description": "Atual vs. melhor de todas",
+            "current": "Atual",
+            "best": "Melhor",
+            "gap": "Diferença",
+            "single": "Single",
+            "locked": "Falta {count} resolução | Faltam {count} resoluções"
+        }
+    },
+    "es": {
+        "averages": {
+            "title": "Medias",
+            "description": "Actual vs. mejor de siempre",
+            "current": "Actual",
+            "best": "Mejor",
+            "gap": "Diferencia",
+            "single": "Single",
+            "locked": "Falta {count} resolución | Faltan {count} resoluciones"
+        }
+    },
+    "zh": {
+        "averages": {
+            "title": "平均成绩",
+            "description": "当前与历史最佳",
+            "current": "当前",
+            "best": "最佳",
+            "gap": "差距",
+            "single": "单次",
+            "locked": "还需 {count} 次复原"
+        }
+    }
+}

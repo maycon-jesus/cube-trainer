@@ -221,6 +221,20 @@ export class IndexedDatabase<StoredItem extends StoredItemPreset<object>, KeyTyp
         })
     }
 
+    public async countEntries(indexName: string | null, query: IDBValidKey | IDBKeyRange | null | undefined, filter?: (val: StoredItem) => boolean): Promise<number> {
+        return this.tx("readonly", async (store) => {
+            const source = indexName ? store.index(indexName) : store
+            const cursorReq = source.openCursor(query)
+            let count = 0
+            await this.iterateDbRequest(cursorReq, (result) => {
+                if (!filter || filter(result.value)) count++
+                result.continue()
+                return false
+            })
+            return count
+        })
+    }
+
     public async getEntriesByIndex(indexName: string, query: IDBValidKey | IDBKeyRange | null | undefined, direction: IDBCursorDirection = 'next', size: number = -1, filter?: (val: StoredItem) => boolean): Promise<StoredItem[]> {
         return this.tx("readonly", async (store) => {
             const cursorReq = store.index(indexName).openCursor(query, direction)

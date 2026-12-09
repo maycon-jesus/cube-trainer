@@ -1,0 +1,150 @@
+{
+    "en": {
+        "training": {
+            "cases": {
+                "title": "Cases",
+                "case": "Case",
+                "solves": "Solves",
+                "mean": "Mean",
+                "best": "Best",
+                "trend": "Trend",
+                "last": "Last",
+                "never": "Never",
+                "slowHint": "Slower than most cases of its set",
+                "showAll": "Show all ({count})",
+                "showLess": "Show less",
+                "empty": "No cases to show here yet",
+                "allSets": "All sets",
+                "views": {
+                    "attention": {
+                        "label": "Focus",
+                        "description": "Your slowest cases compared to the rest of their set"
+                    },
+                    "least": {
+                        "label": "Least practiced",
+                        "description": "Cases you've trained the least — including never"
+                    },
+                    "improved": {
+                        "label": "Most improved",
+                        "description": "Cases with the biggest gain between older and newer solves"
+                    },
+                    "all": {
+                        "label": "All",
+                        "description": "Every case of the catalog"
+                    }
+                }
+            }
+        }
+    },
+    "pt": {
+        "training": {
+            "cases": {
+                "title": "Casos",
+                "case": "Caso",
+                "solves": "Resoluções",
+                "mean": "Média",
+                "best": "Melhor",
+                "trend": "Evolução",
+                "last": "Último",
+                "never": "Nunca",
+                "slowHint": "Mais lento que a maioria dos casos do conjunto",
+                "showAll": "Mostrar todos ({count})",
+                "showLess": "Mostrar menos",
+                "empty": "Nenhum caso para mostrar aqui ainda",
+                "allSets": "Todos os conjuntos",
+                "views": {
+                    "attention": {
+                        "label": "Foco",
+                        "description": "Seus casos mais lentos em relação ao resto do conjunto"
+                    },
+                    "least": {
+                        "label": "Menos praticados",
+                        "description": "Casos que você menos treinou — inclusive nunca"
+                    },
+                    "improved": {
+                        "label": "Mais evoluídos",
+                        "description": "Casos com o maior ganho entre resoluções antigas e recentes"
+                    },
+                    "all": {
+                        "label": "Todos",
+                        "description": "Todos os casos do catálogo"
+                    }
+                }
+            }
+        }
+    },
+    "es": {
+        "training": {
+            "cases": {
+                "title": "Casos",
+                "case": "Caso",
+                "solves": "Resoluciones",
+                "mean": "Media",
+                "best": "Mejor",
+                "trend": "Evolución",
+                "last": "Último",
+                "never": "Nunca",
+                "slowHint": "Más lento que la mayoría de los casos de su conjunto",
+                "showAll": "Mostrar todos ({count})",
+                "showLess": "Mostrar menos",
+                "empty": "Aún no hay casos para mostrar aquí",
+                "allSets": "Todos los conjuntos",
+                "views": {
+                    "attention": {
+                        "label": "Foco",
+                        "description": "Tus casos más lentos respecto al resto de su conjunto"
+                    },
+                    "least": {
+                        "label": "Menos practicados",
+                        "description": "Los casos que menos has entrenado, incluso nunca"
+                    },
+                    "improved": {
+                        "label": "Más mejorados",
+                        "description": "Casos con la mayor mejora entre resoluciones antiguas y recientes"
+                    },
+                    "all": {
+                        "label": "Todos",
+                        "description": "Todos los casos del catálogo"
+                    }
+                }
+            }
+        }
+    },
+    "zh": {
+        "training": {
+            "cases": {
+                "title": "案例",
+                "case": "案例",
+                "solves": "次数",
+                "mean": "平均",
+                "best": "最佳",
+                "trend": "趋势",
+                "last": "最近",
+                "never": "从未",
+                "slowHint": "比同一训练集中大多数案例慢",
+                "showAll": "显示全部（{count}）",
+                "showLess": "收起",
+                "empty": "暂无可显示的案例",
+                "allSets": "全部训练集",
+                "views": {
+                    "attention": {
+                        "label": "重点",
+                        "description": "与同训练集相比最慢的案例"
+                    },
+                    "least": {
+                        "label": "最少练习",
+                        "description": "练习最少的案例（包括从未练习）"
+                    },
+                    "improved": {
+                        "label": "进步最大",
+                        "description": "新旧成绩对比进步最大的案例"
+                    },
+                    "all": {
+                        "label": "全部",
+                        "description": "目录中的所有案例"
+                    }
+                }
+            }
+        }
+    }
+}

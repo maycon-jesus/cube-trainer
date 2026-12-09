@@ -1,18 +1,110 @@
 {
     "en": {
         "title": "Statistics",
-        "subtitle": "Analyze your solves and track your progress over time"
+        "subtitle": "Analyze your solves and track your progress over time",
+        "tabs": {
+            "solves": "Solves",
+            "training": "Training"
+        },
+        "empty": {
+            "solves": {
+                "title": "No solves yet",
+                "description": "Your statistics will show up here as soon as you finish your first solve.",
+                "action": "Start solving"
+            },
+            "training": {
+                "title": "No training yet",
+                "description": "Train algorithm cases to see coverage, weak cases and your progress here.",
+                "action": "Start training"
+            },
+            "session": "This session has no solves of this kind.",
+            "allSessions": "Show all sessions"
+        },
+        "limit": {
+            "title": "Showing statistics for your newest {limit} solves",
+            "description": "You have {total} solves here. To keep this page fast, every chart and metric is based on the {limit} most recent ones.",
+            "descriptionCounting": "To keep this page fast, every chart and metric is based on the {limit} most recent solves."
+        }
     },
     "pt": {
+        "title": "Estatísticas",
         "subtitle": "Analise suas resoluções e acompanhe seu progresso ao longo do tempo",
-        "title": "Estatísticas"
+        "tabs": {
+            "solves": "Resoluções",
+            "training": "Treinos"
+        },
+        "empty": {
+            "solves": {
+                "title": "Nenhuma resolução ainda",
+                "description": "Suas estatísticas aparecem aqui assim que você terminar a primeira resolução.",
+                "action": "Começar a resolver"
+            },
+            "training": {
+                "title": "Nenhum treino ainda",
+                "description": "Treine casos de algoritmos para ver cobertura, casos fracos e sua evolução aqui.",
+                "action": "Começar a treinar"
+            },
+            "session": "Esta sessão não tem resoluções deste tipo.",
+            "allSessions": "Ver todas as sessões"
+        },
+        "limit": {
+            "title": "Mostrando estatísticas das suas {limit} resoluções mais recentes",
+            "description": "Você tem {total} resoluções aqui. Para manter a página rápida, todos os gráficos e métricas usam as {limit} mais recentes.",
+            "descriptionCounting": "Para manter a página rápida, todos os gráficos e métricas usam as {limit} resoluções mais recentes."
+        }
     },
     "es": {
+        "title": "Estadísticas",
         "subtitle": "Analiza tus resoluciones y sigue tu progreso a lo largo del tiempo",
-        "title": "Estadísticas"
+        "tabs": {
+            "solves": "Resoluciones",
+            "training": "Entrenamiento"
+        },
+        "empty": {
+            "solves": {
+                "title": "Aún no hay resoluciones",
+                "description": "Tus estadísticas aparecerán aquí en cuanto termines tu primera resolución.",
+                "action": "Empezar a resolver"
+            },
+            "training": {
+                "title": "Aún no hay entrenamientos",
+                "description": "Entrena casos de algoritmos para ver aquí la cobertura, los casos débiles y tu progreso.",
+                "action": "Empezar a entrenar"
+            },
+            "session": "Esta sesión no tiene resoluciones de este tipo.",
+            "allSessions": "Ver todas las sesiones"
+        },
+        "limit": {
+            "title": "Mostrando estadísticas de tus {limit} resoluciones más recientes",
+            "description": "Tienes {total} resoluciones aquí. Para que la página siga siendo rápida, todos los gráficos y métricas usan las {limit} más recientes.",
+            "descriptionCounting": "Para que la página siga siendo rápida, todos los gráficos y métricas usan las {limit} resoluciones más recientes."
+        }
     },
     "zh": {
         "title": "统计",
-        "subtitle": "分析你的复原记录并追踪长期进步"
+        "subtitle": "分析你的复原记录并追踪长期进步",
+        "tabs": {
+            "solves": "复原",
+            "training": "训练"
+        },
+        "empty": {
+            "solves": {
+                "title": "暂无复原记录",
+                "description": "完成第一次复原后，统计数据就会显示在这里。",
+                "action": "开始复原"
+            },
+            "training": {
+                "title": "暂无训练记录",
+                "description": "训练算法案例后，这里会显示覆盖率、薄弱案例和进步情况。",
+                "action": "开始训练"
+            },
+            "session": "该分组没有此类复原。",
+            "allSessions": "查看全部分组"
+        },
+        "limit": {
+            "title": "显示最近 {limit} 次复原的统计",
+            "description": "这里共有 {total} 次复原。为保持页面流畅，所有图表和指标均基于最近的 {limit} 次。",
+            "descriptionCounting": "为保持页面流畅，所有图表和指标均基于最近的 {limit} 次复原。"
+        }
     }
 }

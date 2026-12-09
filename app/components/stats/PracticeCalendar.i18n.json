@@ -1,0 +1,38 @@
+{
+    "en": {
+        "calendar": {
+            "title": "Practice calendar",
+            "less": "Less",
+            "more": "More",
+            "summary": "{solves} solves over {days} days in the last year · busiest day: {busiest}",
+            "dayTooltip": "{date}: {count} solve | {date}: {count} solves"
+        }
+    },
+    "pt": {
+        "calendar": {
+            "title": "Calendário de treino",
+            "less": "Menos",
+            "more": "Mais",
+            "summary": "{solves} resoluções em {days} dias no último ano · dia mais intenso: {busiest}",
+            "dayTooltip": "{date}: {count} resolução | {date}: {count} resoluções"
+        }
+    },
+    "es": {
+        "calendar": {
+            "title": "Calendario de práctica",
+            "less": "Menos",
+            "more": "Más",
+            "summary": "{solves} resoluciones en {days} días durante el último año · día más intenso: {busiest}",
+            "dayTooltip": "{date}: {count} resolución | {date}: {count} resoluciones"
+        }
+    },
+    "zh": {
+        "calendar": {
+            "title": "练习日历",
+            "less": "少",
+            "more": "多",
+            "summary": "过去一年 {days} 天共 {solves} 次复原 · 单日最多：{busiest}",
+            "dayTooltip": "{date}：{count} 次复原"
+        }
+    }
+}
