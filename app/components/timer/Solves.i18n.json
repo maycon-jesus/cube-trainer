@@ -1,0 +1,30 @@
+{
+    "en": {
+        "title": "Times",
+        "subtitle": "Last solve | Last {count} solves",
+        "add": "Add time manually",
+        "remove": "Remove",
+        "empty": "No times yet. Solve the cube!"
+    },
+    "pt": {
+        "title": "Tempos",
+        "subtitle": "Ultima resolução | Ultimas {count} resoluções",
+        "add": "Adicionar tempo manualmente",
+        "remove": "Remover",
+        "empty": "Nenhum tempo ainda. Resolva o cubo!"
+    },
+    "es": {
+        "title": "Tiempos",
+        "subtitle": "Última resolución | Últimas {count} resoluciones",
+        "add": "Añadir tiempo manualmente",
+        "remove": "Quitar",
+        "empty": "Aún no hay tiempos. ¡Resuelve el cubo!"
+    },
+    "zh": {
+        "title": "成绩",
+        "subtitle": "最近一次成绩 | 最近 {count} 次成绩",
+        "add": "手动添加成绩",
+        "remove": "移除",
+        "empty": "暂无成绩，去复原魔方吧！"
+    }
+}

@@ -3,6 +3,8 @@ import { defaultThemeName } from "~~/config/themes"
 import { puzzlesDefinition } from "~~/lib/puzzle/puzzlesDefinition"
 import { IndexedDatabase } from "~~/lib/db/indexedDatabase"
 import { defaultCustomStats, normalizeCustomStat, type CustomStat } from "~/utils/customStats"
+import { defaultTimerLayout, normalizeTimerLayout, type TimerLayout } from "~/utils/timerLayout"
+import { defaultTimerSettings, normalizeTimerSettings, type TimerSettings } from "~/utils/timerSettings"
 
 export type Config = {
     id: string,
@@ -15,7 +17,9 @@ enum ConfigKeys {
     SessionId = 'sessionId',
     Puzzle = 'puzzle',
     Theme = 'theme',
-    TimerStats = 'timerStats'
+    TimerStats = 'timerStats',
+    TimerLayout = 'timerLayout',
+    TimerSettings = 'timerSettings'
 }
 
 const configEntry = <T>(id: ConfigKeys, defValue: T) => {
@@ -39,6 +43,8 @@ export const useConfigStore = defineStore('config', () => {
     const puzzle = configEntry(ConfigKeys.Puzzle, '')
     const theme = configEntry(ConfigKeys.Theme, '')
     const timerStats = ref<CustomStat[]>(defaultCustomStats())
+    const timerLayout = ref<TimerLayout>(defaultTimerLayout())
+    const timerSettings = ref<TimerSettings>(defaultTimerSettings())
 
     async function setTimerStats(stats: CustomStat[]) {
         const plain: CustomStat[] = JSON.parse(JSON.stringify(stats))
@@ -51,11 +57,35 @@ export const useConfigStore = defineStore('config', () => {
         await db.delete(ConfigKeys.TimerStats)
     }
 
+    async function setTimerLayout(layout: TimerLayout) {
+        const plain = normalizeTimerLayout(JSON.parse(JSON.stringify(layout)))
+        timerLayout.value = plain
+        await db.put({ id: ConfigKeys.TimerLayout, value: plain })
+    }
+
+    async function resetTimerLayout() {
+        timerLayout.value = defaultTimerLayout()
+        await db.delete(ConfigKeys.TimerLayout)
+    }
+
+    async function setTimerSettings(settings: TimerSettings) {
+        const plain = normalizeTimerSettings(JSON.parse(JSON.stringify(settings)))
+        timerSettings.value = plain
+        await db.put({ id: ConfigKeys.TimerSettings, value: plain })
+    }
+
+    async function resetTimerSettings() {
+        timerSettings.value = defaultTimerSettings()
+        await db.delete(ConfigKeys.TimerSettings)
+    }
+
     async function load() {
         sessionId.value = await loadSelectedSessionId()
         puzzle.value = await loadSelectedCubeType()
         theme.value = await loadSelectedTheme()
         timerStats.value = await loadTimerStats()
+        timerLayout.value = normalizeTimerLayout((await db.get(ConfigKeys.TimerLayout))?.value)
+        timerSettings.value = normalizeTimerSettings((await db.get(ConfigKeys.TimerSettings))?.value)
     }
 
     async function reset() {
@@ -63,11 +93,15 @@ export const useConfigStore = defineStore('config', () => {
         puzzle.value = ''
         theme.value = ''
         timerStats.value = defaultCustomStats()
+        timerLayout.value = defaultTimerLayout()
+        timerSettings.value = defaultTimerSettings()
         await db.deleteDB()
     }
 
     return {
         load, sessionId, puzzle, theme, reset, timerStats, setTimerStats, resetTimerStats,
+        timerLayout, setTimerLayout, resetTimerLayout,
+        timerSettings, setTimerSettings, resetTimerSettings,
     }
 })
 

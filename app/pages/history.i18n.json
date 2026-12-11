@@ -7,7 +7,8 @@
             "count": "No solves | {count} solve | {count} solves",
             "empty": "No solves found for these filters.",
             "unknownSession": "Unknown session"
-        }
+        },
+        "addSolve": "Add time manually"
     },
     "pt": {
         "page": {
@@ -17,7 +18,8 @@
             "count": "Nenhum tempo | {count} tempo | {count} tempos",
             "empty": "Nenhum tempo encontrado para esses filtros.",
             "unknownSession": "Sessão desconhecida"
-        }
+        },
+        "addSolve": "Adicionar tempo manualmente"
     },
     "es": {
         "page": {
@@ -27,7 +29,8 @@
             "count": "Sin tiempos | {count} tiempo | {count} tiempos",
             "empty": "No se encontraron tiempos para estos filtros.",
             "unknownSession": "Sesión desconocida"
-        }
+        },
+        "addSolve": "Añadir tiempo manualmente"
     },
     "zh": {
         "page": {
@@ -37,6 +40,7 @@
             "count": "{count} 次复原",
             "empty": "没有符合筛选条件的成绩。",
             "unknownSession": "未知分组"
-        }
+        },
+        "addSolve": "手动添加成绩"
     }
 }

@@ -10,7 +10,7 @@
 
         <CustomCard :title="t('page.solves')" :subtitle="t('page.count', { count: total }, total)">
             <template #title-append>
-                <UButton icon="i-mdi-plus" variant="ghost" size="sm" :aria-label="t('timer.solves.add.action')"
+                <UButton icon="i-mdi-plus" variant="ghost" size="sm" :aria-label="t('addSolve')"
                     @click="openAddModal = true" />
             </template>
 

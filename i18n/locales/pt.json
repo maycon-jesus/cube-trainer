@@ -49,35 +49,6 @@
     "label": "Quebra-cabeça",
     "all": "Todos"
   },
-  "timer": {
-    "hint": "Segure {key} e solte para iniciar · pressione para parar",
-    "hintKey": "espaço",
-    "scramble": {
-      "preview": "Pré-visualização"
-    },
-    "solves": {
-      "title": "Tempos",
-      "subtitle": "Ultima resolução | Ultimas {count} resoluções",
-      "remove": "Remover",
-      "empty": "Nenhum tempo ainda. Resolva o cubo!",
-      "add": {
-        "action": "Adicionar tempo manualmente",
-        "title": "Adicionar tempo",
-        "time": "Tempo",
-        "timeHint": "Formato: s.cc ou m:ss.cc",
-        "scramble": "Embaralhamento (opcional)",
-        "scramblePlaceholder": "R U R' U'",
-        "penaltyNone": "OK",
-        "cancel": "Cancelar",
-        "confirm": "Adicionar",
-        "date": "Data",
-        "clock": "Hora do dia"
-      }
-    },
-    "actions": {
-      "ok": "OK"
-    }
-  },
   "solve": {
     "details": {
       "title": "Detalhes da resolução",

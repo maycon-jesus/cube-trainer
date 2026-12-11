@@ -1,0 +1,38 @@
+{
+    "en": {
+        "hint": "Hold {key} and release to start · press to stop",
+        "hintKey": "space",
+        "hintInspection": "Press {key} to start inspection",
+        "hintInspecting": "Hold {key} and release to start · Esc cancels",
+        "solving": "Solving…",
+        "ok": "OK",
+        "remove": "Remove"
+    },
+    "pt": {
+        "hint": "Segure {key} e solte para iniciar · pressione para parar",
+        "hintKey": "espaço",
+        "hintInspection": "Pressione {key} para iniciar a inspeção",
+        "hintInspecting": "Segure {key} e solte para iniciar · Esc cancela",
+        "solving": "Resolvendo…",
+        "ok": "OK",
+        "remove": "Remover"
+    },
+    "es": {
+        "hint": "Mantén {key} y suelta para empezar · pulsa para detener",
+        "hintKey": "espacio",
+        "hintInspection": "Pulsa {key} para iniciar la inspección",
+        "hintInspecting": "Mantén {key} y suelta para empezar · Esc cancela",
+        "solving": "Resolviendo…",
+        "ok": "OK",
+        "remove": "Quitar"
+    },
+    "zh": {
+        "hint": "按住{key}并松开以开始 · 按下以停止",
+        "hintKey": "空格键",
+        "hintInspection": "按{key}开始观察",
+        "hintInspecting": "按住{key}并松开以开始 · Esc 取消",
+        "solving": "复原中…",
+        "ok": "确定",
+        "remove": "移除"
+    }
+}

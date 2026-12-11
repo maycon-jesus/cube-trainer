@@ -8,27 +8,21 @@
       <template #stats>
         <TimerStats :solves="solves" />
       </template>
-      <template #solves>
-        <TimerSolves :solves="solves.slice(0, 12)" :session-id="configStore.sessionId" :puzzle="configStore.puzzle"
-          :type="'normal'" @solves-updated="refrehSolves()" />
+      <template #solves="{ options }">
+        <TimerSolves :solves="solves.slice(0, options.solvesCount)" :session-id="configStore.sessionId"
+          :puzzle="configStore.puzzle" :type="'normal'" @solves-updated="refrehSolves()" />
       </template>
       <template v-if="scramble" #scramble>
         <TimerScramble :scramble="scramble" :cube-definition="cubeDefinition" @refresh="newScramble()" />
       </template>
-      <template #timer>
-        <Timer :scramble="scramble" :class="{ 'fixed inset-0 z-50 rounded-none ring-8 ring-primary': started }"
+      <template #timer="{ editing }">
+        <Timer :scramble="scramble"
           :last-solve="solves[0] ?? undefined" :session-id="configStore.sessionId" :type="'normal'"
-          :puzzle="configStore.puzzle" @solve="resolved" @penalty="setLastPenalty" @delete="deleteLast"
-          @start="started = true" @stop="started = false" />
+          :puzzle="configStore.puzzle" :disabled="editing" @solve="resolved" @penalty="setLastPenalty"
+          @delete="deleteLast" />
       </template>
-      <template v-if="cubeDefinition?.createEngine" #preview>
-        <CustomCard :title="$t('timer.scramble.preview')">
-          <div class="flex justify-center py-2">
-            <ClientOnly>
-              <ScrambleCube :scramble="scramble" :cube-definition="cubeDefinition" class="h-auto w-full max-w-[340px]" />
-            </ClientOnly>
-          </div>
-        </CustomCard>
+      <template v-if="cubeDefinition?.createEngine" #preview="{ options }">
+        <TimerPreview :scramble="scramble" :cube-definition="cubeDefinition" :size="options.previewSize" />
       </template>
     </TimerLayout>
   </div>
@@ -46,7 +40,6 @@ usePageSeo('index', { suffix: false })
 
 const { add } = solvesStore
 const solves = ref<Solve[]>([])
-const started = ref(false)
 
 // --- Scramble -------------------------------------------------------------
 const scramble = ref('')

@@ -52,35 +52,6 @@
     "label": "Puzzle",
     "all": "Todos"
   },
-  "timer": {
-    "hint": "Mantén {key} y suelta para empezar · pulsa para detener",
-    "hintKey": "espacio",
-    "scramble": {
-      "preview": "Vista previa"
-    },
-    "solves": {
-      "title": "Tiempos",
-      "subtitle": "Última resolución | Últimas {count} resoluciones",
-      "remove": "Quitar",
-      "empty": "Aún no hay tiempos. ¡Resuelve el cubo!",
-      "add": {
-        "action": "Añadir tiempo manualmente",
-        "title": "Añadir tiempo",
-        "time": "Tiempo",
-        "timeHint": "Formato: s.cc o m:ss.cc",
-        "scramble": "Mezcla (opcional)",
-        "scramblePlaceholder": "R U R' U'",
-        "penaltyNone": "OK",
-        "cancel": "Cancelar",
-        "confirm": "Añadir",
-        "date": "Fecha",
-        "clock": "Hora del día"
-      }
-    },
-    "actions": {
-      "ok": "OK"
-    }
-  },
   "solve": {
     "details": {
       "title": "Detalles de la resolución",

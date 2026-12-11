@@ -122,6 +122,8 @@ onBeforeUnmount(() => {
           </template>
 
           <template #right>
+            <!-- Pages teleport their own actions here (e.g. the timer's layout editor). -->
+            <div id="navbar-actions" class="contents" />
             <UTooltip :text="tNav('nav.donate')">
               <UButton icon="i-mdi-heart" color="primary" variant="ghost" size="sm" :aria-label="tNav('nav.donate')"
                 :ui="{ leadingIcon: 'motion-safe:animate-heartbeat' }" @click="donateModal.show('navbar')" />

@@ -1,21 +1,21 @@
 <template>
-  <UModal v-model:open="model" :title="t('timer.solves.add.title')" :ui="{ footer: 'justify-end' }">
+  <UModal v-model:open="model" :title="t('title')" :ui="{ footer: 'justify-end' }">
     <template #body>
       <form class="flex flex-col gap-4" @submit.prevent="submit()">
-        <UFormField :label="t('timer.solves.add.time')" :help="t('timer.solves.add.timeHint')">
+        <UFormField :label="t('time')" :help="t('timeHint')">
           <UInput v-model="displayTime" placeholder="0.00" inputmode="numeric" autofocus size="xl"
             class="w-full" :ui="{ base: 'font-mono tabular-nums tracking-wide' }" />
         </UFormField>
-        <UFormField :label="t('timer.solves.add.scramble')">
-          <UInput v-model="scramble" :placeholder="t('timer.solves.add.scramblePlaceholder')" class="w-full" />
+        <UFormField :label="t('scramble')">
+          <UInput v-model="scramble" :placeholder="t('scramblePlaceholder')" class="w-full" />
         </UFormField>
         <UTabs v-model="penalty" :items="penaltyItems" :color="PENALTY_COLORS[penalty]" :content="false" size="sm" />
         <div v-if="editable" class="grid grid-cols-2 gap-4">
-          <UFormField :label="t('timer.solves.add.date')">
-            <CustomDatePicker v-model="date" :button-label="t('timer.solves.add.date')" class="w-full" />
+          <UFormField :label="t('date')">
+            <CustomDatePicker v-model="date" :button-label="t('date')" class="w-full" />
           </UFormField>
-          <UFormField :label="t('timer.solves.add.clock')">
-            <CustomTimePicker v-model="time" :button-label="t('timer.solves.add.clock')" class="w-full" />
+          <UFormField :label="t('clock')">
+            <CustomTimePicker v-model="time" :button-label="t('clock')" class="w-full" />
           </UFormField>
           <SessionSelector v-model="localSessionId" class="col-span-2" />
           <SessionPuzzleSelector v-model="localPuzzle" class="col-span-2" />
@@ -23,8 +23,8 @@
       </form>
     </template>
     <template #footer>
-      <UButton :label="t('timer.solves.add.cancel')" color="neutral" variant="ghost" @click="model = false" />
-      <UButton :label="t('timer.solves.add.confirm')" :disabled="!canSubmit" @click="submit()" />
+      <UButton :label="t('cancel')" color="neutral" variant="ghost" @click="model = false" />
+      <UButton :label="t('confirm')" :disabled="!canSubmit" @click="submit()" />
     </template>
   </UModal>
 </template>
@@ -59,7 +59,7 @@ const date = shallowRef<CalendarDate>(today(getLocalTimeZone()))
 const time = shallowRef<Time>(new Time())
 
 const penaltyItems = computed(() => [
-  { label: t('timer.solves.add.penaltyNone'), value: 'none' },
+  { label: t('penaltyNone'), value: 'none' },
   { label: '+2', value: '+2' },
   { label: 'DNF', value: 'dnf' },
 ])
@@ -114,3 +114,5 @@ async function submit() {
   emits('added')
 }
 </script>
+
+<i18n src="./AddDialog.i18n.json"></i18n>

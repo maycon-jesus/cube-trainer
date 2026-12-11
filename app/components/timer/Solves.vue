@@ -1,7 +1,7 @@
 <template>
-    <CustomCard :title="t('timer.solves.title')" :subtitle="t('timer.solves.subtitle', { count: solves.length })">
+    <CustomCard :title="t('title')" :subtitle="t('subtitle', { count: solves.length })">
         <template v-if="type !== 'training'" #title-append>
-            <UButton icon="i-mdi-plus" variant="ghost" size="sm" :aria-label="t('timer.solves.add.action')"
+            <UButton icon="i-mdi-plus" variant="ghost" size="sm" :aria-label="t('add')"
                 @click="openAddModal = true" />
         </template>
 
@@ -21,10 +21,10 @@
                     :color="solve.penalty === 'dnf' ? PENALTY_COLORS.dnf : 'neutral'" aria-label="DNF"
                     @click.stop="setPenalty(solve, 'dnf')" />
                 <UButton icon="i-mdi-delete-outline" size="xs" variant="ghost" color="error"
-                    :aria-label="t('timer.solves.remove')" @click.stop="removeSolve(solve)" />
+                    :aria-label="t('remove')" @click.stop="removeSolve(solve)" />
             </li>
         </ul>
-        <UEmpty v-else :title="t('timer.solves.empty')" icon="i-mdi-timer-outline" variant="naked" />
+        <UEmpty v-else :title="t('empty')" icon="i-mdi-timer-outline" variant="naked" />
 
         <LazySolveDetailsDialog v-if="modalSolve" v-model="openModalSolve" :solve="modalSolve" @set-penalty="setPenalty"
             @delete-solve="removeSolve" />
@@ -71,3 +71,5 @@ function openSolveDetails(solve: Solve) {
     openModalSolve.value = true
 }
 </script>
+
+<i18n src="./Solves.i18n.json"></i18n>

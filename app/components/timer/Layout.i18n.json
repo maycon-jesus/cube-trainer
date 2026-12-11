@@ -1,0 +1,146 @@
+{
+    "en": {
+        "settings": "Timer settings",
+        "customize": "Customize layout",
+        "title": "Customize layout",
+        "hintDesktop": "Drag modules by their handle, or use the arrows. Hidden modules stay listed while editing.",
+        "hintMobile": "Use the arrows to reorder. Hidden modules stay listed while editing.",
+        "done": "Done",
+        "restore": "Restore default",
+        "sidebarLeft": "Sidebar on the left",
+        "sidebarRight": "Sidebar on the right",
+        "moveUp": "Move up",
+        "moveDown": "Move down",
+        "switchColumn": "Move to the other column",
+        "hide": "Hide",
+        "show": "Show",
+        "hidden": "Hidden",
+        "dropHere": "Drop here",
+        "modules": {
+            "selector": "Session & puzzle",
+            "scramble": "Scramble",
+            "timer": "Timer",
+            "preview": "Preview",
+            "stats": "Statistics",
+            "solves": "Times"
+        },
+        "options": {
+            "title": "Options",
+            "solvesCount": "Times shown",
+            "previewSize": "Preview size",
+            "sizes": {
+                "sm": "Small",
+                "md": "Medium",
+                "lg": "Large"
+            }
+        }
+    },
+    "pt": {
+        "settings": "Configurações do cronômetro",
+        "customize": "Personalizar layout",
+        "title": "Personalizar layout",
+        "hintDesktop": "Arraste os módulos pela alça ou use as setas. Módulos ocultos continuam listados durante a edição.",
+        "hintMobile": "Use as setas para reordenar. Módulos ocultos continuam listados durante a edição.",
+        "done": "Concluir",
+        "restore": "Restaurar padrão",
+        "sidebarLeft": "Barra lateral à esquerda",
+        "sidebarRight": "Barra lateral à direita",
+        "moveUp": "Mover para cima",
+        "moveDown": "Mover para baixo",
+        "switchColumn": "Mover para a outra coluna",
+        "hide": "Ocultar",
+        "show": "Mostrar",
+        "hidden": "Oculto",
+        "dropHere": "Solte aqui",
+        "modules": {
+            "selector": "Sessão e quebra-cabeça",
+            "scramble": "Embaralhamento",
+            "timer": "Cronômetro",
+            "preview": "Prévia",
+            "stats": "Estatísticas",
+            "solves": "Tempos"
+        },
+        "options": {
+            "title": "Opções",
+            "solvesCount": "Tempos exibidos",
+            "previewSize": "Tamanho da prévia",
+            "sizes": {
+                "sm": "Pequeno",
+                "md": "Médio",
+                "lg": "Grande"
+            }
+        }
+    },
+    "es": {
+        "settings": "Ajustes del cronómetro",
+        "customize": "Personalizar diseño",
+        "title": "Personalizar diseño",
+        "hintDesktop": "Arrastra los módulos por su asa o usa las flechas. Los módulos ocultos siguen listados durante la edición.",
+        "hintMobile": "Usa las flechas para reordenar. Los módulos ocultos siguen listados durante la edición.",
+        "done": "Listo",
+        "restore": "Restaurar predeterminado",
+        "sidebarLeft": "Barra lateral a la izquierda",
+        "sidebarRight": "Barra lateral a la derecha",
+        "moveUp": "Mover arriba",
+        "moveDown": "Mover abajo",
+        "switchColumn": "Mover a la otra columna",
+        "hide": "Ocultar",
+        "show": "Mostrar",
+        "hidden": "Oculto",
+        "dropHere": "Suelta aquí",
+        "modules": {
+            "selector": "Sesión y puzzle",
+            "scramble": "Mezcla",
+            "timer": "Cronómetro",
+            "preview": "Vista previa",
+            "stats": "Estadísticas",
+            "solves": "Tiempos"
+        },
+        "options": {
+            "title": "Opciones",
+            "solvesCount": "Tiempos mostrados",
+            "previewSize": "Tamaño de la vista previa",
+            "sizes": {
+                "sm": "Pequeño",
+                "md": "Mediano",
+                "lg": "Grande"
+            }
+        }
+    },
+    "zh": {
+        "settings": "计时器设置",
+        "customize": "自定义布局",
+        "title": "自定义布局",
+        "hintDesktop": "拖动模块的手柄或使用箭头调整顺序。编辑时隐藏的模块仍会列出。",
+        "hintMobile": "使用箭头调整顺序。编辑时隐藏的模块仍会列出。",
+        "done": "完成",
+        "restore": "恢复默认",
+        "sidebarLeft": "侧栏在左侧",
+        "sidebarRight": "侧栏在右侧",
+        "moveUp": "上移",
+        "moveDown": "下移",
+        "switchColumn": "移到另一列",
+        "hide": "隐藏",
+        "show": "显示",
+        "hidden": "已隐藏",
+        "dropHere": "拖放到此处",
+        "modules": {
+            "selector": "会话与魔方",
+            "scramble": "打乱",
+            "timer": "计时器",
+            "preview": "预览",
+            "stats": "统计",
+            "solves": "成绩"
+        },
+        "options": {
+            "title": "选项",
+            "solvesCount": "显示的成绩数",
+            "previewSize": "预览大小",
+            "sizes": {
+                "sm": "小",
+                "md": "中",
+                "lg": "大"
+            }
+        }
+    }
+}

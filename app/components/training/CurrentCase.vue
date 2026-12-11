@@ -4,7 +4,13 @@
       :avatar="props.algorithm.imageUrl ? { src: props.algorithm.imageUrl, alt: props.algorithm.name, ui: { root: 'rounded-none bg-transparent', image: 'object-contain' } } : undefined"
       size="xl" />
 
-    <UCollapsible v-model:open="showSolutions">
+    <!-- Compact (fullscreen timer): solutions always visible, nothing to click. -->
+    <div v-if="props.compact" v-show="!props.hideSolutions" class="flex flex-col gap-1">
+      <code v-for="(solution, i) in props.algorithm.solves" :key="i"
+        class="rounded-md bg-primary/10 px-2 py-1 font-mono text-sm break-words">{{ solution }}</code>
+    </div>
+
+    <UCollapsible v-else v-model:open="showSolutions">
       <UButton :label="showSolutions ? t('training.hideSolutions') : t('training.showSolutions')"
         icon="i-mdi-lightbulb-on-outline" trailing-icon="i-mdi-chevron-down" color="neutral" variant="link" size="sm"
         class="group px-0" :ui="{ trailingIcon: 'transition-transform group-data-[state=open]:rotate-180' }" />
@@ -24,6 +30,10 @@
 <script setup lang="ts">
 const props = defineProps<{
   algorithm: TrainingSetAlgorithm
+  /** Non-interactive: solutions shown directly instead of behind a toggle (e.g. over the fullscreen timer). */
+  compact?: boolean
+  /** Compact only: leaves the solutions out. */
+  hideSolutions?: boolean
 }>()
 
 const { t } = useI18n()

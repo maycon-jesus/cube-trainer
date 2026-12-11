@@ -1,0 +1,210 @@
+{
+    "en": {
+        "open": "Timer settings",
+        "title": "Timer settings",
+        "description": "Saved on this device.",
+        "sections": {
+            "general": "General",
+            "inspection": "Inspection",
+            "training": "Training"
+        },
+        "fullscreen": {
+            "label": "Fullscreen while solving",
+            "description": "Timer fills the screen while solving."
+        },
+        "hold": {
+            "label": "Hold time to start",
+            "description": "How long to hold before starting.",
+            "none": "None"
+        },
+        "timeDisplay": {
+            "label": "Time while solving",
+            "description": "Shown while the timer runs.",
+            "options": {
+                "live": "Live time",
+                "seconds": "Whole seconds only",
+                "hidden": "Hidden"
+            }
+        },
+        "stopWithAnyKey": {
+            "label": "Stop with any key",
+            "description": "Not just space."
+        },
+        "showTrainingCase": {
+            "label": "Show the current case",
+            "description": "Card with the case name and image."
+        },
+        "showTrainingSolution": {
+            "label": "Show the case solution",
+            "description": "Algorithm shown in fullscreen."
+        },
+        "inspection": {
+            "label": "Inspection time",
+            "description": "Countdown before the solve. Esc cancels.",
+            "seconds": "Inspection length (seconds)",
+            "secondsDescription": "WCA: 15s.",
+            "autoPenalty": "Automatic penalties",
+            "autoPenaltyDescription": "+2 over time, DNF after 2s more.",
+            "alerts": "Sound alerts",
+            "alertsDescription": "Beeps at 8s and 12s."
+        },
+        "restore": "Restore defaults",
+        "close": "Close"
+    },
+    "pt": {
+        "open": "Configurações do cronômetro",
+        "title": "Configurações do cronômetro",
+        "description": "Salvas neste dispositivo.",
+        "sections": {
+            "general": "Geral",
+            "inspection": "Inspeção",
+            "training": "Treino"
+        },
+        "fullscreen": {
+            "label": "Tela cheia durante a resolução",
+            "description": "O timer ocupa a tela ao resolver."
+        },
+        "hold": {
+            "label": "Tempo segurando para iniciar",
+            "description": "Quanto segurar antes de iniciar.",
+            "none": "Nenhum"
+        },
+        "timeDisplay": {
+            "label": "Tempo durante a resolução",
+            "description": "O que aparece com o timer rodando.",
+            "options": {
+                "live": "Tempo em tempo real",
+                "seconds": "Apenas segundos inteiros",
+                "hidden": "Oculto"
+            }
+        },
+        "stopWithAnyKey": {
+            "label": "Parar com qualquer tecla",
+            "description": "Não só o espaço."
+        },
+        "showTrainingCase": {
+            "label": "Mostrar o caso atual",
+            "description": "Card com nome e imagem do caso."
+        },
+        "showTrainingSolution": {
+            "label": "Mostrar a resolução do caso",
+            "description": "Algoritmo exibido na tela cheia."
+        },
+        "inspection": {
+            "label": "Tempo de inspeção",
+            "description": "Contagem antes de resolver. Esc cancela.",
+            "seconds": "Duração da inspeção (segundos)",
+            "secondsDescription": "WCA: 15s.",
+            "autoPenalty": "Penalidades automáticas",
+            "autoPenaltyDescription": "+2 se estourar, DNF após 2s a mais.",
+            "alerts": "Alertas sonoros",
+            "alertsDescription": "Bipes aos 8s e 12s."
+        },
+        "restore": "Restaurar padrão",
+        "close": "Fechar"
+    },
+    "es": {
+        "open": "Ajustes del cronómetro",
+        "title": "Ajustes del cronómetro",
+        "description": "Guardados en este dispositivo.",
+        "sections": {
+            "general": "General",
+            "inspection": "Inspección",
+            "training": "Entrenamiento"
+        },
+        "fullscreen": {
+            "label": "Pantalla completa al resolver",
+            "description": "El cronómetro ocupa la pantalla al resolver."
+        },
+        "hold": {
+            "label": "Tiempo de pulsación para empezar",
+            "description": "Cuánto mantener antes de empezar.",
+            "none": "Ninguno"
+        },
+        "timeDisplay": {
+            "label": "Tiempo durante la resolución",
+            "description": "Lo que se ve con el cronómetro en marcha.",
+            "options": {
+                "live": "Tiempo en vivo",
+                "seconds": "Solo segundos enteros",
+                "hidden": "Oculto"
+            }
+        },
+        "stopWithAnyKey": {
+            "label": "Detener con cualquier tecla",
+            "description": "No solo el espacio."
+        },
+        "showTrainingCase": {
+            "label": "Mostrar el caso actual",
+            "description": "Tarjeta con nombre e imagen del caso."
+        },
+        "showTrainingSolution": {
+            "label": "Mostrar la solución del caso",
+            "description": "Algoritmo visible en pantalla completa."
+        },
+        "inspection": {
+            "label": "Tiempo de inspección",
+            "description": "Cuenta atrás antes de resolver. Esc cancela.",
+            "seconds": "Duración de la inspección (segundos)",
+            "secondsDescription": "WCA: 15s.",
+            "autoPenalty": "Penalizaciones automáticas",
+            "autoPenaltyDescription": "+2 si te pasas, DNF tras 2s más.",
+            "alerts": "Alertas sonoras",
+            "alertsDescription": "Pitidos a los 8s y 12s."
+        },
+        "restore": "Restaurar predeterminado",
+        "close": "Cerrar"
+    },
+    "zh": {
+        "open": "计时器设置",
+        "title": "计时器设置",
+        "description": "保存在此设备上。",
+        "sections": {
+            "general": "常规",
+            "inspection": "观察",
+            "training": "训练"
+        },
+        "fullscreen": {
+            "label": "复原时全屏",
+            "description": "复原时计时器全屏。"
+        },
+        "hold": {
+            "label": "按住启动时间",
+            "description": "按住多久后开始。",
+            "none": "无"
+        },
+        "timeDisplay": {
+            "label": "复原时的时间显示",
+            "description": "计时时显示的内容。",
+            "options": {
+                "live": "实时时间",
+                "seconds": "仅显示整秒",
+                "hidden": "隐藏"
+            }
+        },
+        "stopWithAnyKey": {
+            "label": "任意键停止",
+            "description": "不只是空格键。"
+        },
+        "showTrainingCase": {
+            "label": "显示当前案例",
+            "description": "显示案例名称和图片的卡片。"
+        },
+        "showTrainingSolution": {
+            "label": "显示案例解法",
+            "description": "全屏时显示公式。"
+        },
+        "inspection": {
+            "label": "观察时间",
+            "description": "复原前倒计时。Esc 取消。",
+            "seconds": "观察时长（秒）",
+            "secondsDescription": "WCA：15 秒。",
+            "autoPenalty": "自动判罚",
+            "autoPenaltyDescription": "超时 +2，再超 2 秒 DNF。",
+            "alerts": "声音提醒",
+            "alertsDescription": "8 秒和 12 秒时提示音。"
+        },
+        "restore": "恢复默认",
+        "close": "关闭"
+    }
+}
