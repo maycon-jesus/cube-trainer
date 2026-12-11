@@ -3,7 +3,7 @@ import cubesTranslations from "~~/server/lib/puzzle/i18n"
 import { Translator } from "~~/lib/translator/translator"
 import { detectLanguage } from "~~/server/lib/utils/detectLanguage"
 import { responseWithCache } from "~~/server/lib/utils/responseWithCache"
-import { TrainingAlgorithm, TrainingSet } from "~~/server/lib/puzzle/types/training"
+import { TrainingSetAlgorithm as ServerTrainingSetAlgorithm, TrainingSet } from "~~/server/lib/puzzle/types/training"
 import { TrainingSetAlgorithm } from "~~/shared/types/trainingSet"
 
 type ResponseType = TrainingSetAlgorithm
@@ -25,7 +25,7 @@ export default defineEventHandler((event) => {
         })
     }
 
-    let algorithmFinded: TrainingAlgorithm | undefined = undefined
+    let algorithmFinded: ServerTrainingSetAlgorithm | undefined = undefined
     let setFinded: TrainingSet | undefined = undefined
 
     for (const trainingSet of cubesDefinition[puzzle]!.trainingSets) {
