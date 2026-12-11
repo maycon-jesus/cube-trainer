@@ -5,6 +5,9 @@
         <SessionSelector v-model="configStore.sessionId" />
         <TrainingCurrentCase v-if="currentAlgorithm && configStore.timerSettings.showTrainingCase"
           :algorithm="currentAlgorithm" class="mt-4" />
+        <TrainingCaseWeights v-if="isWeightedMode(configStore.timerSettings.trainingSelection)"
+          :cases="customTimerStore.algorithms" :solves="solves" :mode="configStore.timerSettings.trainingSelection"
+          :current-id="currentAlgorithm?.id" class="mt-4" />
       </CustomCard>
     </template>
     <template #stats>
@@ -39,7 +42,7 @@ import { useConfigStore } from '~/stores/db/config'
 import { useCustomTimerStore } from '~/stores/customTimer'
 import { useSolvesStore, type Solve } from '~/stores/db/solves'
 import { puzzlesDefinition } from '~~/lib/puzzle/puzzlesDefinition'
-import { createTrainingSelectionState, pickTrainingCase } from '~/utils/trainingSelection'
+import { createTrainingSelectionState, isWeightedMode, pickTrainingCase } from '~/utils/trainingSelection'
 
 const solvesStore = useSolvesStore()
 const configStore = useConfigStore()

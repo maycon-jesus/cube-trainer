@@ -45,9 +45,11 @@ type CaseStats = {
   total: number
   /** Leitner box (1..LEITNER_BOXES) the solve history puts the case in. */
   box: number
-  /** Mean effective time of the non-DNF recent solves; null when there is none. */
+  /** Mean effective time (+2 included) of the non-DNF recent solves; null when there is none. */
   meanMs: number | null
-  /** Coefficient of variation (std / mean) of the non-DNF recent solves. */
+  /** Mean raw time (+2 not added) of the non-DNF recent solves; null when there is none. */
+  rawMeanMs: number | null
+  /** Coefficient of variation (std / mean) of the raw times of the non-DNF recent solves. */
   cv: number
   /** (DNF + 0.5 * +2) / count. */
   penaltyRate: number
@@ -76,11 +78,15 @@ function collectStats(cases: Case[], solves: Solve[]): Map<string, CaseStats> {
     const all = byCase.get(id) ?? []
     const list = all.slice(0, RECENT_SOLVES)
     const times = list.map(effectiveMs).filter(Number.isFinite)
-    const meanMs = times.length ? times.reduce((a, b) => a + b, 0) / times.length : null
+    const meanMs = mean(times)
+    // Penalties are weighed apart (penaltyRate) in smart mode: the raw times keep
+    // a +2 from also counting as slowness and inconsistency.
+    const rawTimes = list.filter((s) => s.penalty !== 'dnf').map((s) => s.ms)
+    const rawMeanMs = mean(rawTimes)
     let cv = 0
-    if (meanMs && times.length > 1) {
-      const variance = times.reduce((acc, t) => acc + (t - meanMs) ** 2, 0) / (times.length - 1)
-      cv = Math.sqrt(variance) / meanMs
+    if (rawMeanMs && rawTimes.length > 1) {
+      const variance = rawTimes.reduce((acc, t) => acc + (t - rawMeanMs) ** 2, 0) / (rawTimes.length - 1)
+      cv = Math.sqrt(variance) / rawMeanMs
     }
     const dnf = list.filter((s) => s.penalty === 'dnf').length
     const plus2 = list.filter((s) => s.penalty === '+2').length
@@ -89,6 +95,7 @@ function collectStats(cases: Case[], solves: Solve[]): Map<string, CaseStats> {
       total: all.length,
       box: leitnerBox(all),
       meanMs,
+      rawMeanMs,
       cv,
       penaltyRate: list.length ? (dnf + 0.5 * plus2) / list.length : 0,
       solvesSinceSeen: lastSeen.get(id) ?? null,
@@ -114,6 +121,10 @@ export function leitnerBox(solvesNewestFirst: Solve[]): number {
     if (Number.isFinite(ms)) times.push(ms)
   }
   return box
+}
+
+function mean(values: number[]): number | null {
+  return values.length ? values.reduce((a, b) => a + b, 0) / values.length : null
 }
 
 function median(values: number[]): number | null {
@@ -166,13 +177,17 @@ export function computeCaseWeights(
     return weights
   }
   // Speed is relative to the typical case, so it works for any puzzle/time scale.
-  const reference = median([...stats.values()].map((s) => s.meanMs).filter((m): m is number => m !== null))
+  // `slowest` has no penalty factor, so its times include the +2; `smart` weighs
+  // penalties apart and uses the raw times.
+  const meanOf = (s: CaseStats) => (mode === 'smart' ? s.rawMeanMs : s.meanMs)
+  const reference = median([...stats.values()].map(meanOf).filter((m): m is number => m !== null))
 
   // A case with only DNFs counts as the slowest possible.
   const speedOf = (s: CaseStats, dnfOnly = 3) => {
+    const m = meanOf(s)
     if (!reference) return 1
-    if (s.meanMs === null) return dnfOnly
-    return clamp(s.meanMs / reference, 0.4, 3)
+    if (m === null) return dnfOnly
+    return clamp(m / reference, 0.4, 3)
   }
 
   if (mode === 'slowest') {
@@ -191,7 +206,7 @@ export function computeCaseWeights(
       weights.set(id, SMART_MAX_WEIGHT)
       continue
     }
-    // DNFs already weigh through `penalties`: don't count them twice as slowness.
+    // DNFs and +2 already weigh through `penalties`: speed and consistency use raw times.
     const speed = speedOf(s, 2) ** 1.5
     const consistency = 1 + clamp(s.cv, 0, 1) * 1.5
     const penalties = 1 + s.penaltyRate * 3
@@ -258,4 +273,24 @@ export function pickTrainingCase<T extends Case>(
   const weights = computeCaseWeights(cases, solves, mode)
   const candidates = cases.filter((c) => c.id !== previousId)
   return weightedPick(candidates.length ? candidates : cases, weights, random)
+}
+
+/** Modes where cases have different chances (the ones worth showing weights for). */
+export function isWeightedMode(mode: TrainingSelectionMode): boolean {
+  return mode !== 'random' && mode !== 'shuffle'
+}
+
+/**
+ * Share (0..1) of each case in the weighted draw: its weight over the sum of
+ * all weights (equal shares when every weight is 0). Also returns the raw weights.
+ */
+export function caseChances(
+  cases: Case[],
+  solves: Solve[],
+  mode: TrainingSelectionMode,
+): { weights: Map<string, number>, chances: Map<string, number> } {
+  const weights = computeCaseWeights(cases, solves, mode)
+  const total = cases.reduce((acc, c) => acc + (weights.get(c.id) ?? 0), 0)
+  const chances = new Map(cases.map((c) => [c.id, total > 0 ? (weights.get(c.id) ?? 0) / total : 1 / cases.length]))
+  return { weights, chances }
 }
