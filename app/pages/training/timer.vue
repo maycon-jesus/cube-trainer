@@ -39,6 +39,7 @@ import { useConfigStore } from '~/stores/db/config'
 import { useCustomTimerStore } from '~/stores/customTimer'
 import { useSolvesStore, type Solve } from '~/stores/db/solves'
 import { puzzlesDefinition } from '~~/lib/puzzle/puzzlesDefinition'
+import { createTrainingSelectionState, pickTrainingCase } from '~/utils/trainingSelection'
 
 const solvesStore = useSolvesStore()
 const configStore = useConfigStore()
@@ -58,12 +59,22 @@ const cubeDefinition = computed(() => puzzlesDefinition[puzzle.value])
 const currentAlgorithm = ref<TrainingSetAlgorithm | null>(null)
 const scramble = ref('')
 
-// Pick a random algorithm from the training set and build its setup scramble.
+// Selection state (shuffle queue) lives here: it restarts with the training set.
+let selectionState = createTrainingSelectionState()
+
+// Pick the next case with the configured selection mode and build its setup scramble.
 // The API exposes the algorithm moves in `solves`; the puzzle definition turns them into a setup.
+// Weighted modes read `solves`, so refresh them before calling this.
 async function newScramble() {
   const algorithms = customTimerStore.algorithms
   const generateAlgorithmSetup = cubeDefinition.value?.generateAlgorithmSetup
-  const algorithm = algorithms[Math.floor(Math.random() * algorithms.length)]
+  const algorithm = pickTrainingCase(
+    algorithms,
+    solves.value,
+    configStore.timerSettings.trainingSelection,
+    selectionState,
+    currentAlgorithm.value?.id,
+  )
   if (!algorithm || !generateAlgorithmSetup || algorithm.solves.length === 0) {
     currentAlgorithm.value = null
     scramble.value = ''
@@ -79,14 +90,14 @@ onBeforeMount(async () => {
     await navigateTo(localePath({ name: 'training' }))
     return
   }
-  await newScramble()
   await refreshSolves()
+  await newScramble()
 })
 
 async function resolved(solve: Omit<Solve, 'id'>) {
   await add(solve)
-  await newScramble()
   await refreshSolves()
+  await newScramble()
 }
 
 async function setLastPenalty(penalty: Solve['penalty']) {
@@ -127,8 +138,14 @@ async function refreshSolves() {
 }
 
 watch([() => configStore.sessionId, () => trainingSet.value?.id], async () => {
-  await newScramble()
+  selectionState = createTrainingSelectionState()
   await refreshSolves()
+  await newScramble()
+})
+
+// Switching mode starts a fresh shuffle round; the current case stays.
+watch(() => configStore.timerSettings.trainingSelection, () => {
+  selectionState = createTrainingSelectionState()
 })
 
 const trainingSetName = computed(() => trainingSet.value?.name ?? '')

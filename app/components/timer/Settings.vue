@@ -41,6 +41,12 @@
           <USwitch :model-value="settings.showTrainingSolution" :disabled="!settings.showTrainingCase"
             :label="t('showTrainingSolution.label')" :description="t('showTrainingSolution.description')"
             @update:model-value="(v) => update((s) => { s.showTrainingSolution = v })" />
+
+          <UFormField :label="t('trainingSelection.label')"
+            :description="t(`trainingSelection.descriptions.${settings.trainingSelection}`)">
+            <USelect :items="trainingSelectionItems" :model-value="settings.trainingSelection" class="w-full"
+              @update:model-value="(v) => update((s) => { s.trainingSelection = v as TrainingSelectionMode })" />
+          </UFormField>
         </section>
 
         <USeparator />
@@ -88,6 +94,7 @@ import {
   HOLD_MAX_MS, HOLD_MIN_MS, INSPECTION_MAX_SECONDS, INSPECTION_MIN_SECONDS, TIMER_TIME_DISPLAYS,
   type TimerSettings, type TimerTimeDisplay,
 } from '~/utils/timerSettings'
+import { TRAINING_SELECTION_MODES, type TrainingSelectionMode } from '~/utils/trainingSelection'
 
 const open = defineModel<boolean>('open', { default: false })
 
@@ -107,6 +114,10 @@ const holdLabel = computed(() => {
 
 const timeDisplayItems = computed(() =>
   TIMER_TIME_DISPLAYS.map((value) => ({ value, label: t(`timeDisplay.options.${value}`) })),
+)
+
+const trainingSelectionItems = computed(() =>
+  TRAINING_SELECTION_MODES.map((value) => ({ value, label: t(`trainingSelection.options.${value}`) })),
 )
 
 function update(mutate: (target: TimerSettings) => void) {

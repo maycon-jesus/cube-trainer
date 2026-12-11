@@ -38,6 +38,25 @@
             "label": "Show the case solution",
             "description": "Algorithm shown in fullscreen."
         },
+        "trainingSelection": {
+            "label": "Case selection",
+            "options": {
+                "random": "Random",
+                "shuffle": "Shuffled (no repeats)",
+                "leastPracticed": "Least practiced",
+                "slowest": "Prioritize slower cases",
+                "leitner": "Spaced repetition (Leitner)",
+                "smart": "Smart"
+            },
+            "descriptions": {
+                "random": "Any case, same chance for all.",
+                "shuffle": "Every case once, in random order, before repeating.",
+                "leastPracticed": "Cases with fewer solves show up more often, evening out the count.",
+                "slowest": "Cases with a higher average show up more often.",
+                "leitner": "Good solves push a case to boxes that show up less; a slow or penalized solve brings it back to the first box.",
+                "smart": "Weighs average, consistency, penalties, number of solves and time since last seen."
+            }
+        },
         "inspection": {
             "label": "Inspection time",
             "description": "Countdown before the solve. Esc cancels.",
@@ -89,6 +108,25 @@
         "showTrainingSolution": {
             "label": "Mostrar a resolução do caso",
             "description": "Algoritmo exibido na tela cheia."
+        },
+        "trainingSelection": {
+            "label": "Seleção de casos",
+            "options": {
+                "random": "Aleatório",
+                "shuffle": "Embaralhado (sem repetir)",
+                "leastPracticed": "Menos praticados",
+                "slowest": "Priorizar tempos maiores",
+                "leitner": "Repetição espaçada (Leitner)",
+                "smart": "Inteligente"
+            },
+            "descriptions": {
+                "random": "Qualquer caso, mesma chance para todos.",
+                "shuffle": "Cada caso uma vez, em ordem aleatória, antes de repetir.",
+                "leastPracticed": "Casos com menos solves aparecem mais, equilibrando a quantidade.",
+                "slowest": "Casos com média maior aparecem com mais frequência.",
+                "leitner": "Solves bons levam o caso para caixas que aparecem menos; um solve lento ou com penalidade o devolve para a primeira caixa.",
+                "smart": "Considera média, consistência, penalidades, quantidade de solves e há quanto tempo o caso não aparece."
+            }
         },
         "inspection": {
             "label": "Tempo de inspeção",
@@ -142,6 +180,25 @@
             "label": "Mostrar la solución del caso",
             "description": "Algoritmo visible en pantalla completa."
         },
+        "trainingSelection": {
+            "label": "Selección de casos",
+            "options": {
+                "random": "Aleatorio",
+                "shuffle": "Barajado (sin repetir)",
+                "leastPracticed": "Menos practicados",
+                "slowest": "Priorizar tiempos mayores",
+                "leitner": "Repetición espaciada (Leitner)",
+                "smart": "Inteligente"
+            },
+            "descriptions": {
+                "random": "Cualquier caso, misma probabilidad para todos.",
+                "shuffle": "Cada caso una vez, en orden aleatorio, antes de repetir.",
+                "leastPracticed": "Los casos con menos resoluciones aparecen más, igualando la cantidad.",
+                "slowest": "Los casos con mayor media aparecen más a menudo.",
+                "leitner": "Las buenas resoluciones llevan el caso a cajas que aparecen menos; una lenta o con penalización lo devuelve a la primera caja.",
+                "smart": "Considera media, consistencia, penalizaciones, número de resoluciones y cuánto hace que no aparece."
+            }
+        },
         "inspection": {
             "label": "Tiempo de inspección",
             "description": "Cuenta atrás antes de resolver. Esc cancela.",
@@ -193,6 +250,25 @@
         "showTrainingSolution": {
             "label": "显示案例解法",
             "description": "全屏时显示公式。"
+        },
+        "trainingSelection": {
+            "label": "案例选择",
+            "options": {
+                "random": "随机",
+                "shuffle": "洗牌（不重复）",
+                "leastPracticed": "最少练习",
+                "slowest": "优先较慢案例",
+                "leitner": "间隔重复（莱特纳）",
+                "smart": "智能"
+            },
+            "descriptions": {
+                "random": "任意案例，概率相同。",
+                "shuffle": "每个案例以随机顺序出现一次后再重复。",
+                "leastPracticed": "复原次数少的案例出现更频繁，使次数趋于均衡。",
+                "slowest": "平均时间越长的案例出现越频繁。",
+                "leitner": "复原表现好会把案例移到出现较少的盒子；较慢或有判罚则退回第一个盒子。",
+                "smart": "综合平均时间、稳定性、判罚、复原次数和距上次出现的间隔。"
+            }
         },
         "inspection": {
             "label": "观察时间",

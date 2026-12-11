@@ -1,6 +1,8 @@
 // User-configurable timer behaviour (inspection, hold time, fullscreen...).
 // Pure data + normalization; persisted by the config store.
 
+import { TRAINING_SELECTION_MODES, type TrainingSelectionMode } from '~/utils/trainingSelection'
+
 export const TIMER_TIME_DISPLAYS = ['live', 'seconds', 'hidden'] as const
 /** What the display shows while the timer runs. */
 export type TimerTimeDisplay = typeof TIMER_TIME_DISPLAYS[number]
@@ -25,6 +27,8 @@ export type TimerSettings = {
   showTrainingCase: boolean
   /** Training timer: shows the case's solution algorithm in fullscreen (needs showTrainingCase). */
   showTrainingSolution: boolean
+  /** Training timer: how the next case is picked from the training set. */
+  trainingSelection: TrainingSelectionMode
   inspection: {
     enabled: boolean
     seconds: number
@@ -43,6 +47,7 @@ export function defaultTimerSettings(): TimerSettings {
     stopWithAnyKey: false,
     showTrainingCase: true,
     showTrainingSolution: true,
+    trainingSelection: 'random',
     inspection: {
       enabled: false,
       seconds: 15,
@@ -77,6 +82,9 @@ export function normalizeTimerSettings(raw: unknown): TimerSettings {
     stopWithAnyKey: bool(value.stopWithAnyKey, fallback.stopWithAnyKey),
     showTrainingCase: bool(value.showTrainingCase, fallback.showTrainingCase),
     showTrainingSolution: bool(value.showTrainingSolution, fallback.showTrainingSolution),
+    trainingSelection: TRAINING_SELECTION_MODES.includes(value.trainingSelection as TrainingSelectionMode)
+      ? value.trainingSelection as TrainingSelectionMode
+      : fallback.trainingSelection,
     inspection: {
       enabled: bool(inspection.enabled, fallback.inspection.enabled),
       seconds: clampInt(inspection.seconds, INSPECTION_MIN_SECONDS, INSPECTION_MAX_SECONDS, fallback.inspection.seconds),
