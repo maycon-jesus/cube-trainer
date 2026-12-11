@@ -4,6 +4,7 @@
         "subtitle": "Last solve | Last {count} solves",
         "add": "Add time manually",
         "remove": "Remove",
+        "actions": "Actions",
         "empty": "No times yet. Solve the cube!"
     },
     "pt": {
@@ -11,6 +12,7 @@
         "subtitle": "Ultima resolução | Ultimas {count} resoluções",
         "add": "Adicionar tempo manualmente",
         "remove": "Remover",
+        "actions": "Ações",
         "empty": "Nenhum tempo ainda. Resolva o cubo!"
     },
     "es": {
@@ -18,6 +20,7 @@
         "subtitle": "Última resolución | Últimas {count} resoluciones",
         "add": "Añadir tiempo manualmente",
         "remove": "Quitar",
+        "actions": "Acciones",
         "empty": "Aún no hay tiempos. ¡Resuelve el cubo!"
     },
     "zh": {
@@ -25,6 +28,7 @@
         "subtitle": "最近一次成绩 | 最近 {count} 次成绩",
         "add": "手动添加成绩",
         "remove": "移除",
+        "actions": "操作",
         "empty": "暂无成绩，去复原魔方吧！"
     }
 }
