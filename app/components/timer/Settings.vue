@@ -42,9 +42,10 @@
             :label="t('showTrainingSolution.label')" :description="t('showTrainingSolution.description')"
             @update:model-value="(v) => update((s) => { s.showTrainingSolution = v })" />
 
-          <UFormField :label="t('trainingSelection.label')"
-            :description="t(`trainingSelection.descriptions.${settings.trainingSelection}`)">
-            <USelect :items="trainingSelectionItems" :model-value="settings.trainingSelection" class="w-full"
+          <UFormField :label="t('trainingSelection.label')">
+            <USelect :items="trainingSelectionItems" :model-value="settings.trainingSelection"
+              :icon="TRAINING_SELECTION_ICONS[settings.trainingSelection]"
+              :ui="{ itemDescription: 'text-clip whitespace-normal', content: 'max-h-96' }" class="w-full"
               @update:model-value="(v) => update((s) => { s.trainingSelection = v as TrainingSelectionMode })" />
           </UFormField>
         </section>
@@ -116,8 +117,22 @@ const timeDisplayItems = computed(() =>
   TIMER_TIME_DISPLAYS.map((value) => ({ value, label: t(`timeDisplay.options.${value}`) })),
 )
 
+const TRAINING_SELECTION_ICONS: Record<TrainingSelectionMode, string> = {
+  random: 'i-mdi-dice-5',
+  shuffle: 'i-mdi-shuffle-variant',
+  leastPracticed: 'i-mdi-scale-balance',
+  slowest: 'i-mdi-speedometer-slow',
+  leitner: 'i-mdi-cards-outline',
+  smart: 'i-mdi-brain',
+}
+
 const trainingSelectionItems = computed(() =>
-  TRAINING_SELECTION_MODES.map((value) => ({ value, label: t(`trainingSelection.options.${value}`) })),
+  TRAINING_SELECTION_MODES.map((value) => ({
+    value,
+    icon: TRAINING_SELECTION_ICONS[value],
+    label: t(`trainingSelection.options.${value}`),
+    description: t(`trainingSelection.descriptions.${value}`),
+  })),
 )
 
 function update(mutate: (target: TimerSettings) => void) {

@@ -143,9 +143,10 @@ watch([() => configStore.sessionId, () => trainingSet.value?.id], async () => {
   await newScramble()
 })
 
-// Switching mode starts a fresh shuffle round; the current case stays.
-watch(() => configStore.timerSettings.trainingSelection, () => {
+// Switching mode starts a fresh shuffle round and draws the next case with the new mode.
+watch(() => configStore.timerSettings.trainingSelection, async () => {
   selectionState = createTrainingSelectionState()
+  await newScramble()
 })
 
 const trainingSetName = computed(() => trainingSet.value?.name ?? '')
