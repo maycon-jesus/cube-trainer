@@ -52,6 +52,12 @@ const localePath = useLocalePath()
 usePageSeo('index', { suffix: false })
 
 const { add } = solvesStore
+/** Solves loaded: the selection modes replay this history (a short cut-off would make old cases look unseen). */
+const SOLVES_PAGE_SIZE = 20000
+/**
+ * Latest training solves of the set in this session, newest first. Loaded once
+ * and then kept in step locally instead of re-read after each solve.
+ */
 const solves = ref<Solve[]>([])
 
 // --- Training set (predefined scrambles) ----------------------------------
@@ -67,7 +73,7 @@ let selectionState = createTrainingSelectionState()
 
 // Pick the next case with the configured selection mode and build its setup scramble.
 // The API exposes the algorithm moves in `solves`; the puzzle definition turns them into a setup.
-// Weighted modes read `solves`, so refresh them before calling this.
+// Weighted modes read `solves`, so update them before calling this.
 async function newScramble() {
   const algorithms = customTimerStore.algorithms
   const generateAlgorithmSetup = cubeDefinition.value?.generateAlgorithmSetup
@@ -98,22 +104,24 @@ onBeforeMount(async () => {
 })
 
 async function resolved(solve: Omit<Solve, 'id'>) {
-  await add(solve)
-  await refreshSolves()
+  const id = await add(solve)
+  solves.value = [{ ...solve, id }, ...solves.value]
   await newScramble()
 }
 
 async function setLastPenalty(penalty: Solve['penalty']) {
   const last = solves.value[0]
   if (!last) return
-  await solvesStore.update({ ...last, penalty })
-  await refreshSolves()
+  const updated = { ...last, penalty }
+  await solvesStore.update(updated)
+  solves.value = [updated, ...solves.value.slice(1)]
 }
 
 async function deleteLast() {
   const last = solves.value[0]
-  if (last?.id !== undefined) await solvesStore.remove(last.id)
-  await refreshSolves()
+  if (last?.id === undefined) return
+  await solvesStore.remove(last.id)
+  solves.value = solves.value.slice(1)
 }
 
 let solvesRequest = 0
@@ -133,7 +141,7 @@ async function refreshSolves() {
     sessionId,
     puzzleId,
     trainingAlgorithmIds,
-    pageSize: 1000,
+    pageSize: SOLVES_PAGE_SIZE,
     page: 1,
   })
   // Ignore stale responses when session/puzzle changed while this one was loading.

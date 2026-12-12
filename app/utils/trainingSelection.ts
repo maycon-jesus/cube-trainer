@@ -10,7 +10,8 @@ export const TRAINING_SELECTION_MODES = ['random', 'shuffle', 'leastPracticed', 
  * - shuffle: goes through every case once (random order) before repeating.
  * - leastPracticed: cases with fewer solves come up more, evening out the counts.
  * - slowest: weight grows with the case's average time.
- * - leitner: spaced repetition with Leitner boxes, rebuilt from the solves (no stored state).
+ * - leitner: spaced repetition with Leitner boxes, rebuilt from the solves (no stored state):
+ *   a case is due after a number of solves or of days, whichever comes first.
  * - smart: weight mixes speed, consistency, penalty rate, sample size and staleness.
  */
 export type TrainingSelectionMode = typeof TRAINING_SELECTION_MODES[number]
@@ -21,10 +22,24 @@ const RECENT_SOLVES = 12
 /** Top weight in smart mode (also given to unseen cases). */
 const SMART_MAX_WEIGHT = 12
 
-/** Leitner: number of boxes. A case climbs one box per good solve and drops to box 1 on a bad one. */
+/**
+ * Leitner mode: each case sits in a box (1..LEITNER_BOXES); lower boxes are drawn more.
+ * - A clean solve up to GOOD_RATIO x the case's median moves it up one box, one above
+ *   SLOW_RATIO x moves it down two, in between keeps it; +2 moves it down one, DNF to box 1.
+ * - A case is due again after BOX1_INTERVAL solves (x3 per box) or REVIEW_DAYS[box - 1]
+ *   days, whichever comes first.
+ * - A just-due box 1 case weighs BOX1_WEIGHT (halved per box).
+ * - Unseen cases come in only while fewer than NEW_SLOTS cases are in box 1.
+ */
 export const LEITNER_BOXES = 5
-/** Leitner: a solve is good when it has no penalty and is at most this much slower than the case's median. */
 const LEITNER_GOOD_RATIO = 1.15
+const LEITNER_SLOW_RATIO = 1.4
+const LEITNER_BOX1_INTERVAL = 4
+const LEITNER_REVIEW_DAYS = [0.5, 1, 3, 7, 21] as const
+const LEITNER_NEW_SLOTS = 5
+const LEITNER_BOX1_WEIGHT = 2 ** (LEITNER_BOXES - 1)
+
+const DAY_MS = 24 * 60 * 60 * 1000
 
 type Case = { id: string }
 
@@ -55,6 +70,8 @@ type CaseStats = {
   penaltyRate: number
   /** Solves done (any case) since this case was last seen; null when never seen. */
   solvesSinceSeen: number | null
+  /** When the case was last solved (ms timestamp); null when never seen. */
+  lastSeenAt: number | null
 }
 
 /** `solves` must be newest first (as the timer page keeps them). */
@@ -99,28 +116,50 @@ function collectStats(cases: Case[], solves: Solve[]): Map<string, CaseStats> {
       cv,
       penaltyRate: list.length ? (dnf + 0.5 * plus2) / list.length : 0,
       solvesSinceSeen: lastSeen.get(id) ?? null,
+      lastSeenAt: all[0]?.createdAt ?? null,
     })
   }
   return stats
 }
 
 /**
- * Replays a case's solves (given newest first) from the oldest: a good solve
- * moves the case up one box, a bad one sends it back to box 1. "Good" is
- * relative to the case's own recent times, so it works for any case length.
+ * Replays a case's solves (given newest first) from the oldest and returns its
+ * Leitner box. Speed is judged against the median of the case's own recent raw
+ * times, so it works for any case length:
+ * - DNF: back to box 1 (the case wasn't known);
+ * - +2: down one box (an execution slip, not a memory one);
+ * - clean and above LEITNER_SLOW_RATIO x median: down two boxes;
+ * - clean and up to LEITNER_GOOD_RATIO x median (or the first solve): up one box;
+ * - clean in between: stays, so normal time noise doesn't undo the progress.
  */
 export function leitnerBox(solvesNewestFirst: Solve[]): number {
   let box = 1
+  /** Raw times (+2 not added: a penalty must not loosen the reference). */
   const times: number[] = []
   for (let i = solvesNewestFirst.length - 1; i >= 0; i--) {
     const solve = solvesNewestFirst[i]!
-    const ms = effectiveMs(solve)
+    if (solve.penalty === 'dnf') {
+      box = 1
+      continue
+    }
     const reference = median(times.slice(-RECENT_SOLVES))
-    const good = solve.penalty === 'none' && (reference === null || ms <= reference * LEITNER_GOOD_RATIO)
-    box = good ? Math.min(box + 1, LEITNER_BOXES) : 1
-    if (Number.isFinite(ms)) times.push(ms)
+    if (solve.penalty === '+2') box -= 1
+    else if (reference === null || solve.ms <= reference * LEITNER_GOOD_RATIO) box += 1
+    else if (solve.ms > reference * LEITNER_SLOW_RATIO) box -= 2
+    box = clamp(box, 1, LEITNER_BOXES)
+    times.push(solve.ms)
   }
   return box
+}
+
+/**
+ * Solves before a case of `box` is due again in a set of `caseCount` cases:
+ * LEITNER_BOX1_INTERVAL x 3^(box-1) (4, 12, 36, 108, 324), but never more than
+ * caseCount x 2^(box-2) (half a round of the set for box 1, a round for box 2,
+ * two for box 3...), so small sets cycle through their cases quickly.
+ */
+export function leitnerInterval(box: number, caseCount: number): number {
+  return Math.max(1, Math.min(LEITNER_BOX1_INTERVAL * 3 ** (box - 1), caseCount * 2 ** (box - 2)))
 }
 
 function mean(values: number[]): number | null {
@@ -138,12 +177,14 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 
 /**
  * Relative weight of each case for the weighted modes (higher = drawn more often).
- * Cases never solved get the top weight so every case gets times to compare with.
+ * Cases never solved get the top weight so every case gets times to compare with
+ * (in Leitner they come in gradually instead). `now` is only read by Leitner.
  */
 export function computeCaseWeights(
   cases: Case[],
   solves: Solve[],
   mode: TrainingSelectionMode,
+  now: number = Date.now(),
 ): Map<string, number> {
   const weights = new Map<string, number>()
   if (mode === 'random' || mode === 'shuffle') {
@@ -160,20 +201,29 @@ export function computeCaseWeights(
   }
 
   if (mode === 'leitner') {
-    // Box b is due every n * 2^(b-2) solves (n = number of cases):
-    // box 1 twice per "round" of the set, box 2 once, box 3 every 2 rounds...
+    const unseen: string[] = []
+    let inBox1 = 0
     for (const { id } of cases) {
       const s = stats.get(id)!
-      if (s.solvesSinceSeen === null) {
-        // Never seen: due now, as box 1 (new cards come in through box 1).
-        weights.set(id, 2 ** (LEITNER_BOXES - 1) * 4)
+      if (s.solvesSinceSeen === null || s.lastSeenAt === null) {
+        unseen.push(id)
         continue
       }
-      const interval = Math.max(1, cases.length * 2 ** (s.box - 2))
-      const overdue = (s.solvesSinceSeen + 1) / interval
-      // Due cases win, lower boxes first; cases not due yet stay possible but rare.
-      weights.set(id, overdue >= 1 ? 2 ** (LEITNER_BOXES - s.box) * Math.min(overdue, 4) : 0.05 * overdue)
+      if (s.box === 1) inBox1++
+      // Due after its interval in solves or in days, whichever comes first:
+      // a break makes cases due again even though no solve was done meanwhile.
+      const bySolves = (s.solvesSinceSeen + 1) / leitnerInterval(s.box, cases.length)
+      const byDays = Math.max(0, now - s.lastSeenAt) / (LEITNER_REVIEW_DAYS[s.box - 1]! * DAY_MS)
+      const overdue = Math.max(bySolves, byDays)
+      // Due cases win, lower boxes first (each box halves the weight) and more overdue
+      // first (up to 4x); cases not due yet stay possible but rare.
+      const base = LEITNER_BOX1_WEIGHT / 2 ** (s.box - 1)
+      weights.set(id, overdue >= 1 ? base * Math.min(overdue, 4) : 0.05 * overdue)
     }
+    // New cases share the weight of as many just-due box 1 cases as there are free
+    // slots: they come in steadily, and stop while too many cases are being missed.
+    const slots = Math.min(Math.max(LEITNER_NEW_SLOTS - inBox1, 0), unseen.length)
+    for (const id of unseen) weights.set(id, (LEITNER_BOX1_WEIGHT * slots) / unseen.length)
     return weights
   }
   // Speed is relative to the typical case, so it works for any puzzle/time scale.
