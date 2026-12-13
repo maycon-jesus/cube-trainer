@@ -33,7 +33,7 @@
                   class="relative flex w-full cursor-pointer flex-col items-center gap-1 rounded-md p-2 ring transition"
                   :class="isSelected(item.set.id, alg.id) ? 'bg-primary/10 ring-primary' : 'bg-elevated/30 ring-default hover:ring-primary/50'"
                   @click="toggleAlgorithm(item.set.id, alg.id)">
-                  <NuxtImg :src="alg.imageUrl" :alt="alg.name" width="64" height="64" class="rounded" />
+                  <NuxtImg :src="alg.imageUrl" :alt="alg.name" width="64" height="64" class="rounded-md" />
                   <span class="text-center text-xs leading-tight break-words">{{ alg.name }}</span>
                   <UIcon v-if="isSelected(item.set.id, alg.id)" name="i-mdi-check-circle"
                     class="absolute top-1 right-1 size-4.5 text-primary" />

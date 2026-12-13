@@ -1,13 +1,13 @@
 <template>
   <!-- Single root so toggling edit mode never remounts the module (timer, 3D preview...). -->
   <div class="relative transition" :class="editing
-    ? ['rounded-xl ring-1 ring-dashed', dragging ? 'opacity-40 ring-primary' : 'ring-accented', { 'opacity-60': hidden }]
+    ? ['rounded-lg ring-1 ring-dashed', dragging ? 'opacity-40 ring-primary' : 'ring-accented', { 'opacity-60': hidden }]
     : undefined" :draggable="editing && draggable" @dragstart="onDragStart" @dragend="emits('dragend')">
     <template v-if="editing">
       <div v-if="dropIndicator" class="pointer-events-none absolute inset-x-0 z-10 h-1 rounded-full bg-primary"
         :class="dropIndicator === 'before' ? '-top-2.5' : '-bottom-2.5'" />
 
-      <div class="flex items-center gap-1 rounded-t-xl bg-elevated px-2 py-1.5" :class="{ 'rounded-b-xl': hidden }">
+      <div class="flex items-center gap-1 rounded-t-lg bg-elevated px-2 py-1.5" :class="{ 'rounded-b-lg': hidden }">
         <UIcon v-if="draggable" name="i-mdi-drag" class="size-5 shrink-0 cursor-grab text-muted" />
         <UIcon :name="icon" class="size-4 shrink-0 text-muted" />
         <span class="min-w-0 flex-1 truncate text-sm font-medium text-highlighted">{{ label }}</span>

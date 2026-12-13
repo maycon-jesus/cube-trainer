@@ -21,7 +21,7 @@
     </ClientOnly>
 
     <div v-if="editing"
-      class="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-primary/40 bg-primary/5 p-3">
+      class="mb-4 flex flex-wrap items-center gap-2 rounded-lg border border-primary/40 bg-primary/5 p-3">
       <UIcon name="i-mdi-view-dashboard-edit-outline" class="size-5 shrink-0 text-primary" />
       <div class="min-w-0 flex-1">
         <p class="text-sm font-semibold text-highlighted">{{ t('title') }}</p>
@@ -74,7 +74,7 @@
         </TimerGeneralLayoutModule>
 
         <div v-if="editing && isLg" :style="{ order: layout.modules.length }"
-          class="hidden h-16 items-center justify-center rounded-xl border-2 border-dashed text-sm text-muted transition lg:flex"
+          class="hidden h-16 items-center justify-center rounded-lg border-2 border-dashed text-sm text-muted transition lg:flex"
           :class="dropColumn === column ? 'border-primary bg-primary/5 text-primary' : 'border-default'"
           @dragover="onColumnDragOver($event, column)" @drop="onDrop">
           {{ t('dropHere') }}

@@ -5,7 +5,7 @@
             <UFormField :label="t('theme')">
                 <div ref="gridEl" class="grid grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-3">
                     <button v-for="option in visibleThemes" :key="option.value" type="button"
-                        class="w-full cursor-pointer rounded-xl p-2 text-left ring transition hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary active:scale-95"
+                        class="w-full cursor-pointer rounded-lg p-2 text-left ring transition hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary active:scale-95"
                         :class="currentTheme === option.value ? 'bg-primary/10 ring-primary' : 'bg-default ring-default'"
                         :aria-pressed="currentTheme === option.value" @click="currentTheme = option.value">
                         <SettingsThemePreview :colors="option.colors" />

@@ -16,8 +16,8 @@
             </div>
 
             <div v-if="isHost" class="flex flex-col items-center gap-7 text-center sm:flex-row sm:text-start">
-                <div class="shrink-0 -rotate-3 rounded-3xl bg-white p-3.5 leading-none shadow-xl transition hover:rotate-0 hover:scale-105">
-                    <img v-if="qrDataUrl" :src="qrDataUrl" :alt="t('room.qrAlt')" width="176" height="176" class="rounded-xl">
+                <div class="shrink-0 -rotate-3 rounded-lg bg-white p-3.5 leading-none shadow-xl transition hover:rotate-0 hover:scale-105">
+                    <img v-if="qrDataUrl" :src="qrDataUrl" :alt="t('room.qrAlt')" width="176" height="176" class="rounded-sm">
                     <USkeleton v-else class="size-44" />
                 </div>
                 <div class="min-w-0 flex-1">
@@ -83,7 +83,7 @@
                 </div>
 
                 <dl class="grid grid-cols-3 gap-3">
-                    <div v-for="stat in summaryStats" :key="stat.key" class="rounded-xl bg-elevated/60 p-4">
+                    <div v-for="stat in summaryStats" :key="stat.key" class="rounded-lg bg-elevated/60 p-4">
                         <dt class="flex items-center gap-1.5 text-xs font-bold tracking-wider text-muted uppercase">
                             <UIcon :name="stat.icon" class="size-4 shrink-0" />
                             <span class="truncate">{{ t(`sync.summary.${stat.key}`) }}</span>

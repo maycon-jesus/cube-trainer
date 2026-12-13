@@ -1,7 +1,7 @@
 <template>
     <UCard class="group h-full transition"
         :class="props.disabled ? 'cursor-default opacity-55' : 'cursor-pointer hover:-translate-y-0.5 hover:shadow-lg hover:ring-primary/50'"
-        :ui="{ root: 'flex flex-col overflow-hidden rounded-xl', header: 'relative flex aspect-square items-center justify-center overflow-hidden bg-elevated/50 p-0 sm:p-0', body: 'flex flex-1 flex-col gap-2 p-4 sm:p-4' }">
+        :ui="{ root: 'flex flex-col overflow-hidden rounded-lg', header: 'relative flex aspect-square items-center justify-center overflow-hidden bg-elevated/50 p-0 sm:p-0', body: 'flex flex-1 flex-col gap-2 p-4 sm:p-4' }">
         <template #header>
             <UBadge v-if="props.badge" :label="props.badge" :icon="props.badgeIcon ?? 'i-mdi-cube-outline'"
                 color="neutral" variant="outline" size="sm" class="absolute top-2.5 right-2.5 z-10 rounded-full backdrop-blur" />

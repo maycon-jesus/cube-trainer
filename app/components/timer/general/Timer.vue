@@ -5,7 +5,7 @@
     v-on="touchHandlers">
     <!-- Extra info pinned to the corner while fullscreen (e.g. the training case). Not interactive, so
          touches still reach the timer. -->
-    <div v-if="fullscreen && $slots.fullscreen" class="pointer-events-none absolute left-4 top-4 max-w-[min(26rem,calc(100%-2rem))] rounded-xl bg-elevated/60 p-3 ring ring-default">
+    <div v-if="fullscreen && $slots.fullscreen" class="pointer-events-none absolute left-4 top-4 max-w-[min(26rem,calc(100%-2rem))] rounded-lg bg-elevated/60 p-3 ring ring-default">
       <slot name="fullscreen" />
     </div>
     <div class="text-[clamp(3.5rem,15vw,10rem)] font-bold leading-none tracking-tight tabular-nums transition"
