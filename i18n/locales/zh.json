@@ -80,6 +80,8 @@
     "regenerateSetup": "新打乱",
     "train": "训练",
     "currentCase": "当前情况",
+    "zoomCase": "放大案例",
+    "close": "关闭",
     "showSolutions": "显示解法",
     "hideSolutions": "隐藏解法",
     "noSolutions": "暂无解法",

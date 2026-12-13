@@ -1,16 +1,25 @@
 <template>
-  <div class="flex flex-col gap-2">
-    <UUser :name="props.algorithm.name" :description="t('training.currentCase')"
-      :avatar="props.algorithm.imageUrl ? { src: props.algorithm.imageUrl, alt: props.algorithm.name, ui: { root: 'rounded-none bg-transparent', image: 'object-contain' } } : undefined"
-      size="xl" />
-
-    <!-- Compact (fullscreen timer): solutions always visible, nothing to click. -->
-    <div v-if="props.compact" v-show="!props.hideSolutions" class="flex flex-col gap-1">
+  <!-- Compact (fullscreen timer): not interactive, solutions always visible. -->
+  <div v-if="props.compact" class="flex flex-col gap-2">
+    <div class="flex flex-col gap-0.5">
+      <span class="text-xs text-muted">{{ t('training.currentCase') }}</span>
+      <span class="font-semibold text-highlighted">{{ props.algorithm.name }}</span>
+    </div>
+    <NuxtImg :src="props.algorithm.imageUrl" :alt="props.algorithm.name" width="160" height="160"
+      class="size-40 self-center object-contain" />
+    <div v-show="!props.hideSolutions" class="flex flex-col gap-1">
       <code v-for="(solution, i) in props.algorithm.solves" :key="i"
         class="rounded-md bg-primary/10 px-2 py-1 font-mono text-sm break-words">{{ solution }}</code>
     </div>
+  </div>
 
-    <UCollapsible v-else v-model:open="showSolutions">
+  <div v-else class="flex flex-col gap-2">
+    <!-- Clicking the case opens it enlarged (small avatars are hard to read, e.g. Square-1). -->
+    <UUser :name="props.algorithm.name" :description="t('training.currentCase')"
+      :avatar="{ src: props.algorithm.imageUrl, alt: props.algorithm.name, ui: { root: 'rounded-none bg-transparent', image: 'object-contain' } }"
+      size="xl" :title="t('training.zoomCase')" class="cursor-zoom-in" @click="zoomOpen = true" />
+
+    <UCollapsible v-model:open="showSolutions">
       <UButton :label="showSolutions ? t('training.hideSolutions') : t('training.showSolutions')"
         icon="i-mdi-lightbulb-on-outline" trailing-icon="i-mdi-chevron-down" color="neutral" variant="link" size="sm"
         class="group px-0" :ui="{ trailingIcon: 'transition-transform group-data-[state=open]:rotate-180' }" />
@@ -24,6 +33,8 @@
         </div>
       </template>
     </UCollapsible>
+
+    <TimerCaseDialog v-model="zoomOpen" :algorithm="props.algorithm" />
   </div>
 </template>
 
@@ -39,6 +50,7 @@ const props = defineProps<{
 const { t } = useI18n()
 
 const showSolutions = ref(false)
+const zoomOpen = ref(false)
 
 watch(() => props.algorithm.id, () => {
   showSolutions.value = false

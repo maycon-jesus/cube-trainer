@@ -80,6 +80,8 @@
     "regenerateSetup": "Nuevo setup",
     "train": "Entrenar",
     "currentCase": "Caso actual",
+    "zoomCase": "Ampliar caso",
+    "close": "Cerrar",
     "showSolutions": "Mostrar soluciones",
     "hideSolutions": "Ocultar soluciones",
     "noSolutions": "No hay soluciones disponibles",

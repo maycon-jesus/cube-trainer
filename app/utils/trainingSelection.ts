@@ -324,23 +324,3 @@ export function pickTrainingCase<T extends Case>(
   const candidates = cases.filter((c) => c.id !== previousId)
   return weightedPick(candidates.length ? candidates : cases, weights, random)
 }
-
-/** Modes where cases have different chances (the ones worth showing weights for). */
-export function isWeightedMode(mode: TrainingSelectionMode): boolean {
-  return mode !== 'random' && mode !== 'shuffle'
-}
-
-/**
- * Share (0..1) of each case in the weighted draw: its weight over the sum of
- * all weights (equal shares when every weight is 0). Also returns the raw weights.
- */
-export function caseChances(
-  cases: Case[],
-  solves: Solve[],
-  mode: TrainingSelectionMode,
-): { weights: Map<string, number>, chances: Map<string, number> } {
-  const weights = computeCaseWeights(cases, solves, mode)
-  const total = cases.reduce((acc, c) => acc + (weights.get(c.id) ?? 0), 0)
-  const chances = new Map(cases.map((c) => [c.id, total > 0 ? (weights.get(c.id) ?? 0) / total : 1 / cases.length]))
-  return { weights, chances }
-}
