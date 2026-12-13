@@ -22,7 +22,7 @@
   </g>
 
   <!-- linhas de corte -->
-  <g stroke="#1a1a1a" stroke-width="3" stroke-dasharray="9,7" fill="none">
+  <g stroke="#e53935" stroke-width="3" stroke-dasharray="9,7" fill="none">
     <line x1="167" y1="137" x2="157" y2="176"/>
     <line x1="115" y1="335" x2="104" y2="375"/>
     <line x1="417" y1="137" x2="407" y2="176"/>
