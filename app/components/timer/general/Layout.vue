@@ -17,7 +17,7 @@
             :aria-label="editing ? t('done') : t('customize')" :aria-pressed="editing" @click="editing = !editing" />
         </UTooltip>
       </Teleport>
-      <TimerSettings v-model:open="settingsOpen" />
+      <TimerGeneralSettings v-model:open="settingsOpen" />
     </ClientOnly>
 
     <div v-if="editing"
@@ -39,7 +39,7 @@
       :class="{ 'lg:flex-row-reverse': layout.sidebar === 'right' }">
       <div v-for="column in COLUMNS" :key="column" class="contents lg:flex lg:flex-col lg:gap-4"
         :class="columnClass(column)">
-        <TimerLayoutModule v-for="item in columnModules(column)" :key="item.id" :style="{ order: item.order }"
+        <TimerGeneralLayoutModule v-for="item in columnModules(column)" :key="item.id" :style="{ order: item.order }"
           :editing="editing" :label="t(`modules.${item.id}`)" :icon="TIMER_MODULE_META[item.id].icon"
           :hidden="item.hidden" :hideable="TIMER_MODULE_META[item.id].hideable"
           :can-move-up="neighbor(item.id, -1) !== -1" :can-move-down="neighbor(item.id, 1) !== -1"
@@ -71,7 +71,7 @@
           </template>
 
           <slot :name="item.id" :options="layout.options" :editing="editing" />
-        </TimerLayoutModule>
+        </TimerGeneralLayoutModule>
 
         <div v-if="editing && isLg" :style="{ order: layout.modules.length }"
           class="hidden h-16 items-center justify-center rounded-xl border-2 border-dashed text-sm text-muted transition lg:flex"

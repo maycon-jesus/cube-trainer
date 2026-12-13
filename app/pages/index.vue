@@ -1,30 +1,30 @@
 <template>
   <div>
     <Jsonld />
-    <TimerLayout>
+    <TimerGeneralLayout>
       <template #selector>
-        <TimerSessionPuzzleSelector />
+        <TimerNormalSessionPuzzleSelector />
       </template>
       <template #stats>
-        <TimerStats :solves="solves" />
+        <TimerGeneralStats :solves="solves" />
       </template>
       <template #solves="{ options }">
-        <TimerSolves :solves="solves.slice(0, options.solvesCount)" :session-id="configStore.sessionId"
+        <TimerGeneralSolves :solves="solves.slice(0, options.solvesCount)" :session-id="configStore.sessionId"
           :puzzle="configStore.puzzle" :type="'normal'" @solves-updated="refrehSolves()" />
       </template>
       <template v-if="scramble" #scramble>
-        <TimerScramble :scramble="scramble" :cube-definition="cubeDefinition" @refresh="newScramble()" />
+        <TimerGeneralScramble :scramble="scramble" :cube-definition="cubeDefinition" @refresh="newScramble()" />
       </template>
       <template #timer="{ editing }">
-        <Timer :scramble="scramble"
+        <TimerGeneralTimer :scramble="scramble"
           :last-solve="solves[0] ?? undefined" :session-id="configStore.sessionId" :type="'normal'"
           :puzzle="configStore.puzzle" :disabled="editing" @solve="resolved" @penalty="setLastPenalty"
           @delete="deleteLast" />
       </template>
       <template v-if="cubeDefinition?.createEngine" #preview="{ options }">
-        <TimerPreview :scramble="scramble" :cube-definition="cubeDefinition" :size="options.previewSize" />
+        <TimerGeneralPreview :scramble="scramble" :cube-definition="cubeDefinition" :size="options.previewSize" />
       </template>
-    </TimerLayout>
+    </TimerGeneralLayout>
   </div>
 </template>
 

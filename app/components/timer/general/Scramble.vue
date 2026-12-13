@@ -27,7 +27,7 @@
       </div>
     </div>
 
-    <LazyTimerScramblePlayer v-if="playerLoaded" v-model:open="playerOpen" :scramble="scramble" :cube-definition="cubeDefinition" />
+    <LazyTimerGeneralScramblePlayer v-if="playerLoaded" v-model:open="playerOpen" :scramble="scramble" :cube-definition="cubeDefinition" />
   </CustomCard>
 </template>
 

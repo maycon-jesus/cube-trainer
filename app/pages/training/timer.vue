@@ -1,37 +1,37 @@
 <template>
-  <TimerLayout>
+  <TimerGeneralLayout>
     <template #selector>
       <CustomCard :title="trainingSetName" :subtitle="trainingSetDescription">
         <SessionSelector v-model="configStore.sessionId" />
-        <TimerCurrentCase v-if="currentAlgorithm && configStore.timerSettings.showTrainingCase"
+        <TimerTrainingCurrentCase v-if="currentAlgorithm && configStore.timerSettings.showTrainingCase"
           :algorithm="currentAlgorithm" class="mt-4" />
       </CustomCard>
     </template>
     <template #stats>
-      <TimerStats :solves="solves" />
+      <TimerGeneralStats :solves="solves" />
     </template>
     <template #solves="{ options }">
-      <TimerSolves :solves="solves.slice(0, options.solvesCount)" :session-id="configStore.sessionId" :puzzle="puzzle"
+      <TimerGeneralSolves :solves="solves.slice(0, options.solvesCount)" :session-id="configStore.sessionId" :puzzle="puzzle"
         :type="'training'" :training-algorithm-id="currentAlgorithm?.id" @solves-updated="refreshSolves()" />
     </template>
     <template v-if="scramble" #scramble>
-      <TimerScramble :scramble="scramble" :cube-definition="cubeDefinition" @refresh="newScramble()" />
+      <TimerGeneralScramble :scramble="scramble" :cube-definition="cubeDefinition" @refresh="newScramble()" />
     </template>
     <template #timer="{ editing }">
-      <Timer :scramble="scramble"
+      <TimerGeneralTimer :scramble="scramble"
         :last-solve="solves[0] ?? undefined" :session-id="configStore.sessionId" :type="'training'" :puzzle="puzzle"
         :training-algorithm-id="currentAlgorithm?.id" :disabled="editing" @solve="resolved" @penalty="setLastPenalty"
         @delete="deleteLast">
         <template v-if="currentAlgorithm && configStore.timerSettings.showTrainingCase" #fullscreen>
-          <TimerCurrentCase :algorithm="currentAlgorithm" compact
+          <TimerTrainingCurrentCase :algorithm="currentAlgorithm" compact
             :hide-solutions="!configStore.timerSettings.showTrainingSolution" />
         </template>
-      </Timer>
+      </TimerGeneralTimer>
     </template>
     <template v-if="cubeDefinition?.createEngine" #preview="{ options }">
-      <TimerPreview :scramble="scramble" :cube-definition="cubeDefinition" :size="options.previewSize" />
+      <TimerGeneralPreview :scramble="scramble" :cube-definition="cubeDefinition" :size="options.previewSize" />
     </template>
-  </TimerLayout>
+  </TimerGeneralLayout>
 </template>
 
 <script setup lang="ts">

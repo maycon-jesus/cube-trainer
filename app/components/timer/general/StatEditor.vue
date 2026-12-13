@@ -103,7 +103,7 @@
         <!-- Preview -->
         <section class="flex flex-col gap-2">
           <h3 class="text-xs font-semibold uppercase tracking-widest text-muted">{{ t('section.preview') }}</h3>
-          <TimerStatTile :stat="draft" :solves="solves" class="sm:max-w-1/2" />
+          <TimerGeneralStatTile :stat="draft" :solves="solves" class="sm:max-w-1/2" />
         </section>
       </div>
     </template>

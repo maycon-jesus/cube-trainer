@@ -34,7 +34,7 @@
       </template>
     </UCollapsible>
 
-    <TimerCaseDialog v-model="zoomOpen" :algorithm="props.algorithm" />
+    <TimerTrainingCaseDialog v-model="zoomOpen" :algorithm="props.algorithm" />
   </div>
 </template>
 

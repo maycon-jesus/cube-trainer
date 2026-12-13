@@ -21,7 +21,7 @@
     <p v-if="editing" class="mb-3 text-xs text-muted">{{ t('editHint') }}</p>
 
     <div v-if="stats.length" class="grid grid-cols-2 gap-2">
-      <TimerStatTile v-for="(stat, index) in stats" :key="stat.id" :stat="stat" :solves="props.solves"
+      <TimerGeneralStatTile v-for="(stat, index) in stats" :key="stat.id" :stat="stat" :solves="props.solves"
         :interactive="editing" :class="{ 'col-span-2': index === stats.length - 1 && stats.length % 2 === 1 }"
         @click="openEditor(stat)">
         <template v-if="editing" #actions>
@@ -34,7 +34,7 @@
               :aria-label="t('remove')" @click="remove(stat.id)" />
           </div>
         </template>
-      </TimerStatTile>
+      </TimerGeneralStatTile>
     </div>
 
     <div v-else class="flex flex-col items-center gap-3 rounded-lg border border-dashed border-default py-6 text-center">
@@ -43,7 +43,7 @@
       <UButton :label="t('add')" icon="i-mdi-plus" size="sm" @click="openEditor(null)" />
     </div>
 
-    <TimerStatEditor v-model:open="editorOpen" :stat="editorStat" :solves="props.solves" @save="save"
+    <TimerGeneralStatEditor v-model:open="editorOpen" :stat="editorStat" :solves="props.solves" @save="save"
       @remove="remove" />
   </CustomCard>
 </template>
