@@ -1,14 +1,14 @@
 import cube333 from "./3x3x3/definition"
 import cube222 from "./2x2x2/definition"
 import sq1 from "./sq1/definition"
-import { Pattern } from "~~/shared/types/pattern"
+import { CubePattern } from "./types/pattern"
 import { TrainingSet } from "./types/training"
 
 export type PuzzleDefinition = {
     id: string,
     name: string,
     imageUrl: string
-    patterns: Pattern[],
+    patterns: CubePattern[],
     trainingSets: TrainingSet[],
 }
 
