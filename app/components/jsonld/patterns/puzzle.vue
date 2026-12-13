@@ -3,7 +3,9 @@ import { CollectionPage } from '~~/lib/jsonld/collectionPage';
 import { toUseHeadGraph } from '~~/lib/jsonld/graph';
 import { IdReference } from '~~/lib/jsonld/id';
 import { ItemList } from '~~/lib/jsonld/itemList';
+import { HowTo, HowToStep } from '~~/lib/jsonld/howTo';
 import { ListItem } from '~~/lib/jsonld/listItem';
+import { puzzlesDefinition } from '~~/lib/puzzle/puzzlesDefinition';
 
 const props = defineProps<{
     puzzleId: string
@@ -27,11 +29,28 @@ const data = computed(() => {
     const itemList = new ItemList()
         .numberOfItems(props.patterns.length)
         .itemListElement(props.patterns.map((pattern, index) => {
+            const reverse = puzzlesDefinition[pattern.puzzleId]?.invertScramble?.(pattern.algorithm)
+            const steps = [
+                new HowToStep()
+                    .position(1)
+                    .name(`${t('patterns.algorithm')}: ${t('patterns.fromSolved')}`)
+                    .text(pattern.algorithm),
+            ]
+            if (reverse) {
+                steps.push(new HowToStep()
+                    .position(2)
+                    .name(`${t('patterns.reverse')}: ${t('patterns.backToSolved')}`)
+                    .text(reverse))
+            }
+
             return new ListItem()
-                .name(pattern.name)
-                .description(pattern.description)
-                .image(getAbsoluteUrl(pattern.imageUrl))
                 .position(index + 1)
+                .item(new HowTo()
+                    .name(pattern.name)
+                    .description(pattern.description)
+                    .image(getAbsoluteUrl(pattern.imageUrl))
+                    .inLanguage(useGetCurrentLocale())
+                    .step(steps))
         }))
 
     page.mainEntity(itemList)
