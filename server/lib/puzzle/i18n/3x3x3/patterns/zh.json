@@ -10,10 +10,6 @@
                     "name": "棋盘",
                     "description": "只用中层转动，每个面都变成两种对色交错的棋盘图案。"
                 },
-                "speedsolving-logo": {
-                    "name": "SpeedSolving 标志",
-                    "description": "还原出 SpeedSolving.com 社区网站页头的标志图案。"
-                },
                 "3sidessolved": {
                     "name": "三面已还原",
                     "description": "三个完整的面保持还原状态，其余部分看起来像被打乱了。"

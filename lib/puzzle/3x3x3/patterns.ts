@@ -18,14 +18,6 @@ const patterns333: CubePattern[] = [
         algorithm: 'M2 E2 S2'
     },
     {
-        nameKey: 'patterns.3x3x3.cases.speedsolving-logo.name',
-        descriptionKey: 'patterns.3x3x3.cases.speedsolving-logo.description',
-        id: 'speedsolving-logo',
-        difficulty: 'medium',
-        imageUrl: '/img/patterns/3x3x3/speedsolving-logo.svg',
-        algorithm: "R' L' U2 F2 D2 F2 R L B2 U2 B2 U2"
-    },
-    {
         nameKey: 'patterns.3x3x3.cases.3sidessolved.name',
         descriptionKey: 'patterns.3x3x3.cases.3sidessolved.description',
         id: '3sidessolved',

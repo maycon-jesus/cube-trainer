@@ -10,10 +10,6 @@
                     "name": "Damero",
                     "description": "Todas las caras se convierten en un damero de dos colores opuestos usando solo movimientos de capa central."
                 },
-                "speedsolving-logo": {
-                    "name": "Logo de SpeedSolving",
-                    "description": "Recrea el logotipo de la cabecera del sitio de la comunidad SpeedSolving.com."
-                },
                 "3sidessolved": {
                     "name": "3 Caras Resueltas",
                     "description": "Tres caras completas permanecen resueltas mientras el resto del cubo parece revuelto."

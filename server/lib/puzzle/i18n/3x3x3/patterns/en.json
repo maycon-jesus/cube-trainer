@@ -10,10 +10,6 @@
                     "name": "Checkerboard",
                     "description": "Every face becomes a checkerboard of two opposite colors using only slice moves."
                 },
-                "speedsolving-logo": {
-                    "name": "SpeedSolving Logo",
-                    "description": "Recreates the header logo of the SpeedSolving.com community website."
-                },
                 "3sidessolved": {
                     "name": "3 Sides Solved",
                     "description": "Three whole faces stay solved while the rest of the cube looks scrambled."

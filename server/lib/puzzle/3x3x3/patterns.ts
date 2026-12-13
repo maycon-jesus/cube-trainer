@@ -18,14 +18,6 @@ export default [
         algorithm: 'M2 E2 S2'
     },
     {
-        name: 'patterns.3x3x3.cases.speedsolving-logo.name',
-        description: 'patterns.3x3x3.cases.speedsolving-logo.description',
-        id: 'speedsolving-logo',
-        difficulty: 'medium',
-        imageUrl: '/img/patterns/3x3x3/speedsolving-logo.svg',
-        algorithm: "R' L' U2 F2 D2 F2 R L B2 U2 B2 U2"
-    },
-    {
         name: 'patterns.3x3x3.cases.3sidessolved.name',
         description: 'patterns.3x3x3.cases.3sidessolved.description',
         id: '3sidessolved',

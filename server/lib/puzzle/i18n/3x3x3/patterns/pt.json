@@ -10,10 +10,6 @@
                     "name": "Xadrez",
                     "description": "Todas as faces viram um tabuleiro de xadrez de duas cores opostas usando só movimentos de camada do meio."
                 },
-                "speedsolving-logo": {
-                    "name": "Logo do SpeedSolving",
-                    "description": "Recria o logotipo do cabeçalho do site da comunidade SpeedSolving.com."
-                },
                 "3sidessolved": {
                     "name": "3 Faces Resolvidas",
                     "description": "Três faces inteiras continuam resolvidas enquanto o resto do cubo parece embaralhado."
