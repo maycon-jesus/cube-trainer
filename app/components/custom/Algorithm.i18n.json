@@ -1,0 +1,22 @@
+{
+    "pt": {
+        "algorithm": {
+            "copy": "Copiar"
+        }
+    },
+    "en": {
+        "algorithm": {
+            "copy": "Copy"
+        }
+    },
+    "es": {
+        "algorithm": {
+            "copy": "Copiar"
+        }
+    },
+    "zh": {
+        "algorithm": {
+            "copy": "复制"
+        }
+    }
+}

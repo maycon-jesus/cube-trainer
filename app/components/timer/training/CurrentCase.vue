@@ -7,10 +7,7 @@
     </div>
     <NuxtImg :src="props.algorithm.imageUrl" :alt="props.algorithm.name" width="160" height="160"
       class="size-40 self-center object-contain" />
-    <div v-show="!props.hideSolutions" class="flex flex-col gap-1">
-      <code v-for="(solution, i) in props.algorithm.solves" :key="i"
-        class="rounded-md bg-primary/10 px-2 py-1 font-mono text-sm break-words">{{ solution }}</code>
-    </div>
+    <CustomAlgorithm v-show="!props.hideSolutions" :algorithm="props.algorithm.solves" size="sm" />
   </div>
 
   <div v-else class="flex flex-col gap-2">
@@ -25,8 +22,7 @@
         class="group px-0" :ui="{ trailingIcon: 'transition-transform group-data-[state=open]:rotate-180' }" />
       <template #content>
         <div class="flex flex-col gap-1 pt-1">
-          <code v-for="(solution, i) in props.algorithm.solves" :key="i"
-            class="rounded-md bg-primary/10 px-2 py-1 font-mono break-words">{{ solution }}</code>
+          <CustomAlgorithm :algorithm="props.algorithm.solves" />
           <span v-if="props.algorithm.solves.length === 0" class="px-2 text-sm text-muted">
             {{ t('training.noSolutions') }}
           </span>

@@ -14,8 +14,7 @@
             :ui="{ trailingIcon: 'transition-transform group-data-[state=open]:rotate-180' }" />
           <template #content>
             <div class="flex flex-col gap-1 pt-1">
-              <code v-for="(solution, i) in props.algorithm.solves" :key="i"
-                class="rounded-md bg-primary/10 px-2 py-1 font-mono break-words">{{ solution }}</code>
+              <CustomAlgorithm :algorithm="props.algorithm.solves" />
               <span v-if="props.algorithm.solves.length === 0" class="px-2 text-sm text-muted">
                 {{ t('training.noSolutions') }}
               </span>

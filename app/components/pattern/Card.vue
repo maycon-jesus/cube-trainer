@@ -15,11 +15,7 @@
 
     <p v-if="pattern.description" class="text-sm text-muted">{{ pattern.description }}</p>
 
-    <div class="mt-auto flex items-center gap-1 pt-1">
-      <code class="flex-1 rounded-md bg-primary/10 px-2 py-1 font-mono text-sm break-words">{{ pattern.algorithm }}</code>
-      <UButton :icon="copied ? 'i-mdi-check' : 'i-mdi-content-copy'" :color="copied ? 'success' : 'neutral'"
-        variant="ghost" size="sm" :aria-label="t('patterns.copy')" @click.stop="copy(pattern.algorithm)" />
-    </div>
+    <CustomAlgorithm :algorithm="pattern.algorithm" copyable size="sm" class="mt-auto pt-1" />
   </CustomImageCard>
 </template>
 
@@ -32,8 +28,6 @@ const props = defineProps<{
 defineEmits<{
   (e: 'details', pattern: Pattern): void
 }>()
-
-const { copied, copy } = useCopyToClipboard()
 
 const moveCount = computed(() => countMoves(props.pattern.algorithm))
 

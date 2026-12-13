@@ -2,8 +2,7 @@
   <CustomImageCard :src="algorithm.imageUrl" :alt="algorithm.name" :selected="selected">
     <div class="flex flex-col gap-1">
       <h3 class="mb-1 font-bold text-highlighted">{{ algorithm.name }}</h3>
-      <code v-for="(solve, i) in algorithm.solves" :key="i"
-        class="rounded-md bg-primary/10 px-2 py-1 font-mono break-words">{{ solve }}</code>
+      <CustomAlgorithm :algorithm="algorithm.solves" />
     </div>
 
     <UCollapsible v-model:open="showSetup" @update:open="onSetupToggle">
@@ -12,10 +11,8 @@
         :ui="{ trailingIcon: 'transition-transform group-data-[state=open]:rotate-180' }" />
       <template #content>
         <div class="flex items-center gap-1 pt-1">
-          <code class="flex-1 rounded-md bg-elevated px-2 py-1 font-mono break-words">
-            <template v-if="setup">{{ setup }}</template>
-<UIcon v-else name="i-mdi-loading" class="animate-spin" />
-</code>
+          <CustomAlgorithm v-if="setup" :algorithm="setup" color="neutral" class="flex-1" />
+          <USkeleton v-else class="h-9 flex-1" />
           <UButton icon="i-mdi-refresh" color="neutral" variant="ghost" size="sm" :loading="loadingSetup"
             :aria-label="t('training.regenerateSetup')" @click="generateSetup" />
         </div>
@@ -70,7 +67,6 @@ const puzzleDefinition = computed(() => puzzlesDefinition[props.algorithm.puzzle
 
 async function generateSetup() {
   loadingSetup.value = true
-  setup.value = ''
   try {
     if (puzzleDefinition.value?.generateAlgorithmSetup) {
       setup.value = await puzzleDefinition.value.generateAlgorithmSetup(props.algorithm.solves[0] ?? '')
