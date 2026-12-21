@@ -2,7 +2,7 @@
   "name": "cube-trainer",
   "type": "module",
   "private": true,
-  "version": "0.45.1",
+  "version": "0.45.2",
   "license": "MIT",
   "packageManager": "pnpm@12.26.0",
   "author": {
@@ -26,27 +26,27 @@
     "@nuxt/image": "^2.2.1",
     "@nuxt/ui": "4.13.1",
     "@pinia/nuxt": "1.0.1",
-    "@posthog/nuxt": "^1.10.0",
-    "@tanstack/charts": "^1.5.0",
+    "@posthog/nuxt": "^1.11.1",
+    "@tanstack/charts": "^1.5.1",
     "nuxt": "^4.7.1",
-    "pinia": "^4.1.0",
+    "pinia": "^4.1.1",
     "qrcode": "^1.5.4",
     "tailwindcss": "4.3.5",
     "trystero": "^0.27.0",
-    "vue": "^3.5.47",
-    "vue-i18n": "^11.4.25",
-    "vue-router": "^5.6.1"
+    "vue": "^3.5.48",
+    "vue-i18n": "^11.5.2",
+    "vue-router": "^5.7.6"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/fonts": "^0.14.0",
     "@nuxt/kit": "^4.7.1",
     "@nuxtjs/i18n": "^10.8.0",
-    "@nuxtjs/sitemap": "^9.3.0",
-    "@react-email/render": "^2.3.1",
-    "@types/node": "^26.6.11",
+    "@nuxtjs/sitemap": "^9.4.1",
+    "@react-email/render": "^2.3.2",
+    "@types/node": "^26.6.12",
     "@types/qrcode": "^1.5.6",
-    "eslint": "^10.16.0",
-    "typescript": "^7.0.2"
+    "eslint": "^10.17.0",
+    "typescript": "^7.1.2"
   }
 }
