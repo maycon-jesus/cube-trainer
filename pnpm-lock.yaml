@@ -206,8 +206,8 @@ importers:
         specifier: 1.0.1
         version: 1.0.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(oxc-parser@0.161.0)(pinia@4.1.1(@vue/devtools-api@8.2.1)(typescript@7.1.2)(vue@3.5.48(typescript@7.1.2)))(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
       '@posthog/nuxt':
-        specifier: ^1.11.1
-        version: 1.11.1(@nuxt/schema@4.7.1)(@opentelemetry/api@1.9.1)(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(oxc-parser@0.161.0)(react@19.3.1)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
+        specifier: 3.1.0
+        version: 3.1.0(@nuxt/schema@4.7.1)(@opentelemetry/api@1.9.1)(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(oxc-parser@0.161.0)(react@19.3.1)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
       '@tanstack/charts':
         specifier: ^1.5.1
         version: 1.5.1(preact@10.29.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vue@3.5.48(typescript@7.1.2))
@@ -1974,12 +1974,12 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@posthog/nuxt@1.11.1':
-    resolution: {integrity: sha512-Ffp7MySKhhzyMwp0uE6RJW3cR/BFED2NiJuZ5rfik5YSO0jmRVC6IDR5OqWWvB1b7q1Nu6w2ZtTkJ8KXEau0cg==}
+  '@posthog/nuxt@3.1.0':
+    resolution: {integrity: sha512-Uto54tWH1cymfeiGmCy4vsOQMVoYqFZtGuTOQIOzyek+V80nosLuzyhPZWrNhpEgydjKyK4VlHPtxFba21w93g==}
     engines: {node: '>=22.22.0'}
 
-  '@posthog/plugin-utils@2.2.1':
-    resolution: {integrity: sha512-bWLDfZr+epfl9xYOmYehCqP+r7enD/IcMmL2vpnGRfpX3Q9mBi9Zsp9SzTrhRAKWOHHV6gh3CfrtCvTMQOV7jA==}
+  '@posthog/plugin-utils@3.0.0':
+    resolution: {integrity: sha512-ss9BgdiAmac8C+pwCkRcgfX74M+g1iGzVm5bSjEL9xDeI7Tr1UI30kJOQelos/P3adP9mgrliEVBKc9pLt+MKg==}
     engines: {node: '>=22.22.0'}
 
   '@posthog/types@1.430.2':
@@ -5378,9 +5378,9 @@ packages:
       react:
         optional: true
 
-  posthog-node@5.74.0:
-    resolution: {integrity: sha512-lAnGzPVobruQ7rZe45kzcXKZAcCK3J+1dMNS3WOOdx9mnM4ECRc2WRxBdS1ncBO/h/vDtHIEmcuIr/LUxxze5w==}
-    engines: {node: ^20.20.0 || >=22.22.0}
+  posthog-node@6.13.1:
+    resolution: {integrity: sha512-8OhT2eJda54PXazcsz7OvZj53uCsbvjzWsT652kufP8RcpBuZi4SHjeIQVLzqu6RWwKaOCf2dDuNHc4f9J8egw==}
+    engines: {node: '>=22.22.0'}
     peerDependencies:
       '@opentelemetry/api': ^1.2.0
       '@react-email/render': ^2.1.0
@@ -8562,14 +8562,13 @@ snapshots:
   '@posthog/hog-windows-x64@1.3.4':
     optional: true
 
-  '@posthog/nuxt@1.11.1(@nuxt/schema@4.7.1)(@opentelemetry/api@1.9.1)(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(oxc-parser@0.161.0)(react@19.3.1)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))':
+  '@posthog/nuxt@3.1.0(@nuxt/schema@4.7.1)(@opentelemetry/api@1.9.1)(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(oxc-parser@0.161.0)(react@19.3.1)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))':
     dependencies:
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.5.1)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
       '@posthog/core': 1.74.0
-      '@posthog/plugin-utils': 2.2.1
-      hog: 1.3.4
+      '@posthog/plugin-utils': 3.0.0
       posthog-js: 1.467.2(react@19.3.1)
-      posthog-node: 5.74.0(@opentelemetry/api@1.9.1)(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+      posthog-node: 6.13.1(@opentelemetry/api@1.9.1)(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
     transitivePeerDependencies:
       - '@nuxt/schema'
       - '@opentelemetry/api'
@@ -8588,7 +8587,7 @@ snapshots:
       - rxjs
       - unplugin
 
-  '@posthog/plugin-utils@2.2.1':
+  '@posthog/plugin-utils@3.0.0':
     dependencies:
       cross-spawn: 7.1.2
       hog: 1.3.4
@@ -12125,7 +12124,7 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
-  posthog-node@5.74.0(@opentelemetry/api@1.9.1)(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
+  posthog-node@6.13.1(@opentelemetry/api@1.9.1)(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
     dependencies:
       '@posthog/core': 1.74.0
     optionalDependencies:
