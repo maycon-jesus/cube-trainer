@@ -63,7 +63,8 @@ const emits = defineEmits<{
 }>()
 
 // Quick-adjust controls for the just-finished solve (below the time).
-const showActions = computed(() => phase.value === 'idle' && !!props.lastSolve)
+// Hidden while the just-finished solve is still being saved, so they never act on the previous one.
+const showActions = computed(() => phase.value === 'idle' && !!props.lastSolve && !pendingSolve.value)
 
 const hintKeypath = computed(() => {
   if (inspecting.value) return 'hintInspecting'
@@ -107,6 +108,13 @@ let pendingInspection = false
 let inspectionPenalty: Penalty = 'none'
 let alertsPlayed = 0
 
+/**
+ * The solve just stopped, shown until it comes back as `lastSolve`. Saving is async, so without this the
+ * display would briefly flash the previous solve's time.
+ */
+const pendingSolve = shallowRef<Omit<Solve, 'id'> | null>(null)
+watch(() => props.lastSolve?.id, () => { pendingSolve.value = null })
+
 const inspectionLimitMs = computed(() => settings.value.inspection.seconds * 1000)
 
 /** Whether the timer takes the whole screen right now. */
@@ -124,8 +132,8 @@ const display = computed(() => {
     if (!settings.value.inspection.autoPenalty) return '0'
     return over > INSPECTION_DNF_GRACE_MS ? 'DNF' : '+2'
   }
-  const last = props.lastSolve
-  if (phase.value === 'idle' && last) return formatSolve(last)
+  const last = pendingSolve.value ?? props.lastSolve
+  if (phase.value === 'idle' && last) return formatSolve(last as Solve)
   return formatMs(elapsed.value)
 })
 
@@ -240,6 +248,7 @@ function startRunning() {
   const wasInspecting = inspecting.value
   inspectionPenalty = penaltyForInspection()
   endInspection()
+  pendingSolve.value = null
   phase.value = 'running'
   if (!wasInspecting) emits('start')
   startTime = performance.now()
@@ -251,8 +260,10 @@ async function stopRunning() {
   cancelFrame()
   const ms = performance.now() - startTime
   elapsed.value = ms
+  const solve: Omit<Solve, 'id'> = { ms, scramble: props.scramble, penalty: inspectionPenalty, createdAt: Date.now(), type: props.type, puzzleId: props.puzzle, sessionId: props.sessionId, trainingAlgorithmId: props.trainingAlgorithmId || undefined }
+  pendingSolve.value = solve
   phase.value = 'idle'
-  emits('solve', { ms, scramble: props.scramble, penalty: inspectionPenalty, createdAt: Date.now(), type: props.type, puzzleId: props.puzzle, sessionId: props.sessionId, trainingAlgorithmId: props.trainingAlgorithmId || undefined })
+  emits('solve', solve)
   inspectionPenalty = 'none'
   // Evento customizado no PostHog. Só metadados não identificáveis (sem tempo nem scramble).
   posthog?.capture('solve_completed', {
