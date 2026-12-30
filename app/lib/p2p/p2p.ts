@@ -54,16 +54,16 @@ export class P2PError extends Error {
 export type P2PStatus = 'disconnected' | 'connecting' | 'connected'
 
 /** Without ambiguous chars (0/O, 1/I/L). */
-const ROOM_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
+export const ROOM_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
 const ROOM_CODE_LENGTH = 6
 
 /** Random room code, unique per room. */
-function generateRoomCode() {
+export function generateRoomCode(length = ROOM_CODE_LENGTH) {
     const max = 256 - (256 % ROOM_CODE_ALPHABET.length) // avoids modulo bias
     let code = ''
-    while (code.length < ROOM_CODE_LENGTH) {
-        for (const byte of crypto.getRandomValues(new Uint8Array(ROOM_CODE_LENGTH))) {
-            if (byte >= max || code.length >= ROOM_CODE_LENGTH) continue
+    while (code.length < length) {
+        for (const byte of crypto.getRandomValues(new Uint8Array(length))) {
+            if (byte >= max || code.length >= length) continue
             code += ROOM_CODE_ALPHABET[byte % ROOM_CODE_ALPHABET.length]
         }
     }

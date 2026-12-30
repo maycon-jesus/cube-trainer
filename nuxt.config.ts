@@ -186,6 +186,8 @@ export default defineNuxtConfig({
   sitemap: {
     zeroRuntime: true,
     xsl: false,
+    // Unlisted page: reachable only by its URL.
+    exclude: ['/screenshare', '/*/screenshare'],
   },
   imports: {
     dirs: [

@@ -1,0 +1,130 @@
+{
+    "en": {
+        "title": "Stream details",
+        "close": "Close",
+        "measuring": "Measuring…",
+        "noViewers": "Nobody is watching yet",
+        "totalUpload": "Total upload",
+        "viewer": "Viewer {id}",
+        "rows": {
+            "ping": "Ping",
+            "bitrate": "Bitrate",
+            "availableBitrate": "Available upload",
+            "resolution": "Resolution",
+            "fps": "FPS",
+            "codec": "Codec",
+            "packetLoss": "Packet loss",
+            "limitation": "Limited by",
+            "jitter": "Jitter",
+            "droppedFrames": "Dropped frames",
+            "route": "Connection"
+        },
+        "limitation": {
+            "none": "Nothing",
+            "cpu": "CPU",
+            "bandwidth": "Bandwidth",
+            "other": "Other"
+        },
+        "route": {
+            "local": "Direct (local network)",
+            "internet": "Direct (internet)",
+            "relay": "Relayed"
+        }
+    },
+    "pt": {
+        "title": "Detalhes da transmissão",
+        "close": "Fechar",
+        "measuring": "Medindo…",
+        "noViewers": "Ninguém está assistindo ainda",
+        "totalUpload": "Upload total",
+        "viewer": "Espectador {id}",
+        "rows": {
+            "ping": "Ping",
+            "bitrate": "Bitrate",
+            "availableBitrate": "Upload disponível",
+            "resolution": "Resolução",
+            "fps": "FPS",
+            "codec": "Codec",
+            "packetLoss": "Perda de pacotes",
+            "limitation": "Limitado por",
+            "jitter": "Jitter",
+            "droppedFrames": "Quadros descartados",
+            "route": "Conexão"
+        },
+        "limitation": {
+            "none": "Nada",
+            "cpu": "CPU",
+            "bandwidth": "Internet",
+            "other": "Outro"
+        },
+        "route": {
+            "local": "Direta (rede local)",
+            "internet": "Direta (internet)",
+            "relay": "Retransmitida"
+        }
+    },
+    "es": {
+        "title": "Detalles de la transmisión",
+        "close": "Cerrar",
+        "measuring": "Midiendo…",
+        "noViewers": "Nadie está mirando todavía",
+        "totalUpload": "Subida total",
+        "viewer": "Espectador {id}",
+        "rows": {
+            "ping": "Ping",
+            "bitrate": "Bitrate",
+            "availableBitrate": "Subida disponible",
+            "resolution": "Resolución",
+            "fps": "FPS",
+            "codec": "Códec",
+            "packetLoss": "Pérdida de paquetes",
+            "limitation": "Limitado por",
+            "jitter": "Jitter",
+            "droppedFrames": "Fotogramas descartados",
+            "route": "Conexión"
+        },
+        "limitation": {
+            "none": "Nada",
+            "cpu": "CPU",
+            "bandwidth": "Ancho de banda",
+            "other": "Otro"
+        },
+        "route": {
+            "local": "Directa (red local)",
+            "internet": "Directa (internet)",
+            "relay": "Retransmitida"
+        }
+    },
+    "zh": {
+        "title": "传输详情",
+        "close": "关闭",
+        "measuring": "测量中…",
+        "noViewers": "还没有人观看",
+        "totalUpload": "总上传",
+        "viewer": "观看者 {id}",
+        "rows": {
+            "ping": "延迟",
+            "bitrate": "码率",
+            "availableBitrate": "可用上传带宽",
+            "resolution": "分辨率",
+            "fps": "帧率",
+            "codec": "编解码器",
+            "packetLoss": "丢包率",
+            "limitation": "受限于",
+            "jitter": "抖动",
+            "droppedFrames": "丢弃帧数",
+            "route": "连接"
+        },
+        "limitation": {
+            "none": "无",
+            "cpu": "CPU",
+            "bandwidth": "带宽",
+            "other": "其他"
+        },
+        "route": {
+            "local": "直连（局域网）",
+            "internet": "直连（互联网）",
+            "relay": "中继"
+        }
+    }
+}

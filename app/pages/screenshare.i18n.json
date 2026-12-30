@@ -1,0 +1,146 @@
+{
+    "en": {
+        "title": "Screen sharing",
+        "subtitle": "Share your screen in high resolution, straight from browser to browser.",
+        "lobby": {
+            "create": "Create room",
+            "or": "or",
+            "code": "Room code or link",
+            "join": "Join"
+        },
+        "room": {
+            "copyLink": "Copy link",
+            "participants": "{n} participant | {n} participants",
+            "share": "Share screen",
+            "stop": "Stop sharing",
+            "leave": "Leave",
+            "unsupported": "This browser cannot share the screen.",
+            "presenting": "You are sharing",
+            "fullscreen": "Toggle fullscreen",
+            "mute": "Mute",
+            "unmute": "Unmute",
+            "empty": "Nobody is sharing a screen",
+            "loading": "Receiving the screen…",
+            "alone": "You are the only one here. Send the link to others, or check the code if you expected to find someone.",
+            "stats": "Stream details"
+        },
+        "replace": {
+            "title": "Replace the current screen?",
+            "text": "Another participant is already sharing. If you continue, their screen will be replaced by yours.",
+            "cancel": "Cancel",
+            "confirm": "Replace"
+        },
+        "toast": {
+            "replaced": "Another participant replaced your screen",
+            "captureFailed": "Could not capture the screen"
+        }
+    },
+    "pt": {
+        "title": "Compartilhamento de tela",
+        "subtitle": "Compartilhe sua tela em alta resolução, direto de navegador para navegador.",
+        "lobby": {
+            "create": "Criar sala",
+            "or": "ou",
+            "code": "Código ou link da sala",
+            "join": "Entrar"
+        },
+        "room": {
+            "copyLink": "Copiar link",
+            "participants": "{n} participante | {n} participantes",
+            "share": "Transmitir tela",
+            "stop": "Parar transmissão",
+            "leave": "Sair",
+            "unsupported": "Este navegador não consegue compartilhar a tela.",
+            "presenting": "Você está transmitindo",
+            "fullscreen": "Alternar tela cheia",
+            "mute": "Silenciar",
+            "unmute": "Ativar som",
+            "empty": "Ninguém está transmitindo a tela",
+            "loading": "Recebendo a tela…",
+            "alone": "Só você está aqui. Envie o link para outras pessoas ou confira o código se esperava encontrar alguém.",
+            "stats": "Detalhes da transmissão"
+        },
+        "replace": {
+            "title": "Substituir a transmissão atual?",
+            "text": "Outro participante já está transmitindo. Se você continuar, a tela dele será substituída pela sua.",
+            "cancel": "Cancelar",
+            "confirm": "Substituir"
+        },
+        "toast": {
+            "replaced": "Outro participante substituiu sua transmissão",
+            "captureFailed": "Não foi possível capturar a tela"
+        }
+    },
+    "es": {
+        "title": "Compartir pantalla",
+        "subtitle": "Comparte tu pantalla en alta resolución, directamente de navegador a navegador.",
+        "lobby": {
+            "create": "Crear sala",
+            "or": "o",
+            "code": "Código o enlace de la sala",
+            "join": "Entrar"
+        },
+        "room": {
+            "copyLink": "Copiar enlace",
+            "participants": "{n} participante | {n} participantes",
+            "share": "Compartir pantalla",
+            "stop": "Dejar de compartir",
+            "leave": "Salir",
+            "unsupported": "Este navegador no puede compartir la pantalla.",
+            "presenting": "Estás compartiendo",
+            "fullscreen": "Alternar pantalla completa",
+            "mute": "Silenciar",
+            "unmute": "Activar sonido",
+            "empty": "Nadie está compartiendo la pantalla",
+            "loading": "Recibiendo la pantalla…",
+            "alone": "Solo estás tú aquí. Envía el enlace a otras personas o revisa el código si esperabas encontrar a alguien.",
+            "stats": "Detalles de la transmisión"
+        },
+        "replace": {
+            "title": "¿Reemplazar la transmisión actual?",
+            "text": "Otro participante ya está compartiendo. Si continúas, su pantalla será reemplazada por la tuya.",
+            "cancel": "Cancelar",
+            "confirm": "Reemplazar"
+        },
+        "toast": {
+            "replaced": "Otro participante reemplazó tu transmisión",
+            "captureFailed": "No se pudo capturar la pantalla"
+        }
+    },
+    "zh": {
+        "title": "屏幕共享",
+        "subtitle": "以高分辨率共享屏幕，浏览器之间直接传输。",
+        "lobby": {
+            "create": "创建房间",
+            "or": "或",
+            "code": "房间代码或链接",
+            "join": "加入"
+        },
+        "room": {
+            "copyLink": "复制链接",
+            "participants": "{n} 位参与者",
+            "share": "共享屏幕",
+            "stop": "停止共享",
+            "leave": "离开",
+            "unsupported": "此浏览器无法共享屏幕。",
+            "presenting": "你正在共享",
+            "fullscreen": "切换全屏",
+            "mute": "静音",
+            "unmute": "取消静音",
+            "empty": "当前没有人共享屏幕",
+            "loading": "正在接收屏幕…",
+            "alone": "这里只有你一个人。请将链接发送给其他人；如果你以为会有人在，请检查房间代码。",
+            "stats": "传输详情"
+        },
+        "replace": {
+            "title": "替换当前的共享？",
+            "text": "另一位参与者正在共享。如果继续，对方的屏幕将被你的屏幕替换。",
+            "cancel": "取消",
+            "confirm": "替换"
+        },
+        "toast": {
+            "replaced": "另一位参与者替换了你的共享",
+            "captureFailed": "无法捕获屏幕"
+        }
+    }
+}
