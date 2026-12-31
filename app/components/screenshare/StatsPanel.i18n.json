@@ -16,6 +16,7 @@
             "packetLoss": "Packet loss",
             "limitation": "Limited by",
             "jitter": "Jitter",
+            "buffer": "Buffer",
             "droppedFrames": "Dropped frames",
             "route": "Connection"
         },
@@ -48,6 +49,7 @@
             "packetLoss": "Perda de pacotes",
             "limitation": "Limitado por",
             "jitter": "Jitter",
+            "buffer": "Buffer",
             "droppedFrames": "Quadros descartados",
             "route": "Conexão"
         },
@@ -80,6 +82,7 @@
             "packetLoss": "Pérdida de paquetes",
             "limitation": "Limitado por",
             "jitter": "Jitter",
+            "buffer": "Búfer",
             "droppedFrames": "Fotogramas descartados",
             "route": "Conexión"
         },
@@ -112,6 +115,7 @@
             "packetLoss": "丢包率",
             "limitation": "受限于",
             "jitter": "抖动",
+            "buffer": "缓冲",
             "droppedFrames": "丢弃帧数",
             "route": "连接"
         },

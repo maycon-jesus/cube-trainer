@@ -23,6 +23,8 @@ export type StreamStats = {
     packetLoss?: number
     /** In ms. Receiver only. */
     jitter?: number
+    /** Average time frames waited in the buffer since the previous sample, in ms. Receiver only. */
+    buffer?: number
     /** Total since the share started. Receiver only. */
     droppedFrames?: number
     /** What is holding the quality back. Sender only. */
@@ -31,7 +33,7 @@ export type StreamStats = {
     route?: 'local' | 'internet' | 'relay'
 }
 
-type Counters = { timestamp: number, bytes: number, packets: number, lost: number }
+type Counters = { timestamp: number, bytes: number, packets: number, lost: number, bufferDelay: number, buffered: number }
 // Loose: the DOM types miss fields and browsers differ in what they report
 type Stat = Record<string, unknown> & { id: string, type: string, timestamp: number }
 
@@ -94,6 +96,8 @@ export class StreamStatsSampler {
             bytes: num(sending ? rtp.bytesSent : rtp.bytesReceived) ?? 0,
             packets: num(rtp.packetsReceived) ?? 0,
             lost: num(rtp.packetsLost) ?? 0,
+            bufferDelay: num(rtp.jitterBufferDelay) ?? 0,
+            buffered: num(rtp.jitterBufferEmittedCount) ?? 0,
         }
         const key = `${peerId}:${track.id}`
         const before = this.previous.get(key)
@@ -107,6 +111,8 @@ export class StreamStatsSampler {
                 const lost = Math.max(0, counters.lost - before.lost)
                 const expected = lost + counters.packets - before.packets
                 result.packetLoss = expected > 0 ? lost / expected : 0
+                const frames = counters.buffered - before.buffered
+                if (frames > 0) result.buffer = toMs((counters.bufferDelay - before.bufferDelay) / frames)
             }
         }
 

@@ -1,4 +1,5 @@
 import { joinRoom, type Room, type SharedState, type Unsubscribe } from 'trystero'
+import { AdaptiveBuffer } from './adaptiveBuffer'
 import { generateRoomCode, P2PError, ROOM_CODE_ALPHABET } from './p2p'
 import type { VideoLink } from './streamStats'
 
@@ -69,6 +70,7 @@ export class ScreenShareRoom {
     private state: SharedState<Presenter | null> | undefined
     private selfId = ''
     private unsubscribers: Unsubscribe[] = []
+    private readonly buffer = new AdaptiveBuffer(() => this.getVideoLinks())
 
     /** @param onReplaced called when another participant takes over this device's share. */
     constructor(private readonly onReplaced: () => void) { }
@@ -97,6 +99,7 @@ export class ScreenShareRoom {
             this.room = room
             this.code.value = code
             this.setup(room)
+            this.buffer.start()
             const self = await room.getSelf()
             if (this.room !== room) return
             this.selfId = self.peerId
@@ -261,6 +264,7 @@ export class ScreenShareRoom {
         const room = this.room
         if (!room) return
         const stopping = this.stop()
+        this.buffer.stop()
 
         for (const unsubscribe of this.unsubscribers) unsubscribe()
         this.unsubscribers = []

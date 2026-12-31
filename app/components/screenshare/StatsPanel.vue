@@ -93,6 +93,7 @@ function rowsOf(s: StreamStats): Row[] {
             ? [{ key: 'limitation', value: s.limitation ? t(`limitation.${s.limitation}`) : EMPTY, warn: limited }]
             : [
                 { key: 'jitter', value: format(s.jitter, 1, ' ms') },
+                { key: 'buffer', value: format(s.buffer, 0, ' ms') },
                 { key: 'droppedFrames', value: format(s.droppedFrames) },
             ]),
         { key: 'route', value: s.route ? t(`route.${s.route}`) : EMPTY },
