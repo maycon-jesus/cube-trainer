@@ -5,10 +5,12 @@ type ResponseData = {
     isWcaOfficial: boolean
     hasPatterns: boolean
     hasTrainingSets: boolean
+    trainingSetCount: number
+    trainingCaseCount: number
 }[]
 
 export function useApiGetPuzzles() {
-    const { locale } = useI18n()
+    const { locale } = useNuxtApp().$i18n
     return {
         $fetch: () => {
             return $fetch<ResponseData>(`/api/${locale.value}/puzzles`, {

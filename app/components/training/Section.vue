@@ -55,3 +55,5 @@ const groups = computed(() => {
   ].filter((group) => group.algorithms.length > 0)
 })
 </script>
+
+<i18n src="./Section.i18n.json"></i18n>

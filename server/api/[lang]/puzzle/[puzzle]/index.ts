@@ -32,7 +32,9 @@ export default defineEventHandler(async (event) => {
         imageUrl: puzzleDef.imageUrl,
         isWcaOfficial: puzzleDef.isWcaOfficial,
         hasPatterns: !!puzzleDef.patterns && puzzleDef.patterns.length > 0,
-        hasTrainingSets: !!puzzleDef.trainingSets && puzzleDef.trainingSets.length > 0
+        hasTrainingSets: !!puzzleDef.trainingSets && puzzleDef.trainingSets.length > 0,
+        trainingSetCount: puzzleDef.trainingSets.length,
+        trainingCaseCount: puzzleDef.trainingSets.reduce((total, set) => total + set.algorithms.length, 0)
     }
 
     return responseWithCache(event, resp)

@@ -1,0 +1,62 @@
+{
+    "en": {
+        "training": {
+            "playlists": {
+                "create": "Create playlist",
+                "nameLabel": "Playlist name",
+                "puzzleLabel": "Puzzle",
+                "selectAlgorithms": "Select algorithms",
+                "selectedCount": "{count} algorithm selected | {count} algorithms selected",
+                "save": "Save",
+                "cancel": "Cancel",
+                "edit": "Edit playlist",
+                "saveChanges": "Save changes"
+            }
+        }
+    },
+    "pt": {
+        "training": {
+            "playlists": {
+                "create": "Criar playlist",
+                "nameLabel": "Nome da playlist",
+                "puzzleLabel": "Puzzle",
+                "selectAlgorithms": "Selecione os algoritmos",
+                "selectedCount": "{count} algoritmo selecionado | {count} algoritmos selecionados",
+                "save": "Salvar",
+                "cancel": "Cancelar",
+                "edit": "Editar playlist",
+                "saveChanges": "Salvar alterações"
+            }
+        }
+    },
+    "es": {
+        "training": {
+            "playlists": {
+                "create": "Crear playlist",
+                "nameLabel": "Nombre de la playlist",
+                "puzzleLabel": "Puzzle",
+                "selectAlgorithms": "Selecciona los algoritmos",
+                "selectedCount": "{count} algoritmo seleccionado | {count} algoritmos seleccionados",
+                "save": "Guardar",
+                "cancel": "Cancelar",
+                "edit": "Editar playlist",
+                "saveChanges": "Guardar cambios"
+            }
+        }
+    },
+    "zh": {
+        "training": {
+            "playlists": {
+                "create": "创建训练列表",
+                "nameLabel": "训练列表名称",
+                "puzzleLabel": "魔方",
+                "selectAlgorithms": "选择算法",
+                "selectedCount": "已选择 {count} 个算法",
+                "save": "保存",
+                "cancel": "取消",
+                "edit": "编辑训练列表",
+                "saveChanges": "保存更改"
+            }
+        }
+    }
+}

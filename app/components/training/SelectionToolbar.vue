@@ -31,3 +31,5 @@ const emit = defineEmits<{
   (e: 'train' | 'clear' | 'create-playlist'): void
 }>()
 </script>
+
+<i18n src="./SelectionToolbar.i18n.json"></i18n>

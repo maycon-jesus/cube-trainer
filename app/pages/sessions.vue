@@ -10,7 +10,7 @@ const sessionsStore = useSessionsStore()
 const solvesStore = useSolvesStore()
 const config = useConfigStore()
 
-usePageSeo('sessions')
+usePageSeo('sessions', { t })
 
 type SessionStats = {
   count: number
@@ -187,3 +187,5 @@ function sessionStatCells(session: Session) {
     <SessionDeleteDialog v-model="deleteDialog" :target="deleteTarget" @updated="reload()" />
   </div>
 </template>
+
+<i18n src="./sessions.i18n.json"></i18n>

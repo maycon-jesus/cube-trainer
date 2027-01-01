@@ -55,7 +55,7 @@ const router = useRouter()
 const localePath = useLocalePath()
 const solvesStore = useSolvesStore()
 
-usePageSeo('stats')
+usePageSeo('stats', { t })
 
 /**
  * Solves analysed per tab. Reading is ~30k records/s from IndexedDB and every

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { t } = useI18n()
 
-usePageSeo('patterns')
+usePageSeo('patterns', { t })
 
 const { data: puzzles } = useApiGetPuzzles().useAsyncData()
 
@@ -20,6 +20,8 @@ const sectionsJsonld = computed(() => sections.value.map(puzzle => {
   }
 }))
 
+useJsonldPatterns({ t, items: sectionsJsonld })
+
 function openDetails(pattern: Pattern, puzzleId: string) {
   selectedPattern.value = pattern
   selectedPuzzleId.value = puzzleId
@@ -29,7 +31,6 @@ function openDetails(pattern: Pattern, puzzleId: string) {
 
 <template>
   <div class="mx-auto flex w-full max-w-7xl flex-col gap-6">
-    <JsonldPatterns :items="sectionsJsonld" />
     <UPageHeader :title="t('patterns.title')" :description="t('patterns.subtitle')" class="py-0 border-none" />
 
     <UAlert :description="t('patterns.tip')" icon="i-mdi-lightbulb-on-outline" color="info" variant="subtle" />
@@ -41,3 +42,5 @@ function openDetails(pattern: Pattern, puzzleId: string) {
     <PatternDetailsDialog v-model="detailsOpen" :pattern="selectedPattern" />
   </div>
 </template>
+
+<i18n src="./index.i18n.json"></i18n>

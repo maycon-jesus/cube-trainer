@@ -45,3 +45,5 @@ watch(model, (value) => {
   if (value) showSolutions.value = false
 })
 </script>
+
+<i18n src="./CaseDialog.i18n.json"></i18n>

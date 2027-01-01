@@ -1,0 +1,26 @@
+{
+    "en": {
+        "training": {
+            "trainAll": "Train all {set}",
+            "trainCategory": "Train {category}"
+        }
+    },
+    "pt": {
+        "training": {
+            "trainAll": "Treinar todo o {set}",
+            "trainCategory": "Treinar {category}"
+        }
+    },
+    "es": {
+        "training": {
+            "trainAll": "Entrenar todo el {set}",
+            "trainCategory": "Entrenar {category}"
+        }
+    },
+    "zh": {
+        "training": {
+            "trainAll": "训练全部 {set}",
+            "trainCategory": "训练 {category}"
+        }
+    }
+}

@@ -2,22 +2,20 @@
 import { useTrainingPlaylistsStore, type TrainingPlaylist } from '~/stores/db/trainingPlaylists';
 import { useCustomTimerStore } from '~/stores/customTimer';
 import { useApiGetPuzzles } from '~/composables/api/useApiGetPuzzles';
-import { useApiGetPuzzleTrainingSets } from '~/composables/api/useApiGetPuzzleTrainingSets';
 
 const { t } = useI18n()
 const localePath = useLocalePath()
 
-usePageSeo('training')
+usePageSeo('training', { t })
 
 const { data: apiPuzzles } = await useApiGetPuzzles().useAsyncData()
-const trainablePuzzles = (apiPuzzles.value ?? []).filter((puzzle) => puzzle.hasTrainingSets)
-
-const trainingSetsApi = useApiGetPuzzleTrainingSets()
-const setsByPuzzle: Record<string, TrainingSet[]> = {}
-await Promise.all(trainablePuzzles.map(async (puzzle) => {
-  const { data } = await trainingSetsApi.useAsyncData(puzzle.id)
-  setsByPuzzle[puzzle.id] = data.value ?? []
-}))
+const puzzleGroups = computed(() => {
+  const trainable = (apiPuzzles.value ?? []).filter((puzzle) => puzzle.hasTrainingSets)
+  return [
+    { id: 'official', label: t('training.official'), puzzles: trainable.filter((puzzle) => puzzle.isWcaOfficial) },
+    { id: 'unofficial', label: t('training.unofficial'), puzzles: trainable.filter((puzzle) => !puzzle.isWcaOfficial) },
+  ].filter((group) => group.puzzles.length > 0)
+})
 
 const playlistsStore = useTrainingPlaylistsStore()
 const customTimerStore = useCustomTimerStore()
@@ -62,52 +60,32 @@ async function confirmDelete() {
   deleteTarget.value = null
   await refreshPlaylists()
 }
-
-// Nome e descrição já vêm traduzidos da API.
-function setItems(puzzleId: string) {
-  return (setsByPuzzle[puzzleId] ?? []).map((set) => ({
-    title: set.name,
-    puzzleId: set.puzzleId,
-    value: set.id,
-    imageUrl: set.imageUrl || undefined,
-    path: localePath(`/training/${puzzleId}/${set.id}`),
-    meta: set.description || undefined,
-    badge: t('training.caseCount', set.algorithmCount),
-    badgeIcon: 'i-mdi-view-grid-outline',
-  }))
-}
 </script>
 
 <template>
   <div class="mx-auto flex w-full max-w-7xl flex-col gap-10">
-    <UPageHeader :title="t('training.title')" :description="t('training.subtitle')" class="py-0 border-none" />
-
-    <section class="flex flex-col gap-4">
-      <div class="flex flex-wrap items-center gap-3">
-        <h2 class="text-2xl font-bold text-highlighted">{{ t('training.playlists.title') }}</h2>
-        <UButton :label="t('training.playlists.create')" icon="i-mdi-playlist-plus" class="ms-auto"
+    <UPageHeader :title="t('training.title')" :description="t('training.subtitle')" class="py-0 border-none">
+      <template #links>
+        <UButton :label="t('training.playlists.create')" icon="i-mdi-playlist-plus" color="neutral" variant="subtle"
           @click="openCreate" />
-      </div>
+      </template>
+    </UPageHeader>
 
-      <div v-if="playlists.length" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <section v-if="playlists.length" class="flex flex-col gap-4">
+      <h2 class="text-xl font-bold text-highlighted">{{ t('training.playlists.title') }}</h2>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <TrainingPlaylistCard v-for="playlist in playlists" :key="playlist.id" :playlist="playlist"
           @train="trainPlaylist" @edit="openEdit" @delete="deleteTarget = $event" />
       </div>
-
-      <UEmpty v-else :title="t('training.playlists.empty')" icon="i-mdi-playlist-music-outline" />
     </section>
 
-    <section v-for="puzzle in trainablePuzzles" :key="puzzle.id" class="flex flex-col gap-4">
-      <div class="flex items-center gap-3">
-        <CustomIconTile>
-          <IconPuzzle :puzzle-id="puzzle.id" class="size-6" />
-        </CustomIconTile>
-        <h2 class="text-2xl font-bold text-highlighted">{{ puzzle.name }}</h2>
-        <UButton :label="t('training.viewAll')" trailing-icon="i-mdi-arrow-right" color="neutral" variant="link"
-          class="ms-auto" :to="localePath(`/training/${puzzle.id}`)" />
+    <section v-for="group in puzzleGroups" :key="group.id" class="flex flex-col gap-4">
+      <h2 class="text-xl font-bold text-highlighted">{{ group.label }}</h2>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 xl:grid-cols-6">
+        <TrainingPuzzleCard v-for="puzzle in group.puzzles" :key="puzzle.id" :puzzle-id="puzzle.id"
+          :name="puzzle.name" :set-count="puzzle.trainingSetCount" :case-count="puzzle.trainingCaseCount"
+          :to="localePath(`/training/${puzzle.id}`)" />
       </div>
-
-      <TrainingPuzzleSelector :items="setItems(puzzle.id)" />
     </section>
 
     <TrainingPlaylistDialog v-model="dialogOpen" :playlist="editTarget" @saved="refreshPlaylists" />
@@ -124,3 +102,5 @@ function setItems(puzzleId: string) {
     </UModal>
   </div>
 </template>
+
+<i18n src="./index.i18n.json"></i18n>

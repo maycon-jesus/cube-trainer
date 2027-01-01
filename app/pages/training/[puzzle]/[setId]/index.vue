@@ -40,7 +40,7 @@ if (!puzzle.value.hasTrainingSets) {
 const localePath = useLocalePath()
 const { t } = useI18n()
 
-usePageSeo(`puzzle.${puzzleId}.sets.${setId}`)
+usePageSeo(`puzzle.${puzzleId}.sets.${setId}`, { t })
 
 const customTimerStore = useCustomTimerStore()
 
@@ -122,3 +122,5 @@ function trainSet(set: TrainingSet) {
   navigateTo(localePath({ name: 'training-timer' }))
 }
 </script>
+
+<i18n src="../index.i18n.json"></i18n>

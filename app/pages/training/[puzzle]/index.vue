@@ -38,7 +38,7 @@ if (!puzzle.value.hasTrainingSets) {
 const localePath = useLocalePath()
 const { t } = useI18n()
 
-usePageSeo(`puzzle.${puzzleId}`)
+usePageSeo(`puzzle.${puzzleId}`, { t })
 
 const { data: trainingSets } = await useApiGetPuzzleTrainingSets().useAsyncData(puzzleId)
 
@@ -56,3 +56,5 @@ const setItems = computed(() =>
   })),
 )
 </script>
+
+<i18n src="./index.i18n.json"></i18n>

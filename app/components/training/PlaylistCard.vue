@@ -1,30 +1,24 @@
 <template>
-  <UCard class="transition hover:-translate-y-0.5 hover:shadow-lg hover:ring-primary/50"
-    :ui="{ root: 'flex flex-col', body: 'flex flex-1 flex-col gap-4 p-4 sm:p-4' }">
-    <div class="flex items-center gap-3">
-      <CustomIconTile>
-        <IconPuzzle :puzzle-id="props.playlist.puzzleId" class="size-6" />
-      </CustomIconTile>
-      <div class="min-w-0 flex-1">
-        <h3 class="truncate font-bold text-highlighted">{{ playlist.name }}</h3>
-        <span class="text-sm text-muted">{{ puzzle?.name }}</span>
-      </div>
+  <UCard class="transition hover:ring-primary/50" :ui="{ body: 'flex items-center gap-3 p-3 sm:p-3' }">
+    <CustomIconTile>
+      <IconPuzzle :puzzle-id="props.playlist.puzzleId" class="size-6" />
+    </CustomIconTile>
+    <div class="min-w-0 flex-1">
+      <h3 class="truncate font-bold text-highlighted">{{ playlist.name }}</h3>
+      <p class="truncate text-sm text-muted">
+        {{ puzzle?.name }} · {{ t('training.caseCount', playlist.trainingCases.length) }}
+      </p>
     </div>
-
-    <UBadge :label="t('training.caseCount', playlist.trainingCases.length)" icon="i-mdi-view-grid-outline"
-      color="neutral" variant="subtle" class="self-start" />
-
-    <div class="mt-auto flex items-center justify-end gap-2">
-      <UButton icon="i-mdi-pencil-outline" color="neutral" variant="ghost" :aria-label="t('training.playlists.edit')"
-        @click="$emit('edit', playlist)" />
-      <UButton icon="i-mdi-delete-outline" color="error" variant="ghost" :aria-label="t('training.playlists.delete')"
-        @click="$emit('delete', playlist)" />
-      <UButton :label="t('training.train')" icon="i-mdi-play" @click="$emit('train', playlist)" />
-    </div>
+    <UButton icon="i-mdi-play" :aria-label="t('training.train')" @click="$emit('train', playlist)" />
+    <UDropdownMenu :items="menuItems" :content="{ align: 'end' }">
+      <UButton icon="i-mdi-dots-vertical" color="neutral" variant="ghost"
+        :aria-label="t('training.playlists.moreActions')" />
+    </UDropdownMenu>
   </UCard>
 </template>
 
 <script setup lang="ts">
+import type { DropdownMenuItem } from '@nuxt/ui';
 import type { TrainingPlaylist } from '~/stores/db/trainingPlaylists';
 
 const { t } = useI18n()
@@ -33,9 +27,25 @@ const props = defineProps<{
   playlist: TrainingPlaylist
 }>()
 
-defineEmits<{
+const emit = defineEmits<{
   (e: 'train' | 'edit' | 'delete', playlist: TrainingPlaylist): void
 }>()
 
 const { data: puzzle } = await useApiGetPuzzle().useAsyncData(props.playlist.puzzleId)
+
+const menuItems = computed<DropdownMenuItem[]>(() => [
+  {
+    label: t('training.playlists.edit'),
+    icon: 'i-mdi-pencil-outline',
+    onSelect: () => emit('edit', props.playlist),
+  },
+  {
+    label: t('training.playlists.delete'),
+    icon: 'i-mdi-delete-outline',
+    color: 'error',
+    onSelect: () => emit('delete', props.playlist),
+  },
+])
 </script>
+
+<i18n src="./PlaylistCard.i18n.json"></i18n>

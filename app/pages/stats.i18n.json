@@ -24,6 +24,12 @@
             "title": "Showing statistics for your newest {limit} solves",
             "description": "You have {total} solves here. To keep this page fast, every chart and metric is based on the {limit} most recent ones.",
             "descriptionCounting": "To keep this page fast, every chart and metric is based on the {limit} most recent solves."
+        },
+        "seo": {
+            "stats": {
+                "title": "Your Statistics",
+                "description": "Follow your personal progress: best single, Ao5, Ao12 and charts of your solve times."
+            }
         }
     },
     "pt": {
@@ -51,6 +57,12 @@
             "title": "Mostrando estatísticas das suas {limit} resoluções mais recentes",
             "description": "Você tem {total} resoluções aqui. Para manter a página rápida, todos os gráficos e métricas usam as {limit} mais recentes.",
             "descriptionCounting": "Para manter a página rápida, todos os gráficos e métricas usam as {limit} resoluções mais recentes."
+        },
+        "seo": {
+            "stats": {
+                "title": "Suas Estatísticas",
+                "description": "Acompanhe seu progresso pessoal: melhor tempo, Ao5, Ao12 e gráficos dos seus tempos de resolução."
+            }
         }
     },
     "es": {
@@ -78,6 +90,12 @@
             "title": "Mostrando estadísticas de tus {limit} resoluciones más recientes",
             "description": "Tienes {total} resoluciones aquí. Para que la página siga siendo rápida, todos los gráficos y métricas usan las {limit} más recientes.",
             "descriptionCounting": "Para que la página siga siendo rápida, todos los gráficos y métricas usan las {limit} resoluciones más recientes."
+        },
+        "seo": {
+            "stats": {
+                "title": "Tus Estadísticas",
+                "description": "Sigue tu progreso personal: mejor tiempo, Ao5, Ao12 y gráficos de tus tiempos de resolución."
+            }
         }
     },
     "zh": {
@@ -105,6 +123,12 @@
             "title": "显示最近 {limit} 次复原的统计",
             "description": "这里共有 {total} 次复原。为保持页面流畅，所有图表和指标均基于最近的 {limit} 次。",
             "descriptionCounting": "为保持页面流畅，所有图表和指标均基于最近的 {limit} 次复原。"
+        },
+        "seo": {
+            "stats": {
+                "title": "你的统计",
+                "description": "追踪你的个人进步：最佳单次、Ao5、Ao12 以及复原时间图表。"
+            }
         }
     }
 }

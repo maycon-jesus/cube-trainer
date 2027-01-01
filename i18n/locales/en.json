@@ -15,26 +15,10 @@
       "second": "s"
     }
   },
-  "statLabels": {
-    "best": "best",
-    "mo3": "mo3",
-    "ao5": "ao5",
-    "ao12": "ao12",
-    "ao50": "ao50",
-    "ao100": "ao100"
-  },
   "sessions": {
-    "subtitle": "Manage your practice sessions and track your progress",
     "new": "New session",
-    "current": "Current",
-    "solves": "Solves",
-    "lastActive": "Last active {date}",
-    "open": "Open",
-    "setCurrent": "Set as current",
     "rename": "Rename",
     "delete": "Delete",
-    "totalSessions": "Sessions",
-    "totalSolves": "Total solves",
     "nameLabel": "Session name",
     "create": "Create",
     "save": "Save",
@@ -65,73 +49,8 @@
       "training": "Training"
     }
   },
-  "training": {
-    "title": "Algorithm training",
-    "subtitle": "Choose a puzzle to practice",
-    "viewAll": "View all",
-    "sets": "{count} set | {count} sets",
-    "solveCount": "{count} solve | {count} solves",
-    "caseCount": "{count} case | {count} cases",
-    "setup": "Setup",
-    "regenerateSetup": "New setup",
-    "train": "Train",
-    "currentCase": "Current case",
-    "zoomCase": "Enlarge case",
-    "close": "Close",
-    "showSolutions": "Show solutions",
-    "hideSolutions": "Hide solutions",
-    "noSolutions": "No solutions available",
-    "trainAll": "Train all {set}",
-    "trainCategory": "Train {category}",
-    "addToList": "Add to list",
-    "2x2x2": {
-      "header": {
-        "title": "Train 2x2x2 algorithms",
-        "subtitle": "Practice algorithms set by set and master every case"
-      }
-    },
-    "3x3x3": {
-      "header": {
-        "title": "Train 3x3x3 algorithms",
-        "subtitle": "Practice algorithms set by set and master every case"
-      }
-    },
-    "removeFromList": "Remove from list",
-    "selection": {
-      "count": "{count} case selected | {count} cases selected",
-      "trainSelected": "Train selected",
-      "createPlaylist": "Create playlist",
-      "clear": "Clear selection",
-      "comingSoon": "Coming soon"
-    },
-    "playlists": {
-      "title": "My playlists",
-      "create": "Create playlist",
-      "empty": "You haven't created any playlists yet. Create one to train a custom set of algorithms.",
-      "nameLabel": "Playlist name",
-      "puzzleLabel": "Puzzle",
-      "selectAlgorithms": "Select algorithms",
-      "selectedCount": "{count} algorithm selected | {count} algorithms selected",
-      "save": "Save",
-      "cancel": "Cancel",
-      "delete": "Delete",
-      "deleteConfirmTitle": "Delete playlist",
-      "deleteConfirmText": "Are you sure you want to delete \"{name}\"?",
-      "edit": "Edit playlist",
-      "saveChanges": "Save changes"
-    },
-    "sq1": {
-      "header": {
-        "title": "Train Square-1 algorithms",
-        "subtitle": "Practice algorithms set by set and master every case"
-      }
-    }
-  },
   "patterns": {
-    "title": "Patterns",
-    "subtitle": "Turn a solved cube into a work of art",
     "viewAll": "View all",
-    "tip": "Start from a solved cube and apply the moves in order. Use the reverse algorithm to get back to solved.",
     "moveCount": "{count} move | {count} moves",
     "patternCount": "{count} pattern | {count} patterns",
     "algorithm": "Algorithm",
@@ -140,109 +59,10 @@
     "backToSolved": "Back to solved",
     "copy": "Copy",
     "close": "Close",
-    "empty": "No patterns match this filter.",
     "difficulty": {
       "easy": "Easy",
       "medium": "Medium",
       "hard": "Hard"
-    }
-  },
-  "seo": {
-    "index": {
-      "title": "Cube Trainer — Free Speedcubing Timer & Statistics",
-      "description": "Free Rubik's Cube timer with WCA-style scrambles for 2x2, 3x3, Pyraminx and Megaminx, solve statistics, algorithm training and cube patterns."
-    },
-    "stats": {
-      "title": "Your Statistics",
-      "description": "Follow your personal progress: best single, Ao5, Ao12 and charts of your solve times."
-    },
-    "sessions": {
-      "title": "Practice Sessions",
-      "description": "Organize your solves into practice sessions and compare your times and averages for each puzzle."
-    },
-    "history": {
-      "title": "Solve History",
-      "description": "Browse your complete solve history with scrambles, penalties and session details."
-    },
-    "patterns": {
-      "title": "Rubik's Cube Patterns",
-      "description": "Learn to make cool patterns on your Rubik's Cube, step by step.",
-      "puzzles": {
-        "3x3x3": {
-          "title": "3x3x3 Rubik's Cube Patterns",
-          "description": "Learn how to make the checkerboard, cube in a cube, superflip and other 3x3x3 patterns step by step."
-        }
-      }
-    },
-    "training": {
-      "title": "Algorithm Training",
-      "description": "Practice specific algorithms and cases to improve your solve times."
-    },
-    "puzzle": {
-      "2x2x2": {
-        "title": "2x2x2 Algorithm Training",
-        "description": "Train the 2x2x2 Ortega OLL and PBL algorithms and master every case to improve your solve times.",
-        "sets": {
-          "ortega-oll": {
-            "title": "2x2x2 OLL Algorithm Training",
-            "description": "Learn and practice all 7 OLL algorithms to orient the last layer of the 2x2 cube. Master every case to improve your times."
-          },
-          "ortega-pbl": {
-            "title": "2x2x2 PBL Algorithm Training",
-            "description": "Learn and practice all 6 Ortega PBL algorithms to permute both layers and solve the 2x2 cube. Master every case to improve your times."
-          }
-        }
-      },
-      "3x3x3": {
-        "title": "3x3x3 Algorithm Training",
-        "description": "Train the 3x3x3 beginner basic algorithms plus F2L, OLL and PLL, and master every case to improve your solve times.",
-        "sets": {
-          "basic": {
-            "title": "3x3x3 Basic Algorithms Training",
-            "description": "Learn and practice the beginner's method algorithms for the Rubik's Cube: second layer, yellow cross, yellow face, yellow corners and edges. Perfect for anyone learning to solve the cube."
-          },
-          "pll": {
-            "title": "3x3x3 PLL Algorithm Training",
-            "description": "Learn and practice all 21 PLL algorithms to permute the last layer of the Rubik's Cube. Drill every case to speed up your solves."
-          },
-          "oll": {
-            "title": "3x3x3 OLL Algorithm Training",
-            "description": "Learn and practice all 57 OLL algorithms to orient the last layer of the Rubik's Cube. Master every case to improve your times."
-          },
-          "f2l": {
-            "title": "3x3x3 F2L Algorithm Training",
-            "description": "Learn and practice the F2L cases to pair the corner with its edge and insert them into the slot. Drill every case to speed up your solves."
-          }
-        }
-      },
-      "sq1": {
-        "title": "Square-1 Algorithm Training",
-        "description": "Train the Square-1 beginner basic algorithms and master every case to improve your solve times.",
-        "sets": {
-          "basic": {
-            "title": "Square-1 Basic Algorithms Training",
-            "description": "Learn and practice the Square-1 beginner's method algorithms: cube shape, corner and edge orientation, corner and edge permutation, and parity. Perfect for anyone learning to solve the Square-1."
-          }
-        }
-      }
-    },
-    "settings": {
-      "title": "Settings",
-      "description": "Customize Cube Trainer: switch between light and dark theme, change the language and manage your data."
-    }
-  },
-  "jsonld": {
-    "index": {
-      "featureList": [
-        "WCA-style scramble generator for 2x2, 3x3, Pyraminx and Megaminx",
-        "Speedcubing timer: hold the spacebar to get ready, with +2 and DNF penalties",
-        "Solve history organized by practice session and puzzle",
-        "Statistics: best single, mo3, ao5, ao12 and ao100, with charts, streaks and a practice calendar",
-        "Algorithm training for 3x3x3 (PLL, OLL, F2L) and 2x2x2 (OLL), with generated setup scrambles",
-        "3x3x3 cube patterns taught step by step",
-        "Backup and restore of your data to a file",
-        "No account needed: runs in your browser and keeps your data on your device"
-      ]
     }
   }
 }

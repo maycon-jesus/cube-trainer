@@ -1,0 +1,38 @@
+{
+    "en": {
+        "training": {
+            "currentCase": "Current case",
+            "zoomCase": "Enlarge case",
+            "showSolutions": "Show solutions",
+            "hideSolutions": "Hide solutions",
+            "noSolutions": "No solutions available"
+        }
+    },
+    "pt": {
+        "training": {
+            "currentCase": "Caso atual",
+            "zoomCase": "Ampliar caso",
+            "showSolutions": "Mostrar soluções",
+            "hideSolutions": "Ocultar soluções",
+            "noSolutions": "Nenhuma solução disponível"
+        }
+    },
+    "es": {
+        "training": {
+            "currentCase": "Caso actual",
+            "zoomCase": "Ampliar caso",
+            "showSolutions": "Mostrar soluciones",
+            "hideSolutions": "Ocultar soluciones",
+            "noSolutions": "No hay soluciones disponibles"
+        }
+    },
+    "zh": {
+        "training": {
+            "currentCase": "当前情况",
+            "zoomCase": "放大案例",
+            "showSolutions": "显示解法",
+            "hideSolutions": "隐藏解法",
+            "noSolutions": "暂无解法"
+        }
+    }
+}

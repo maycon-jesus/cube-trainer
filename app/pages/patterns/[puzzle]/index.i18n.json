@@ -6,6 +6,29 @@
                     "title": "3x3x3 patterns",
                     "subtitle": "Pick a pattern and apply the moves from a solved cube"
                 }
+            },
+            "title": "Patterns",
+            "tip": "Start from a solved cube and apply the moves in order. Use the reverse algorithm to get back to solved.",
+            "empty": "No patterns match this filter.",
+            "patternCount": "{count} pattern | {count} patterns",
+            "difficulty": {
+                "easy": "Easy",
+                "medium": "Medium",
+                "hard": "Hard"
+            },
+            "algorithm": "Algorithm",
+            "fromSolved": "From a solved cube",
+            "reverse": "Reverse",
+            "backToSolved": "Back to solved"
+        },
+        "seo": {
+            "patterns": {
+                "puzzles": {
+                    "3x3x3": {
+                        "title": "3x3x3 Rubik's Cube Patterns",
+                        "description": "Learn how to make the checkerboard, cube in a cube, superflip and other 3x3x3 patterns step by step."
+                    }
+                }
             }
         }
     },
@@ -15,6 +38,29 @@
                 "header": {
                     "title": "Patrones del 3x3x3",
                     "subtitle": "Elige un patrón y aplica los movimientos desde el cubo resuelto"
+                }
+            },
+            "title": "Patrones",
+            "tip": "Empieza con el cubo resuelto y aplica los movimientos en orden. Usa el algoritmo inverso para volver al estado resuelto.",
+            "empty": "Ningún patrón coincide con este filtro.",
+            "patternCount": "{count} patrón | {count} patrones",
+            "difficulty": {
+                "easy": "Fácil",
+                "medium": "Medio",
+                "hard": "Difícil"
+            },
+            "algorithm": "Algoritmo",
+            "fromSolved": "Desde el cubo resuelto",
+            "reverse": "Inverso",
+            "backToSolved": "Volver al resuelto"
+        },
+        "seo": {
+            "patterns": {
+                "puzzles": {
+                    "3x3x3": {
+                        "title": "Patrones del Cubo de Rubik 3x3x3",
+                        "description": "Aprende a hacer el checkerboard, cubo dentro del cubo, superflip y otros patrones del 3x3x3 paso a paso."
+                    }
                 }
             }
         }
@@ -26,6 +72,29 @@
                     "title": "Padrões do 3x3x3",
                     "subtitle": "Escolha um padrão e aplique os movimentos a partir do cubo resolvido"
                 }
+            },
+            "title": "Padrões",
+            "tip": "Comece com o cubo resolvido e aplique os movimentos na ordem. Use o algoritmo inverso para voltar ao resolvido.",
+            "empty": "Nenhum padrão corresponde a esse filtro.",
+            "patternCount": "{count} padrão | {count} padrões",
+            "difficulty": {
+                "easy": "Fácil",
+                "medium": "Médio",
+                "hard": "Difícil"
+            },
+            "algorithm": "Algoritmo",
+            "fromSolved": "A partir do cubo resolvido",
+            "reverse": "Inverso",
+            "backToSolved": "De volta ao resolvido"
+        },
+        "seo": {
+            "patterns": {
+                "puzzles": {
+                    "3x3x3": {
+                        "title": "Padrões do Cubo Mágico 3x3x3",
+                        "description": "Aprenda a fazer o checkerboard, cubo dentro do cubo, superflip e outros padrões do 3x3x3 passo a passo."
+                    }
+                }
             }
         }
     },
@@ -35,6 +104,29 @@
                 "header": {
                     "title": "3x3x3 图案",
                     "subtitle": "选择一个图案，从复原状态开始依次执行公式"
+                }
+            },
+            "title": "花样",
+            "tip": "从还原状态开始，按顺序执行公式。想复原时执行逆公式即可。",
+            "empty": "没有符合该筛选条件的花样。",
+            "patternCount": "{count} 个花样",
+            "difficulty": {
+                "easy": "简单",
+                "medium": "中等",
+                "hard": "困难"
+            },
+            "algorithm": "公式",
+            "fromSolved": "从还原状态开始",
+            "reverse": "逆公式",
+            "backToSolved": "回到还原状态"
+        },
+        "seo": {
+            "patterns": {
+                "puzzles": {
+                    "3x3x3": {
+                        "title": "3x3x3 魔方图案",
+                        "description": "一步步学习棋盘格、魔方套魔方、超级翻转等 3x3x3 图案的做法。"
+                    }
                 }
             }
         }

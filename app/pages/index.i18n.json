@@ -2,21 +2,93 @@
     "en": {
         "site": "site",
         "source": "source",
-        "license": "license"
+        "license": "license",
+        "seo": {
+            "index": {
+                "title": "Cube Trainer — Free Speedcubing Timer & Statistics",
+                "description": "Free Rubik's Cube timer with WCA-style scrambles for 2x2, 3x3, Pyraminx and Megaminx, solve statistics, algorithm training and cube patterns."
+            }
+        },
+        "jsonld": {
+            "features": {
+                "scrambles": "WCA-style scramble generator for 2x2, 3x3, Pyraminx and Megaminx",
+                "timer": "Speedcubing timer: hold the spacebar to get ready, with +2 and DNF penalties",
+                "history": "Solve history organized by practice session and puzzle",
+                "stats": "Statistics: best single, mo3, ao5, ao12 and ao100, with charts, streaks and a practice calendar",
+                "training": "Algorithm training for 3x3x3 (PLL, OLL, F2L) and 2x2x2 (OLL), with generated setup scrambles",
+                "patterns": "3x3x3 cube patterns taught step by step",
+                "backup": "Backup and restore of your data to a file",
+                "noAccount": "No account needed: runs in your browser and keeps your data on your device"
+            }
+        }
     },
     "pt": {
         "site": "site",
         "source": "código",
-        "license": "licença"
+        "license": "licença",
+        "seo": {
+            "index": {
+                "title": "Cube Trainer — Timer de Speedcubing Grátis e Estatísticas",
+                "description": "Timer de cubo mágico grátis com embaralhamentos no padrão WCA para 2x2, 3x3, Pyraminx e Megaminx, estatísticas de tempos, treino de algoritmos e padrões de cubo."
+            }
+        },
+        "jsonld": {
+            "features": {
+                "scrambles": "Gerador de embaralhamentos no padrão WCA para 2x2, 3x3, Pyraminx e Megaminx",
+                "timer": "Timer de speedcubing: segure a barra de espaço para se preparar, com penalidades +2 e DNF",
+                "history": "Histórico de solves organizado por sessão de prática e puzzle",
+                "stats": "Estatísticas: melhor solve, mo3, ao5, ao12 e ao100, com gráficos, sequências e calendário de treino",
+                "training": "Treino de algoritmos para 3x3x3 (PLL, OLL, F2L) e 2x2x2 (OLL), com embaralhamentos de preparação gerados",
+                "patterns": "Padrões do cubo 3x3x3 ensinados passo a passo",
+                "backup": "Backup e restauração dos seus dados em arquivo",
+                "noAccount": "Sem conta: funciona no navegador e mantém seus dados no seu dispositivo"
+            }
+        }
     },
     "es": {
         "site": "sitio",
         "source": "código",
-        "license": "licencia"
+        "license": "licencia",
+        "seo": {
+            "index": {
+                "title": "Cube Trainer — Temporizador y Estadísticas de Speedcubing Gratis",
+                "description": "Temporizador gratuito para el cubo de Rubik con mezclas estilo WCA para 2x2, 3x3, Pyraminx y Megaminx, estadísticas de tiempos, entrenamiento de algoritmos y patrones de cubo."
+            }
+        },
+        "jsonld": {
+            "features": {
+                "scrambles": "Generador de mezclas estilo WCA para 2x2, 3x3, Pyraminx y Megaminx",
+                "timer": "Temporizador de speedcubing: mantén pulsada la barra espaciadora para prepararte, con penalizaciones +2 y DNF",
+                "history": "Historial de solves organizado por sesión de práctica y puzzle",
+                "stats": "Estadísticas: mejor solve, mo3, ao5, ao12 y ao100, con gráficos, rachas y calendario de práctica",
+                "training": "Entrenamiento de algoritmos para 3x3x3 (PLL, OLL, F2L) y 2x2x2 (OLL), con mezclas de preparación generadas",
+                "patterns": "Patrones del cubo 3x3x3 explicados paso a paso",
+                "backup": "Copia de seguridad y restauración de tus datos en un archivo",
+                "noAccount": "Sin cuenta: funciona en el navegador y guarda tus datos en tu dispositivo"
+            }
+        }
     },
     "zh": {
         "site": "网站",
         "source": "源代码",
-        "license": "许可证"
+        "license": "许可证",
+        "seo": {
+            "index": {
+                "title": "Cube Trainer — 免费速拧计时器与统计",
+                "description": "免费的魔方计时器，提供 2x2、3x3、Pyraminx 和 Megaminx 的 WCA 标准打乱，支持成绩统计、公式训练与魔方花样教学。"
+            }
+        },
+        "jsonld": {
+            "features": {
+                "scrambles": "符合 WCA 标准的 2x2、3x3、Pyraminx 和 Megaminx 打乱生成器",
+                "timer": "速拧计时器：长按空格键准备，支持 +2 和 DNF 罚时",
+                "history": "按练习会话和魔方类型整理的复原历史",
+                "stats": "统计数据：最佳单次、mo3、ao5、ao12 和 ao100，附带图表、连续记录和练习日历",
+                "training": "3x3x3（PLL、OLL、F2L）与 2x2x2（OLL）公式训练，并自动生成准备打乱",
+                "patterns": "分步讲解的 3x3x3 魔方花样",
+                "backup": "将数据备份到文件并可恢复",
+                "noAccount": "无需账户，在浏览器中即可使用，数据保存在您的设备上"
+            }
+        }
     }
 }

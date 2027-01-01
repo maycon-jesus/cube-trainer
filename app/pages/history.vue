@@ -77,7 +77,7 @@ function sessionName(id: string) {
     return sessionNames.value.get(id) ?? t('page.unknownSession')
 }
 
-usePageSeo('history')
+usePageSeo('history', { t })
 
 const PAGE_SIZE = 20
 

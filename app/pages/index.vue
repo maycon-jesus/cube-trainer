@@ -1,6 +1,5 @@
 <template>
   <div>
-    <Jsonld />
     <TimerGeneralLayout>
       <template #selector>
         <TimerNormalSessionPuzzleSelector />
@@ -36,7 +35,9 @@ import { puzzlesDefinition } from '~~/lib/puzzle/puzzlesDefinition'
 const solvesStore = useSolvesStore()
 const configStore = useConfigStore()
 
-usePageSeo('index', { suffix: false })
+const { t } = useI18n()
+usePageSeo('index', { t, suffix: false })
+useJsonldIndex({ t })
 
 const { add } = solvesStore
 const solves = ref<Solve[]>([])

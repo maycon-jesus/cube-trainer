@@ -19,7 +19,8 @@ if (!patterns.value) {
 const localePath = useLocalePath()
 const { t } = useI18n()
 
-usePageSeo(`patterns.puzzles.${puzzleId}`)
+usePageSeo(`patterns.puzzles.${puzzleId}`, { t })
+useJsonldPuzzlePatterns({ t, puzzleId, patterns: () => patterns.value ?? [] })
 
 const difficulties: PatternDifficulty[] = ['easy', 'medium', 'hard']
 
@@ -41,8 +42,6 @@ function openDetails(pattern: Pattern) {
 
 <template>
   <div class="mx-auto flex w-full max-w-7xl flex-col gap-6">
-    <JsonldPatternsPuzzle :puzzle-id="puzzleId" :patterns="patterns!" />
-
     <UPageHeader :title="t(`patterns.${puzzleId}.header.title`)" :description="t(`patterns.${puzzleId}.header.subtitle`)"
       class="py-0 border-none">
       <template #headline>

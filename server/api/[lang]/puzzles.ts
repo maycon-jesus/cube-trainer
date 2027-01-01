@@ -22,7 +22,9 @@ export default defineEventHandler((event) => {
                 imageUrl: cube.imageUrl,
                 isWcaOfficial: cube.isWcaOfficial,
                 hasPatterns: !!cube.patterns && cube.patterns.length > 0,
-                hasTrainingSets: !!cube.trainingSets && cube.trainingSets.length > 0
+                hasTrainingSets: !!cube.trainingSets && cube.trainingSets.length > 0,
+                trainingSetCount: cube.trainingSets.length,
+                trainingCaseCount: cube.trainingSets.reduce((total, set) => total + set.algorithms.length, 0)
             }
         })
         .map(r => {

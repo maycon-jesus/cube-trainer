@@ -46,7 +46,8 @@ const configStore = useConfigStore()
 const customTimerStore = useCustomTimerStore()
 const localePath = useLocalePath()
 
-usePageSeo('index', { suffix: false })
+const { t } = useI18n()
+usePageSeo('timer', { t, suffix: false })
 
 const { add } = solvesStore
 /** Solves loaded: the selection modes replay this history (a short cut-off would make old cases look unseen). */
@@ -160,3 +161,5 @@ watch(() => configStore.timerSettings.trainingSelection, async () => {
 const trainingSetName = computed(() => trainingSet.value?.name ?? '')
 const trainingSetDescription = computed(() => trainingSet.value?.description || undefined)
 </script>
+
+<i18n src="./timer.i18n.json"></i18n>

@@ -203,3 +203,5 @@ watch(model, (open) => {
   if (open) hydrate()
 })
 </script>
+
+<i18n src="./PlaylistDialog.i18n.json"></i18n>

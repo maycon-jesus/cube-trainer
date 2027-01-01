@@ -1,0 +1,42 @@
+{
+    "en": {
+        "training": {
+            "selection": {
+                "count": "{count} case selected | {count} cases selected",
+                "trainSelected": "Train selected",
+                "createPlaylist": "Create playlist",
+                "clear": "Clear selection"
+            }
+        }
+    },
+    "pt": {
+        "training": {
+            "selection": {
+                "count": "{count} caso selecionado | {count} casos selecionados",
+                "trainSelected": "Treinar selecionados",
+                "createPlaylist": "Criar playlist",
+                "clear": "Limpar seleção"
+            }
+        }
+    },
+    "es": {
+        "training": {
+            "selection": {
+                "count": "{count} caso seleccionado | {count} casos seleccionados",
+                "trainSelected": "Entrenar seleccionados",
+                "createPlaylist": "Crear playlist",
+                "clear": "Limpiar selección"
+            }
+        }
+    },
+    "zh": {
+        "training": {
+            "selection": {
+                "count": "已选择 {count} 个情况",
+                "trainSelected": "训练所选",
+                "createPlaylist": "创建训练列表",
+                "clear": "清除选择"
+            }
+        }
+    }
+}

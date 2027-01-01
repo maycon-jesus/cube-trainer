@@ -1,7 +1,7 @@
 type ResponseData = Pattern[]
 
 export function useApiGetPuzzlePatterns() {
-    const { locale } = useI18n()
+    const { locale } = useNuxtApp().$i18n
     return {
         $fetch: (puzzleId: string) => {
             return $fetch<ResponseData>(`/api/${locale.value}/puzzle/${puzzleId}/patterns`, {

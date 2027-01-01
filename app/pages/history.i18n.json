@@ -8,7 +8,13 @@
             "empty": "No solves found for these filters.",
             "unknownSession": "Unknown session"
         },
-        "addSolve": "Add time manually"
+        "addSolve": "Add time manually",
+        "seo": {
+            "history": {
+                "title": "Solve History",
+                "description": "Browse your complete solve history with scrambles, penalties and session details."
+            }
+        }
     },
     "pt": {
         "page": {
@@ -19,7 +25,13 @@
             "empty": "Nenhum tempo encontrado para esses filtros.",
             "unknownSession": "Sessão desconhecida"
         },
-        "addSolve": "Adicionar tempo manualmente"
+        "addSolve": "Adicionar tempo manualmente",
+        "seo": {
+            "history": {
+                "title": "Histórico de Resoluções",
+                "description": "Veja seu histórico completo de resoluções com embaralhamentos, penalidades e detalhes das sessões."
+            }
+        }
     },
     "es": {
         "page": {
@@ -30,7 +42,13 @@
             "empty": "No se encontraron tiempos para estos filtros.",
             "unknownSession": "Sesión desconocida"
         },
-        "addSolve": "Añadir tiempo manualmente"
+        "addSolve": "Añadir tiempo manualmente",
+        "seo": {
+            "history": {
+                "title": "Historial de Resoluciones",
+                "description": "Explora tu historial completo de resoluciones con mezclas, penalizaciones y detalles de la sesión."
+            }
+        }
     },
     "zh": {
         "page": {
@@ -41,6 +59,12 @@
             "empty": "没有符合筛选条件的成绩。",
             "unknownSession": "未知分组"
         },
-        "addSolve": "手动添加成绩"
+        "addSolve": "手动添加成绩",
+        "seo": {
+            "history": {
+                "title": "复原历史",
+                "description": "浏览完整的复原历史，包含打乱、罚时与分组详情。"
+            }
+        }
     }
 }

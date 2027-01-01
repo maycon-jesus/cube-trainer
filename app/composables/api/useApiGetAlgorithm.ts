@@ -1,5 +1,5 @@
 export function useApiGetAlgorithm() {
-    const { locale } = useI18n()
+    const { locale } = useNuxtApp().$i18n
     return {
         $fetch: async (puzzle: string, algorithmId: string) => {
             return $fetch<TrainingSetAlgorithm>(`/api/${locale.value}/puzzle/${puzzle}/algorithm/${algorithmId}`, {

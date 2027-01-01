@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { t } = useI18n()
 
-usePageSeo('settings')
+usePageSeo('settings', { t })
 </script>
 
 <template>

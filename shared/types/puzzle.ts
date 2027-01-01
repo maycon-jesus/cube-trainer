@@ -5,4 +5,6 @@ export type Puzzle = {
     isWcaOfficial: boolean
     hasPatterns: boolean
     hasTrainingSets: boolean
+    trainingSetCount: number
+    trainingCaseCount: number
 }

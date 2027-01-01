@@ -52,3 +52,5 @@ watch(() => props.algorithm.id, () => {
   showSolutions.value = false
 })
 </script>
+
+<i18n src="./CurrentCase.i18n.json"></i18n>

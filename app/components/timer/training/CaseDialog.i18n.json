@@ -1,0 +1,34 @@
+{
+    "en": {
+        "training": {
+            "close": "Close",
+            "showSolutions": "Show solutions",
+            "hideSolutions": "Hide solutions",
+            "noSolutions": "No solutions available"
+        }
+    },
+    "pt": {
+        "training": {
+            "close": "Fechar",
+            "showSolutions": "Mostrar soluções",
+            "hideSolutions": "Ocultar soluções",
+            "noSolutions": "Nenhuma solução disponível"
+        }
+    },
+    "es": {
+        "training": {
+            "close": "Cerrar",
+            "showSolutions": "Mostrar soluciones",
+            "hideSolutions": "Ocultar soluciones",
+            "noSolutions": "No hay soluciones disponibles"
+        }
+    },
+    "zh": {
+        "training": {
+            "close": "关闭",
+            "showSolutions": "显示解法",
+            "hideSolutions": "隐藏解法",
+            "noSolutions": "暂无解法"
+        }
+    }
+}

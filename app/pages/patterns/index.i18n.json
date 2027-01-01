@@ -1,0 +1,82 @@
+{
+    "en": {
+        "seo": {
+            "patterns": {
+                "title": "Rubik's Cube Patterns",
+                "description": "Learn to make cool patterns on your Rubik's Cube, step by step.",
+                "puzzles": {
+                    "3x3x3": {
+                        "title": "3x3x3 Rubik's Cube Patterns",
+                        "description": "Learn how to make the checkerboard, cube in a cube, superflip and other 3x3x3 patterns step by step."
+                    }
+                }
+            }
+        },
+        "patterns": {
+            "title": "Patterns",
+            "subtitle": "Turn a solved cube into a work of art",
+            "tip": "Start from a solved cube and apply the moves in order. Use the reverse algorithm to get back to solved.",
+            "empty": "No patterns match this filter."
+        }
+    },
+    "pt": {
+        "seo": {
+            "patterns": {
+                "title": "Padrões do Cubo Mágico",
+                "description": "Aprenda a montar padrões incríveis no seu cubo mágico, passo a passo.",
+                "puzzles": {
+                    "3x3x3": {
+                        "title": "Padrões do Cubo Mágico 3x3x3",
+                        "description": "Aprenda a fazer o checkerboard, cubo dentro do cubo, superflip e outros padrões do 3x3x3 passo a passo."
+                    }
+                }
+            }
+        },
+        "patterns": {
+            "title": "Padrões",
+            "subtitle": "Transforme um cubo resolvido em obra de arte",
+            "tip": "Comece com o cubo resolvido e aplique os movimentos na ordem. Use o algoritmo inverso para voltar ao resolvido.",
+            "empty": "Nenhum padrão corresponde a esse filtro."
+        }
+    },
+    "es": {
+        "seo": {
+            "patterns": {
+                "title": "Patrones del Cubo de Rubik",
+                "description": "Aprende a hacer patrones geniales en tu cubo de Rubik, paso a paso.",
+                "puzzles": {
+                    "3x3x3": {
+                        "title": "Patrones del Cubo de Rubik 3x3x3",
+                        "description": "Aprende a hacer el checkerboard, cubo dentro del cubo, superflip y otros patrones del 3x3x3 paso a paso."
+                    }
+                }
+            }
+        },
+        "patterns": {
+            "title": "Patrones",
+            "subtitle": "Convierte un cubo resuelto en una obra de arte",
+            "tip": "Empieza con el cubo resuelto y aplica los movimientos en orden. Usa el algoritmo inverso para volver al estado resuelto.",
+            "empty": "Ningún patrón coincide con este filtro."
+        }
+    },
+    "zh": {
+        "seo": {
+            "patterns": {
+                "title": "魔方花样",
+                "description": "一步步学习在魔方上制作酷炫花样。",
+                "puzzles": {
+                    "3x3x3": {
+                        "title": "3x3x3 魔方图案",
+                        "description": "一步步学习棋盘格、魔方套魔方、超级翻转等 3x3x3 图案的做法。"
+                    }
+                }
+            }
+        },
+        "patterns": {
+            "title": "花样",
+            "subtitle": "把还原好的魔方变成艺术品",
+            "tip": "从还原状态开始，按顺序执行公式。想复原时执行逆公式即可。",
+            "empty": "没有符合该筛选条件的花样。"
+        }
+    }
+}

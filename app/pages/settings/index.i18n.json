@@ -1,18 +1,42 @@
 {
     "en": {
         "title": "Settings",
-        "subtitle": "Make the app yours and keep your data in sync"
+        "subtitle": "Make the app yours and keep your data in sync",
+        "seo": {
+            "settings": {
+                "title": "Settings",
+                "description": "Customize Cube Trainer: switch between light and dark theme, change the language and manage your data."
+            }
+        }
     },
     "pt": {
         "title": "Configurações",
-        "subtitle": "Deixe o app do seu jeito e mantenha seus dados sincronizados"
+        "subtitle": "Deixe o app do seu jeito e mantenha seus dados sincronizados",
+        "seo": {
+            "settings": {
+                "title": "Configurações",
+                "description": "Personalize o Cube Trainer: alterne entre tema claro e escuro, mude o idioma e gerencie seus dados."
+            }
+        }
     },
     "es": {
         "title": "Ajustes",
-        "subtitle": "Haz la app a tu manera y mantén tus datos sincronizados"
+        "subtitle": "Haz la app a tu manera y mantén tus datos sincronizados",
+        "seo": {
+            "settings": {
+                "title": "Ajustes",
+                "description": "Personaliza Cube Trainer: cambia entre tema claro y oscuro, cambia el idioma y gestiona tus datos."
+            }
+        }
     },
     "zh": {
         "title": "设置",
-        "subtitle": "个性化应用并保持数据同步"
+        "subtitle": "个性化应用并保持数据同步",
+        "seo": {
+            "settings": {
+                "title": "设置",
+                "description": "自定义 Cube Trainer：切换浅色与深色主题、更改语言并管理数据。"
+            }
+        }
     }
 }

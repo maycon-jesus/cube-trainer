@@ -1,0 +1,70 @@
+{
+    "en": {
+        "training": {
+            "solveCount": "{count} solve | {count} solves",
+            "setup": "Setup",
+            "regenerateSetup": "New setup",
+            "train": "Train",
+            "addToList": "Add to list",
+            "removeFromList": "Remove from list"
+        },
+        "statLabels": {
+            "best": "best",
+            "mo3": "mo3",
+            "ao5": "ao5",
+            "ao12": "ao12",
+            "ao100": "ao100"
+        }
+    },
+    "pt": {
+        "training": {
+            "solveCount": "{count} resolução | {count} resoluções",
+            "setup": "Setup",
+            "regenerateSetup": "Novo setup",
+            "train": "Treinar",
+            "addToList": "Adicionar à lista",
+            "removeFromList": "Remover da lista"
+        },
+        "statLabels": {
+            "best": "melhor",
+            "mo3": "mo3",
+            "ao5": "ao5",
+            "ao12": "ao12",
+            "ao100": "ao100"
+        }
+    },
+    "es": {
+        "training": {
+            "solveCount": "{count} resolución | {count} resoluciones",
+            "setup": "Setup",
+            "regenerateSetup": "Nuevo setup",
+            "train": "Entrenar",
+            "addToList": "Añadir a la lista",
+            "removeFromList": "Quitar de la lista"
+        },
+        "statLabels": {
+            "best": "mejor",
+            "mo3": "mo3",
+            "ao5": "ao5",
+            "ao12": "ao12",
+            "ao100": "ao100"
+        }
+    },
+    "zh": {
+        "training": {
+            "solveCount": "{count} 次还原",
+            "setup": "Setup",
+            "regenerateSetup": "新打乱",
+            "train": "训练",
+            "addToList": "添加到列表",
+            "removeFromList": "从列表移除"
+        },
+        "statLabels": {
+            "best": "最佳",
+            "mo3": "mo3",
+            "ao5": "ao5",
+            "ao12": "ao12",
+            "ao100": "ao100"
+        }
+    }
+}

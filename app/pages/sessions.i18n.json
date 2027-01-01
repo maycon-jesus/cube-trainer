@@ -1,0 +1,106 @@
+{
+    "en": {
+        "seo": {
+            "sessions": {
+                "title": "Practice Sessions",
+                "description": "Organize your solves into practice sessions and compare your times and averages for each puzzle."
+            }
+        },
+        "sessions": {
+            "subtitle": "Manage your practice sessions and track your progress",
+            "current": "Current",
+            "solves": "Solves",
+            "lastActive": "Last active {date}",
+            "open": "Open",
+            "totalSessions": "Sessions",
+            "totalSolves": "Total solves",
+            "setCurrent": "Set as current",
+            "new": "New session",
+            "rename": "Rename",
+            "delete": "Delete"
+        },
+        "statLabels": {
+            "mo3": "mo3",
+            "ao5": "ao5",
+            "ao12": "ao12"
+        }
+    },
+    "pt": {
+        "seo": {
+            "sessions": {
+                "title": "Sessões de Treino",
+                "description": "Organize suas resoluções em sessões de treino e compare seus tempos e médias para cada cubo."
+            }
+        },
+        "sessions": {
+            "subtitle": "Gerencie suas sessões de treino e acompanhe seu progresso",
+            "current": "Atual",
+            "solves": "Resoluções",
+            "lastActive": "Ativa {date}",
+            "open": "Abrir",
+            "totalSessions": "Sessões",
+            "totalSolves": "Total de resoluções",
+            "setCurrent": "Definir como atual",
+            "new": "Nova sessão",
+            "rename": "Renomear",
+            "delete": "Excluir"
+        },
+        "statLabels": {
+            "mo3": "mo3",
+            "ao5": "ao5",
+            "ao12": "ao12"
+        }
+    },
+    "es": {
+        "seo": {
+            "sessions": {
+                "title": "Sesiones de Práctica",
+                "description": "Organiza tus resoluciones en sesiones de práctica y compara tus tiempos y promedios para cada puzzle."
+            }
+        },
+        "sessions": {
+            "subtitle": "Gestiona tus sesiones de práctica y sigue tu progreso",
+            "current": "Actual",
+            "solves": "Resoluciones",
+            "lastActive": "Última actividad {date}",
+            "open": "Abrir",
+            "totalSessions": "Sesiones",
+            "totalSolves": "Total de resoluciones",
+            "setCurrent": "Establecer como actual",
+            "new": "Nueva sesión",
+            "rename": "Renombrar",
+            "delete": "Eliminar"
+        },
+        "statLabels": {
+            "mo3": "mo3",
+            "ao5": "ao5",
+            "ao12": "ao12"
+        }
+    },
+    "zh": {
+        "seo": {
+            "sessions": {
+                "title": "练习分组",
+                "description": "将复原记录整理到练习分组中，并比较每种魔方的成绩与平均值。"
+            }
+        },
+        "sessions": {
+            "subtitle": "管理你的练习分组并追踪进步",
+            "current": "当前",
+            "solves": "复原次数",
+            "lastActive": "上次活动 {date}",
+            "open": "打开",
+            "totalSessions": "分组数",
+            "totalSolves": "总复原次数",
+            "setCurrent": "设为当前",
+            "new": "新建分组",
+            "rename": "重命名",
+            "delete": "删除"
+        },
+        "statLabels": {
+            "mo3": "mo3",
+            "ao5": "ao5",
+            "ao12": "ao12"
+        }
+    }
+}

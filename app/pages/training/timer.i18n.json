@@ -1,0 +1,34 @@
+{
+    "en": {
+        "seo": {
+            "timer": {
+                "title": "Cube Trainer — Free Speedcubing Timer & Statistics",
+                "description": "Free Rubik's Cube timer with WCA-style scrambles for 2x2, 3x3, Pyraminx and Megaminx, solve statistics, algorithm training and cube patterns."
+            }
+        }
+    },
+    "pt": {
+        "seo": {
+            "timer": {
+                "title": "Cube Trainer — Timer de Speedcubing Grátis e Estatísticas",
+                "description": "Timer de cubo mágico grátis com embaralhamentos no padrão WCA para 2x2, 3x3, Pyraminx e Megaminx, estatísticas de tempos, treino de algoritmos e padrões de cubo."
+            }
+        }
+    },
+    "es": {
+        "seo": {
+            "timer": {
+                "title": "Cube Trainer — Temporizador y Estadísticas de Speedcubing Gratis",
+                "description": "Temporizador gratuito para el cubo de Rubik con mezclas estilo WCA para 2x2, 3x3, Pyraminx y Megaminx, estadísticas de tiempos, entrenamiento de algoritmos y patrones de cubo."
+            }
+        }
+    },
+    "zh": {
+        "seo": {
+            "timer": {
+                "title": "Cube Trainer — 免费速拧计时器与统计",
+                "description": "免费的魔方计时器，提供 2x2、3x3、Pyraminx 和 Megaminx 的 WCA 标准打乱，支持成绩统计、公式训练与魔方花样教学。"
+            }
+        }
+    }
+}

@@ -1,0 +1,302 @@
+{
+    "en": {
+        "training": {
+            "title": "Algorithm training",
+            "sets": "{count} set | {count} sets",
+            "caseCount": "{count} case | {count} cases",
+            "2x2x2": {
+                "header": {
+                    "title": "Train 2x2x2 algorithms",
+                    "subtitle": "Practice algorithms set by set and master every case"
+                }
+            },
+            "3x3x3": {
+                "header": {
+                    "title": "Train 3x3x3 algorithms",
+                    "subtitle": "Practice algorithms set by set and master every case"
+                }
+            },
+            "sq1": {
+                "header": {
+                    "title": "Train Square-1 algorithms",
+                    "subtitle": "Practice algorithms set by set and master every case"
+                }
+            }
+        },
+        "seo": {
+            "puzzle": {
+                "2x2x2": {
+                    "title": "2x2x2 Algorithm Training",
+                    "description": "Train the 2x2x2 Ortega OLL and PBL algorithms and master every case to improve your solve times.",
+                    "sets": {
+                        "ortega-oll": {
+                            "title": "2x2x2 OLL Algorithm Training",
+                            "description": "Learn and practice all 7 OLL algorithms to orient the last layer of the 2x2 cube. Master every case to improve your times."
+                        },
+                        "ortega-pbl": {
+                            "title": "2x2x2 PBL Algorithm Training",
+                            "description": "Learn and practice all 6 Ortega PBL algorithms to permute both layers and solve the 2x2 cube. Master every case to improve your times."
+                        }
+                    }
+                },
+                "3x3x3": {
+                    "title": "3x3x3 Algorithm Training",
+                    "description": "Train the 3x3x3 beginner basic algorithms plus F2L, OLL and PLL, and master every case to improve your solve times.",
+                    "sets": {
+                        "basic": {
+                            "title": "3x3x3 Basic Algorithms Training",
+                            "description": "Learn and practice the beginner's method algorithms for the Rubik's Cube: second layer, yellow cross, yellow face, yellow corners and edges. Perfect for anyone learning to solve the cube."
+                        },
+                        "pll": {
+                            "title": "3x3x3 PLL Algorithm Training",
+                            "description": "Learn and practice all 21 PLL algorithms to permute the last layer of the Rubik's Cube. Drill every case to speed up your solves."
+                        },
+                        "oll": {
+                            "title": "3x3x3 OLL Algorithm Training",
+                            "description": "Learn and practice all 57 OLL algorithms to orient the last layer of the Rubik's Cube. Master every case to improve your times."
+                        },
+                        "f2l": {
+                            "title": "3x3x3 F2L Algorithm Training",
+                            "description": "Learn and practice the F2L cases to pair the corner with its edge and insert them into the slot. Drill every case to speed up your solves."
+                        }
+                    }
+                },
+                "sq1": {
+                    "title": "Square-1 Algorithm Training",
+                    "description": "Train the Square-1 beginner basic algorithms and master every case to improve your solve times.",
+                    "sets": {
+                        "basic": {
+                            "title": "Square-1 Basic Algorithms Training",
+                            "description": "Learn and practice the Square-1 beginner's method algorithms: cube shape, corner and edge orientation, corner and edge permutation, and parity. Perfect for anyone learning to solve the Square-1."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "pt": {
+        "training": {
+            "title": "Treino de algoritmos",
+            "sets": "{count} conjunto | {count} conjuntos",
+            "caseCount": "{count} caso | {count} casos",
+            "2x2x2": {
+                "header": {
+                    "title": "Treinar algoritmos 2x2x2",
+                    "subtitle": "Pratique os algoritmos por conjunto e domine cada caso"
+                }
+            },
+            "3x3x3": {
+                "header": {
+                    "title": "Treinar algoritmos 3x3x3",
+                    "subtitle": "Pratique os algoritmos por conjunto e domine cada caso"
+                }
+            },
+            "sq1": {
+                "header": {
+                    "title": "Treinar algoritmos Square-1",
+                    "subtitle": "Pratique os algoritmos por conjunto e domine cada caso"
+                }
+            }
+        },
+        "seo": {
+            "puzzle": {
+                "2x2x2": {
+                    "title": "Treino de Algoritmos 2x2x2",
+                    "description": "Treine os algoritmos de OLL e PBL do método Ortega no 2x2x2 e domine cada caso para melhorar seus tempos.",
+                    "sets": {
+                        "ortega-oll": {
+                            "title": "Treino de Algoritmos OLL do 2x2x2",
+                            "description": "Aprenda e pratique todos os 7 algoritmos OLL para orientar a última camada do cubo 2x2. Domine cada caso para melhorar seus tempos."
+                        },
+                        "ortega-pbl": {
+                            "title": "Treino de Algoritmos PBL do 2x2x2",
+                            "description": "Aprenda e pratique todos os 6 algoritmos PBL do método Ortega para permutar as duas camadas e resolver o cubo 2x2. Domine cada caso para melhorar seus tempos."
+                        }
+                    }
+                },
+                "3x3x3": {
+                    "title": "Treino de Algoritmos 3x3x3",
+                    "description": "Treine os algoritmos básicos para iniciantes e os de F2L, OLL e PLL do 3x3x3 e domine cada caso para melhorar seus tempos.",
+                    "sets": {
+                        "basic": {
+                            "title": "Treino de Algoritmos Básicos do 3x3x3",
+                            "description": "Aprenda e pratique os algoritmos do método para iniciantes do Cubo Mágico: segunda camada, cruz amarela, face amarela, cantos e meios amarelos. Ideal para quem está aprendendo a resolver o cubo."
+                        },
+                        "pll": {
+                            "title": "Treino de Algoritmos PLL do 3x3x3",
+                            "description": "Aprenda e pratique todos os 21 algoritmos PLL para permutar a última camada do Cubo Mágico. Treine cada caso para acelerar suas resoluções."
+                        },
+                        "oll": {
+                            "title": "Treino de Algoritmos OLL do 3x3x3",
+                            "description": "Aprenda e pratique todos os 57 algoritmos OLL para orientar a última camada do Cubo Mágico. Domine cada caso para melhorar seus tempos."
+                        },
+                        "f2l": {
+                            "title": "Treino de Algoritmos F2L do 3x3x3",
+                            "description": "Aprenda e pratique os casos de F2L para juntar o canto com a sua aresta e inserir o par no slot. Treine cada caso para acelerar suas resoluções."
+                        }
+                    }
+                },
+                "sq1": {
+                    "title": "Treino de Algoritmos Square-1",
+                    "description": "Treine os algoritmos básicos do Square-1 para iniciantes e domine cada caso para melhorar seus tempos.",
+                    "sets": {
+                        "basic": {
+                            "title": "Treino de Algoritmos Básicos do Square-1",
+                            "description": "Aprenda e pratique os algoritmos do método para iniciantes do Square-1: forma de cubo, orientação e permutação das quinas e dos meios, e paridade. Ideal para quem está aprendendo a resolver o Square-1."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "es": {
+        "training": {
+            "title": "Entrenamiento de algoritmos",
+            "sets": "{count} conjunto | {count} conjuntos",
+            "caseCount": "{count} caso | {count} casos",
+            "2x2x2": {
+                "header": {
+                    "title": "Entrenar algoritmos 2x2x2",
+                    "subtitle": "Practica los algoritmos por conjunto y domina cada caso"
+                }
+            },
+            "3x3x3": {
+                "header": {
+                    "title": "Entrenar algoritmos 3x3x3",
+                    "subtitle": "Practica los algoritmos por conjunto y domina cada caso"
+                }
+            },
+            "sq1": {
+                "header": {
+                    "title": "Entrenar algoritmos Square-1",
+                    "subtitle": "Practica los algoritmos por conjunto y domina cada caso"
+                }
+            }
+        },
+        "seo": {
+            "puzzle": {
+                "2x2x2": {
+                    "title": "Entrenamiento de Algoritmos 2x2x2",
+                    "description": "Entrena los algoritmos OLL y PBL del método Ortega en el 2x2x2 y domina cada caso para mejorar tus tiempos.",
+                    "sets": {
+                        "ortega-oll": {
+                            "title": "Entrenamiento de Algoritmos OLL del 2x2x2",
+                            "description": "Aprende y practica los 7 algoritmos OLL para orientar la última capa del cubo 2x2. Domina cada caso para mejorar tus tiempos."
+                        },
+                        "ortega-pbl": {
+                            "title": "Entrenamiento de Algoritmos PBL del 2x2x2",
+                            "description": "Aprende y practica los 6 algoritmos PBL del método Ortega para permutar ambas capas y resolver el cubo 2x2. Domina cada caso para mejorar tus tiempos."
+                        }
+                    }
+                },
+                "3x3x3": {
+                    "title": "Entrenamiento de Algoritmos 3x3x3",
+                    "description": "Entrena los algoritmos básicos para principiantes y los de F2L, OLL y PLL del 3x3x3 y domina cada caso para mejorar tus tiempos.",
+                    "sets": {
+                        "basic": {
+                            "title": "Entrenamiento de Algoritmos Básicos del 3x3x3",
+                            "description": "Aprende y practica los algoritmos del método para principiantes del Cubo de Rubik: segunda capa, cruz amarilla, cara amarilla, esquinas y aristas amarillas. Ideal para quienes están aprendiendo a resolver el cubo."
+                        },
+                        "pll": {
+                            "title": "Entrenamiento de Algoritmos PLL del 3x3x3",
+                            "description": "Aprende y practica los 21 algoritmos PLL para permutar la última capa del Cubo de Rubik. Entrena cada caso para acelerar tus resoluciones."
+                        },
+                        "oll": {
+                            "title": "Entrenamiento de Algoritmos OLL del 3x3x3",
+                            "description": "Aprende y practica los 57 algoritmos OLL para orientar la última capa del Cubo de Rubik. Domina cada caso para mejorar tus tiempos."
+                        },
+                        "f2l": {
+                            "title": "Entrenamiento de Algoritmos F2L del 3x3x3",
+                            "description": "Aprende y practica los casos de F2L para emparejar la esquina con su arista e insertarlas en el hueco. Entrena cada caso para acelerar tus resoluciones."
+                        }
+                    }
+                },
+                "sq1": {
+                    "title": "Entrenamiento de Algoritmos Square-1",
+                    "description": "Entrena los algoritmos básicos para principiantes del Square-1 y domina cada caso para mejorar tus tiempos.",
+                    "sets": {
+                        "basic": {
+                            "title": "Entrenamiento de Algoritmos Básicos del Square-1",
+                            "description": "Aprende y practica los algoritmos del método para principiantes del Square-1: forma de cubo, orientación y permutación de esquinas y aristas, y paridad. Ideal para quienes están aprendiendo a resolver el Square-1."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "zh": {
+        "training": {
+            "title": "算法训练",
+            "sets": "{count} 组",
+            "caseCount": "{count} 种情况",
+            "2x2x2": {
+                "header": {
+                    "title": "训练 2x2x2 算法",
+                    "subtitle": "逐组练习算法，掌握每一种情况"
+                }
+            },
+            "3x3x3": {
+                "header": {
+                    "title": "训练 3x3x3 算法",
+                    "subtitle": "逐组练习算法，掌握每一种情况"
+                }
+            },
+            "sq1": {
+                "header": {
+                    "title": "训练 Square-1 算法",
+                    "subtitle": "逐组练习算法，掌握每一种情况"
+                }
+            }
+        },
+        "seo": {
+            "puzzle": {
+                "2x2x2": {
+                    "title": "2x2x2 公式训练",
+                    "description": "训练 2x2x2 Ortega 方法的 OLL 和 PBL 公式，掌握每个情形，提升你的复原成绩。",
+                    "sets": {
+                        "ortega-oll": {
+                            "title": "2x2x2 OLL 公式训练",
+                            "description": "学习并练习 2x2 魔方顶层定向的全部 7 个 OLL 公式。掌握每个情形，提升你的复原成绩。"
+                        },
+                        "ortega-pbl": {
+                            "title": "2x2x2 PBL 公式训练",
+                            "description": "学习并练习 Ortega 方法的全部 6 个 PBL 公式，同时调整上下两层的排列，完成 2x2 魔方复原。掌握每个情形，提升你的复原成绩。"
+                        }
+                    }
+                },
+                "3x3x3": {
+                    "title": "3x3x3 公式训练",
+                    "description": "训练 3x3x3 的新手基础公式以及 F2L、OLL 和 PLL 公式，掌握每个情形，提升你的复原成绩。",
+                    "sets": {
+                        "basic": {
+                            "title": "3x3x3 基础公式训练",
+                            "description": "学习并练习魔方新手入门法的公式：第二层、黄色十字、黄色顶面、黄色角块和棱块。非常适合正在学习还原魔方的玩家。"
+                        },
+                        "pll": {
+                            "title": "3x3x3 PLL 公式训练",
+                            "description": "学习并练习魔方顶层排列的全部 21 个 PLL 公式。反复训练每个情形，加快你的复原速度。"
+                        },
+                        "oll": {
+                            "title": "3x3x3 OLL 公式训练",
+                            "description": "学习并练习魔方顶层定向的全部 57 个 OLL 公式。掌握每个情形，提升你的复原成绩。"
+                        },
+                        "f2l": {
+                            "title": "3x3x3 F2L 公式训练",
+                            "description": "学习并练习 F2L 情形，将角块与对应棱块配对并插入槽位。反复训练每个情形，加快你的复原速度。"
+                        }
+                    }
+                },
+                "sq1": {
+                    "title": "Square-1 公式训练",
+                    "description": "训练 Square-1 新手入门的基础公式，掌握每个情形，提升你的复原成绩。",
+                    "sets": {
+                        "basic": {
+                            "title": "Square-1 基础公式训练",
+                            "description": "学习并练习 Square-1 新手入门法的公式：还原形状、角块和棱块的朝向与位置，以及奇偶校验。非常适合正在学习还原 Square-1 的玩家。"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

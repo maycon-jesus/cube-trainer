@@ -1,7 +1,7 @@
 type ResponseData = TrainingSet[]
 
 export function useApiGetPuzzleTrainingSets() {
-    const { locale } = useI18n()
+    const { locale } = useNuxtApp().$i18n
     return {
         $fetch: (puzzleId: MaybeRefOrGetter<string>) => {
             return $fetch<ResponseData>(`/api/${locale.value}/puzzle/${toValue(puzzleId)}/training-sets`, {

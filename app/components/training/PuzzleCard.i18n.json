@@ -1,0 +1,26 @@
+{
+    "en": {
+        "training": {
+            "sets": "{count} set | {count} sets",
+            "caseCount": "{count} case | {count} cases"
+        }
+    },
+    "pt": {
+        "training": {
+            "sets": "{count} conjunto | {count} conjuntos",
+            "caseCount": "{count} caso | {count} casos"
+        }
+    },
+    "es": {
+        "training": {
+            "sets": "{count} conjunto | {count} conjuntos",
+            "caseCount": "{count} caso | {count} casos"
+        }
+    },
+    "zh": {
+        "training": {
+            "sets": "{count} 组",
+            "caseCount": "{count} 种情况"
+        }
+    }
+}

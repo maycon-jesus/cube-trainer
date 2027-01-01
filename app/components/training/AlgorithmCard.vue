@@ -97,3 +97,5 @@ const statTiles = computed(() => [
   })),
 ])
 </script>
+
+<i18n src="./AlgorithmCard.i18n.json"></i18n>

@@ -1,0 +1,90 @@
+{
+    "en": {
+        "training": {
+            "title": "Algorithm training",
+            "subtitle": "Choose a puzzle to practice",
+            "official": "WCA official",
+            "unofficial": "Unofficial",
+            "playlists": {
+                "title": "My playlists",
+                "create": "Create playlist",
+                "cancel": "Cancel",
+                "delete": "Delete",
+                "deleteConfirmTitle": "Delete playlist",
+                "deleteConfirmText": "Are you sure you want to delete \"{name}\"?"
+            }
+        },
+        "seo": {
+            "training": {
+                "title": "Algorithm Training",
+                "description": "Practice specific algorithms and cases to improve your solve times."
+            }
+        }
+    },
+    "pt": {
+        "training": {
+            "title": "Treino de algoritmos",
+            "subtitle": "Selecione o puzzle que deseja praticar",
+            "official": "Oficiais WCA",
+            "unofficial": "Não oficiais",
+            "playlists": {
+                "title": "Minhas playlists",
+                "create": "Criar playlist",
+                "cancel": "Cancelar",
+                "delete": "Excluir",
+                "deleteConfirmTitle": "Excluir playlist",
+                "deleteConfirmText": "Tem certeza de que deseja excluir \"{name}\"?"
+            }
+        },
+        "seo": {
+            "training": {
+                "title": "Treino de Algoritmos",
+                "description": "Treine algoritmos e casos específicos para melhorar seus tempos."
+            }
+        }
+    },
+    "es": {
+        "training": {
+            "title": "Entrenamiento de algoritmos",
+            "subtitle": "Selecciona el puzzle que quieres practicar",
+            "official": "Oficiales WCA",
+            "unofficial": "No oficiales",
+            "playlists": {
+                "title": "Mis playlists",
+                "create": "Crear playlist",
+                "cancel": "Cancelar",
+                "delete": "Eliminar",
+                "deleteConfirmTitle": "Eliminar playlist",
+                "deleteConfirmText": "¿Seguro que quieres eliminar \"{name}\"?"
+            }
+        },
+        "seo": {
+            "training": {
+                "title": "Entrenamiento de Algoritmos",
+                "description": "Practica algoritmos y casos específicos para mejorar tus tiempos de resolución."
+            }
+        }
+    },
+    "zh": {
+        "training": {
+            "title": "算法训练",
+            "subtitle": "选择要练习的魔方",
+            "official": "WCA 官方项目",
+            "unofficial": "非官方项目",
+            "playlists": {
+                "title": "我的训练列表",
+                "create": "创建训练列表",
+                "cancel": "取消",
+                "delete": "删除",
+                "deleteConfirmTitle": "删除训练列表",
+                "deleteConfirmText": "确定要删除“{name}”吗？"
+            }
+        },
+        "seo": {
+            "training": {
+                "title": "公式训练",
+                "description": "练习特定公式与情形，提升你的复原成绩。"
+            }
+        }
+    }
+}

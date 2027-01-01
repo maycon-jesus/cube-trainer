@@ -12,26 +12,10 @@
       "second": "s"
     }
   },
-  "statLabels": {
-    "best": "melhor",
-    "mo3": "mo3",
-    "ao5": "ao5",
-    "ao12": "ao12",
-    "ao50": "ao50",
-    "ao100": "ao100"
-  },
   "sessions": {
-    "subtitle": "Gerencie suas sessões de treino e acompanhe seu progresso",
     "new": "Nova sessão",
-    "current": "Atual",
-    "solves": "Resoluções",
-    "lastActive": "Ativa {date}",
-    "open": "Abrir",
-    "setCurrent": "Definir como atual",
     "rename": "Renomear",
     "delete": "Excluir",
-    "totalSessions": "Sessões",
-    "totalSolves": "Total de resoluções",
     "nameLabel": "Nome da sessão",
     "create": "Criar",
     "save": "Salvar",
@@ -62,73 +46,8 @@
       "training": "Treinos"
     }
   },
-  "training": {
-    "title": "Treino de algoritmos",
-    "subtitle": "Selecione o puzzle que deseja praticar",
-    "viewAll": "Ver tudo",
-    "sets": "{count} conjunto | {count} conjuntos",
-    "solveCount": "{count} resolução | {count} resoluções",
-    "caseCount": "{count} caso | {count} casos",
-    "setup": "Setup",
-    "regenerateSetup": "Novo setup",
-    "train": "Treinar",
-    "currentCase": "Caso atual",
-    "zoomCase": "Ampliar caso",
-    "close": "Fechar",
-    "showSolutions": "Mostrar soluções",
-    "hideSolutions": "Ocultar soluções",
-    "noSolutions": "Nenhuma solução disponível",
-    "trainAll": "Treinar todo o {set}",
-    "trainCategory": "Treinar {category}",
-    "addToList": "Adicionar à lista",
-    "2x2x2": {
-      "header": {
-        "title": "Treinar algoritmos 2x2x2",
-        "subtitle": "Pratique os algoritmos por conjunto e domine cada caso"
-      }
-    },
-    "3x3x3": {
-      "header": {
-        "title": "Treinar algoritmos 3x3x3",
-        "subtitle": "Pratique os algoritmos por conjunto e domine cada caso"
-      }
-    },
-    "removeFromList": "Remover da lista",
-    "selection": {
-      "count": "{count} caso selecionado | {count} casos selecionados",
-      "trainSelected": "Treinar selecionados",
-      "createPlaylist": "Criar playlist",
-      "clear": "Limpar seleção",
-      "comingSoon": "Em breve"
-    },
-    "playlists": {
-      "title": "Minhas playlists",
-      "create": "Criar playlist",
-      "empty": "Você ainda não criou nenhuma playlist. Crie uma para treinar um conjunto personalizado de algoritmos.",
-      "nameLabel": "Nome da playlist",
-      "puzzleLabel": "Puzzle",
-      "selectAlgorithms": "Selecione os algoritmos",
-      "selectedCount": "{count} algoritmo selecionado | {count} algoritmos selecionados",
-      "save": "Salvar",
-      "cancel": "Cancelar",
-      "delete": "Excluir",
-      "deleteConfirmTitle": "Excluir playlist",
-      "deleteConfirmText": "Tem certeza de que deseja excluir \"{name}\"?",
-      "edit": "Editar playlist",
-      "saveChanges": "Salvar alterações"
-    },
-    "sq1": {
-      "header": {
-        "title": "Treinar algoritmos Square-1",
-        "subtitle": "Pratique os algoritmos por conjunto e domine cada caso"
-      }
-    }
-  },
   "patterns": {
-    "title": "Padrões",
-    "subtitle": "Transforme um cubo resolvido em obra de arte",
     "viewAll": "Ver tudo",
-    "tip": "Comece com o cubo resolvido e aplique os movimentos na ordem. Use o algoritmo inverso para voltar ao resolvido.",
     "moveCount": "{count} movimento | {count} movimentos",
     "patternCount": "{count} padrão | {count} padrões",
     "algorithm": "Algoritmo",
@@ -137,109 +56,10 @@
     "backToSolved": "De volta ao resolvido",
     "copy": "Copiar",
     "close": "Fechar",
-    "empty": "Nenhum padrão corresponde a esse filtro.",
     "difficulty": {
       "easy": "Fácil",
       "medium": "Médio",
       "hard": "Difícil"
-    }
-  },
-  "seo": {
-    "index": {
-      "title": "Cube Trainer — Timer de Speedcubing Grátis e Estatísticas",
-      "description": "Timer de cubo mágico grátis com embaralhamentos no padrão WCA para 2x2, 3x3, Pyraminx e Megaminx, estatísticas de tempos, treino de algoritmos e padrões de cubo."
-    },
-    "stats": {
-      "title": "Suas Estatísticas",
-      "description": "Acompanhe seu progresso pessoal: melhor tempo, Ao5, Ao12 e gráficos dos seus tempos de resolução."
-    },
-    "sessions": {
-      "title": "Sessões de Treino",
-      "description": "Organize suas resoluções em sessões de treino e compare seus tempos e médias para cada cubo."
-    },
-    "history": {
-      "title": "Histórico de Resoluções",
-      "description": "Veja seu histórico completo de resoluções com embaralhamentos, penalidades e detalhes das sessões."
-    },
-    "patterns": {
-      "title": "Padrões do Cubo Mágico",
-      "description": "Aprenda a montar padrões incríveis no seu cubo mágico, passo a passo.",
-      "puzzles": {
-        "3x3x3": {
-          "title": "Padrões do Cubo Mágico 3x3x3",
-          "description": "Aprenda a fazer o checkerboard, cubo dentro do cubo, superflip e outros padrões do 3x3x3 passo a passo."
-        }
-      }
-    },
-    "training": {
-      "title": "Treino de Algoritmos",
-      "description": "Treine algoritmos e casos específicos para melhorar seus tempos."
-    },
-    "puzzle": {
-      "2x2x2": {
-        "title": "Treino de Algoritmos 2x2x2",
-        "description": "Treine os algoritmos de OLL e PBL do método Ortega no 2x2x2 e domine cada caso para melhorar seus tempos.",
-        "sets": {
-          "ortega-oll": {
-            "title": "Treino de Algoritmos OLL do 2x2x2",
-            "description": "Aprenda e pratique todos os 7 algoritmos OLL para orientar a última camada do cubo 2x2. Domine cada caso para melhorar seus tempos."
-          },
-          "ortega-pbl": {
-            "title": "Treino de Algoritmos PBL do 2x2x2",
-            "description": "Aprenda e pratique todos os 6 algoritmos PBL do método Ortega para permutar as duas camadas e resolver o cubo 2x2. Domine cada caso para melhorar seus tempos."
-          }
-        }
-      },
-      "3x3x3": {
-        "title": "Treino de Algoritmos 3x3x3",
-        "description": "Treine os algoritmos básicos para iniciantes e os de F2L, OLL e PLL do 3x3x3 e domine cada caso para melhorar seus tempos.",
-        "sets": {
-          "basic": {
-            "title": "Treino de Algoritmos Básicos do 3x3x3",
-            "description": "Aprenda e pratique os algoritmos do método para iniciantes do Cubo Mágico: segunda camada, cruz amarela, face amarela, cantos e meios amarelos. Ideal para quem está aprendendo a resolver o cubo."
-          },
-          "pll": {
-            "title": "Treino de Algoritmos PLL do 3x3x3",
-            "description": "Aprenda e pratique todos os 21 algoritmos PLL para permutar a última camada do Cubo Mágico. Treine cada caso para acelerar suas resoluções."
-          },
-          "oll": {
-            "title": "Treino de Algoritmos OLL do 3x3x3",
-            "description": "Aprenda e pratique todos os 57 algoritmos OLL para orientar a última camada do Cubo Mágico. Domine cada caso para melhorar seus tempos."
-          },
-          "f2l": {
-            "title": "Treino de Algoritmos F2L do 3x3x3",
-            "description": "Aprenda e pratique os casos de F2L para juntar o canto com a sua aresta e inserir o par no slot. Treine cada caso para acelerar suas resoluções."
-          }
-        }
-      },
-      "sq1": {
-        "title": "Treino de Algoritmos Square-1",
-        "description": "Treine os algoritmos básicos do Square-1 para iniciantes e domine cada caso para melhorar seus tempos.",
-        "sets": {
-          "basic": {
-            "title": "Treino de Algoritmos Básicos do Square-1",
-            "description": "Aprenda e pratique os algoritmos do método para iniciantes do Square-1: forma de cubo, orientação e permutação das quinas e dos meios, e paridade. Ideal para quem está aprendendo a resolver o Square-1."
-          }
-        }
-      }
-    },
-    "settings": {
-      "title": "Configurações",
-      "description": "Personalize o Cube Trainer: alterne entre tema claro e escuro, mude o idioma e gerencie seus dados."
-    }
-  },
-  "jsonld": {
-    "index": {
-      "featureList": [
-        "Gerador de embaralhamentos no padrão WCA para 2x2, 3x3, Pyraminx e Megaminx",
-        "Timer de speedcubing: segure a barra de espaço para se preparar, com penalidades +2 e DNF",
-        "Histórico de solves organizado por sessão de prática e puzzle",
-        "Estatísticas: melhor solve, mo3, ao5, ao12 e ao100, com gráficos, sequências e calendário de treino",
-        "Treino de algoritmos para 3x3x3 (PLL, OLL, F2L) e 2x2x2 (OLL), com embaralhamentos de preparação gerados",
-        "Padrões do cubo 3x3x3 ensinados passo a passo",
-        "Backup e restauração dos seus dados em arquivo",
-        "Sem conta: funciona no navegador e mantém seus dados no seu dispositivo"
-      ]
     }
   }
 }
