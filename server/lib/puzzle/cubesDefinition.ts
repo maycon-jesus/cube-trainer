@@ -8,6 +8,7 @@ export type PuzzleDefinition = {
     id: string,
     name: string,
     imageUrl: string
+    isWcaOfficial: boolean
     patterns: CubePattern[],
     trainingSets: TrainingSet[],
 }
@@ -19,6 +20,7 @@ export const cubesDefinition: Record<string, PuzzleDefinition> = {
         id: "4x4x4",
         imageUrl: '',
         name: 'name.4x4x4',
+        isWcaOfficial: true,
         patterns: [],
         trainingSets: []
     },
@@ -26,6 +28,7 @@ export const cubesDefinition: Record<string, PuzzleDefinition> = {
         id: "5x5x5",
         imageUrl: '',
         name: 'name.5x5x5',
+        isWcaOfficial: true,
         patterns: [],
         trainingSets: []
     },
@@ -33,6 +36,7 @@ export const cubesDefinition: Record<string, PuzzleDefinition> = {
         id: "6x6x6",
         imageUrl: '',
         name: 'name.6x6x6',
+        isWcaOfficial: true,
         patterns: [],
         trainingSets: []
     },
@@ -40,6 +44,7 @@ export const cubesDefinition: Record<string, PuzzleDefinition> = {
         id: "7x7x7",
         imageUrl: '',
         name: 'name.7x7x7',
+        isWcaOfficial: true,
         patterns: [],
         trainingSets: []
     },
@@ -47,6 +52,7 @@ export const cubesDefinition: Record<string, PuzzleDefinition> = {
         id: "pyraminx",
         imageUrl: '',
         name: 'name.pyraminx',
+        isWcaOfficial: true,
         patterns: [],
         trainingSets: []
     },
@@ -54,6 +60,7 @@ export const cubesDefinition: Record<string, PuzzleDefinition> = {
         id: "megaminx",
         imageUrl: '',
         name: 'name.megaminx',
+        isWcaOfficial: true,
         patterns: [],
         trainingSets: []
     },
@@ -61,6 +68,7 @@ export const cubesDefinition: Record<string, PuzzleDefinition> = {
         id: "skewb",
         imageUrl: '',
         name: 'name.skewb',
+        isWcaOfficial: true,
         patterns: [],
         trainingSets: []
     },
@@ -69,6 +77,7 @@ export const cubesDefinition: Record<string, PuzzleDefinition> = {
         id: "mirror-3x3x3",
         imageUrl: '',
         name: 'name.mirror-3x3x3',
+        isWcaOfficial: false,
         patterns: [],
         trainingSets: []
     },
@@ -76,6 +85,7 @@ export const cubesDefinition: Record<string, PuzzleDefinition> = {
         id: "mirror-2x2x2",
         imageUrl: '',
         name: 'name.mirror-2x2x2',
+        isWcaOfficial: false,
         patterns: [],
         trainingSets: []
     },
@@ -83,6 +93,7 @@ export const cubesDefinition: Record<string, PuzzleDefinition> = {
         id: "gear-2x2x2",
         imageUrl: '',
         name: 'name.gear-2x2x2',
+        isWcaOfficial: false,
         patterns: [],
         trainingSets: []
     },
@@ -90,6 +101,7 @@ export const cubesDefinition: Record<string, PuzzleDefinition> = {
         id: "gear-3x3x3",
         imageUrl: '',
         name: 'name.gear-3x3x3',
+        isWcaOfficial: false,
         patterns: [],
         trainingSets: []
     },
@@ -97,6 +109,7 @@ export const cubesDefinition: Record<string, PuzzleDefinition> = {
         id: "fto",
         imageUrl: '',
         name: 'name.fto',
+        isWcaOfficial: true,
         patterns: [],
         trainingSets: []
     }

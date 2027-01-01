@@ -45,10 +45,6 @@
   "session": {
     "label": "Sessão"
   },
-  "puzzle": {
-    "label": "Quebra-cabeça",
-    "all": "Todos"
-  },
   "solve": {
     "details": {
       "title": "Detalhes da resolução",

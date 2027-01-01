@@ -1,0 +1,34 @@
+{
+    "en": {
+        "puzzle": {
+            "label": "Puzzle",
+            "all": "All",
+            "official": "WCA official",
+            "unofficial": "Unofficial"
+        }
+    },
+    "pt": {
+        "puzzle": {
+            "label": "Quebra-cabeça",
+            "all": "Todos",
+            "official": "Oficiais WCA",
+            "unofficial": "Não oficiais"
+        }
+    },
+    "es": {
+        "puzzle": {
+            "label": "Puzzle",
+            "all": "Todos",
+            "official": "Oficiales WCA",
+            "unofficial": "No oficiales"
+        }
+    },
+    "zh": {
+        "puzzle": {
+            "label": "魔方类型",
+            "all": "全部",
+            "official": "WCA 官方项目",
+            "unofficial": "非官方项目"
+        }
+    }
+}

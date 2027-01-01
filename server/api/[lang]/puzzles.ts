@@ -20,6 +20,7 @@ export default defineEventHandler((event) => {
                 id,
                 name: cube.name,
                 imageUrl: cube.imageUrl,
+                isWcaOfficial: cube.isWcaOfficial,
                 hasPatterns: !!cube.patterns && cube.patterns.length > 0,
                 hasTrainingSets: !!cube.trainingSets && cube.trainingSets.length > 0
             }

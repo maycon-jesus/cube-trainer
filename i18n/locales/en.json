@@ -48,10 +48,6 @@
   "session": {
     "label": "Session"
   },
-  "puzzle": {
-    "label": "Puzzle",
-    "all": "All"
-  },
   "solve": {
     "details": {
       "title": "Solve details",

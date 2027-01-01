@@ -30,6 +30,7 @@ export default defineEventHandler(async (event) => {
         id: puzzleDef.id,
         name: t(puzzleDef.name),
         imageUrl: puzzleDef.imageUrl,
+        isWcaOfficial: puzzleDef.isWcaOfficial,
         hasPatterns: !!puzzleDef.patterns && puzzleDef.patterns.length > 0,
         hasTrainingSets: !!puzzleDef.trainingSets && puzzleDef.trainingSets.length > 0
     }

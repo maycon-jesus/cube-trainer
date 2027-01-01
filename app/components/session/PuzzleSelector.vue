@@ -1,11 +1,12 @@
 <template>
     <UFormField :label="t('puzzle.label')">
-        <USelectMenu v-model="model" :items="items" value-key="value" class="w-full">
+        <USelectMenu v-model="model" :items="groups" value-key="value" class="w-full">
             <template #leading>
                 <IconPuzzle v-if="model" :puzzle-id="model" class="size-5 shrink-0 text-dimmed" />
             </template>
             <template #item-leading="{ item }">
                 <IconPuzzle
+                    v-if="'value' in item"
                     :puzzle-id="item.value"
                     class="size-5 shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default transition-colors"
                 />
@@ -21,7 +22,7 @@ const props = defineProps<{
 
 const model = defineModel<string>()
 
-const { t } = useI18n()
+const { t } = useI18n({ useScope: 'local' })
 
 const { data: puzzles } = await useApiGetPuzzles().useAsyncData()
 
@@ -30,11 +31,25 @@ type Item = {
     label: string
 }
 
-const items = computed<Item[]>(() => {
-    const all: Item[] = puzzles.value?.map((cube) => ({ value: cube.id, label: cube.name })) ?? []
+type LabelItem = {
+    type: 'label'
+    label: string
+}
+
+const groups = computed<(Item | LabelItem)[][]>(() => {
+    const toItems = (isWcaOfficial: boolean): Item[] => (puzzles.value ?? [])
+        .filter((puzzle) => puzzle.isWcaOfficial === isWcaOfficial)
+        .map((puzzle) => ({ value: puzzle.id, label: puzzle.name }))
+
+    const result: (Item | LabelItem)[][] = [
+        [{ type: 'label', label: t('puzzle.official') }, ...toItems(true)],
+        [{ type: 'label', label: t('puzzle.unofficial') }, ...toItems(false)],
+    ]
     if (props.showAllOption) {
-        all.unshift({ label: t('puzzle.all'), value: ALL_PUZZLES })
+        result.unshift([{ label: t('puzzle.all'), value: ALL_PUZZLES }])
     }
-    return all
+    return result
 })
 </script>
+
+<i18n src="./PuzzleSelector.i18n.json"></i18n>

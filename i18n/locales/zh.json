@@ -48,10 +48,6 @@
   "session": {
     "label": "分组"
   },
-  "puzzle": {
-    "label": "魔方类型",
-    "all": "全部"
-  },
   "solve": {
     "details": {
       "title": "复原详情",
